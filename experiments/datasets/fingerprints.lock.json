@@ -1,0 +1,55 @@
+{
+  "cicids2017.ddos": {
+    "adapter_version": "1.0.0",
+    "canonical_sha256": "ad62978c75cdbcc6b84fe2f60ed2332ad9b1aa2617518fc46195351bdf212c8d",
+    "dataset_id": "cicids2017.ddos",
+    "feature_schema_sha256": "21ae36d6c9fca4a1957af1aea993a9046cf311cc26c2e84bcc3a7c6507513a5f",
+    "n_records": 80000,
+    "raw_sha256": {
+      "Friday-DDoS.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee"
+    },
+    "schema_version": "1.0.0",
+    "split_sha256": "77e9be09895f6cc6c592e787f9db5d51c18077a2632d10f68640e3cb585c2e3d"
+  },
+  "cicids2017.portscan": {
+    "adapter_version": "1.0.0",
+    "canonical_sha256": "f580f4ceb57a897038b3041219e5ee49cbd5fef843473d8b98eb2ab00150f7a7",
+    "dataset_id": "cicids2017.portscan",
+    "feature_schema_sha256": "21ae36d6c9fca4a1957af1aea993a9046cf311cc26c2e84bcc3a7c6507513a5f",
+    "n_records": 80000,
+    "raw_sha256": {
+      "Friday-PortScan.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b"
+    },
+    "schema_version": "1.0.0",
+    "split_sha256": "90621265a9d14e0f73533899a1eef4e780453ef6f9c4664bbb2ccda02c0cbab9"
+  },
+  "hai.21_03": {
+    "adapter_version": "1.0.0",
+    "canonical_sha256": "6331f37e8598204176e9fbee02551405e558e9d2750e5741778fd591b2da2b1c",
+    "dataset_id": "hai.21_03",
+    "feature_schema_sha256": "4fb8975b47e68881df149cb2e128332d21ec99ab7e31e9478f7d81d02e093c3a",
+    "n_records": 618006,
+    "raw_sha256": {
+      "test1.csv.gz": "532de41bed372206941609d05b763958f59abecfd63c8c123649f823452e445e",
+      "test2.csv.gz": "c5572e0ed19906107ceb56c4b4f40e165153fc7ba87b3506230d53d2478c29bb",
+      "test3.csv.gz": "bff835894baff0c73871bc01ece4f5cf759d455a049e808b012128767420caaf",
+      "test4.csv.gz": "51380fd28fd985b94a10cae3d8b80926becb3af9f233f2d3a38ab8be9482a482",
+      "test5.csv.gz": "f0d59308b167ed95d0e81fb3e27c906682c9b21d3dba0ab4c4d696565df35179",
+      "train1.csv.gz": "fdd0162315b32817ba665e2cc8990eb09c47c4edc29683a86b11dc9df062b3a9"
+    },
+    "schema_version": "1.0.0",
+    "split_sha256": "43a37325c8b10247321ddf69c80c7c1acf841b6e2048f50ef5e3a4484ad29d15"
+  },
+  "ton_iot.network": {
+    "adapter_version": "1.0.0",
+    "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+    "dataset_id": "ton_iot.network",
+    "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+    "n_records": 211043,
+    "raw_sha256": {
+      "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+    },
+    "schema_version": "1.0.0",
+    "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621"
+  }
+}

@@ -1,0 +1,44 @@
+# PRAHARÍ SENTINEL — additive overlay on baseline_v1 (Phase 1)
+#
+# baseline_v1.yaml is IMMUTABLE and is NOT edited by this file. An overlay may
+# only flip an experiment's availability and record why; the loader
+# (packages/evaluation/overlay.py) raises OverlayViolation if an overlay
+# attempts to touch a published value, a tolerance, the claim set, or the
+# runner. The published CIC numbers below are therefore exactly the ones
+# declared in v1 — this overlay does not restate them, it only says the
+# experiment can now run.
+#
+# Why an overlay rather than baseline_v2: nothing scientific changed. The same
+# claims, the same tolerances, the same protocol — only the local availability
+# of the dataset changed. Minting a v2 for that would imply the contract moved.
+
+overlay_for: prahari-baseline
+overlay_version: phase1-datasets
+applies_to_manifest_version: v1
+declared_at: "2026-08-07"
+description: >
+  Unblocks the CIC-IDS-2017 public-benchmark experiment now that the raw
+  artifacts have been acquired locally and fingerprinted, and routes it through
+  the Phase-1 dataset adapter. Reproduction only — no retuning, no threshold
+  changes, no protocol changes.
+
+rules:
+  - experiment_id: cicids2017_benchmark
+    set_status: active
+    evidence: recomputed
+    requires_datasets:
+      - cicids2017.portscan
+      - cicids2017.ddos
+    unblock_reason: >
+      The MachineLearningCVE Friday PortScan and DDoS CSVs were fetched from the
+      public Hugging Face mirror c01dsnap/CIC-IDS2017 documented in
+      data/README.md, verified by SHA-256, and registered in
+      experiments/datasets/fingerprints.lock.json. The benchmark now runs
+      through packages/datasets (CICIDS2017Adapter + the frozen protocol in
+      packages/datasets/protocol.py), which reproduces
+      services/ueba/benchmark.py step for step.
+    note: >
+      The runner refuses to report a number if the dataset fingerprint does not
+      match the lock: a RAW_HASH_MISMATCH or ADAPTER_DRIFT is surfaced as a
+      blocked claim rather than a metric, so a data or preprocessing change can
+      never be mistaken for a model result.

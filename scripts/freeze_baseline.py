@@ -39,6 +39,11 @@ from packages.evaluation.metrics import (  # noqa: E402
     ExperimentResult,
     check_claim,
 )
+from packages.evaluation.overlay import (  # noqa: E402
+    OverlayViolation,
+    apply_overlays,
+    load_overlays,
+)
 from packages.evaluation.provenance import capture  # noqa: E402
 
 GREEN, RED, YELLOW, DIM, RESET = "\033[32m", "\033[31m", "\033[33m", "\033[2m", "\033[0m"
@@ -48,6 +53,9 @@ MARK = {"MATCH": f"{GREEN}MATCH{RESET}", "DRIFT": f"{RED}DRIFT{RESET}",
 
 def run_experiment(spec: dict, verbose: bool = False) -> ExperimentResult:
     eid = spec["id"]
+    default_evidence = spec.get("evidence") or (
+        "artifact_derived" if spec.get("artifact_derived") else "recomputed"
+    )
     claims = [
         Claim(
             key=c["key"],
@@ -55,6 +63,7 @@ def run_experiment(spec: dict, verbose: bool = False) -> ExperimentResult:
             tolerance=float(c.get("tolerance", 0.0)),
             unit=c.get("unit", ""),
             source=spec.get("source", ""),
+            evidence=c.get("evidence", default_evidence),
         )
         for c in spec.get("claims", [])
     ]
@@ -116,6 +125,11 @@ def main() -> int:
     ap.add_argument("--manifest", type=Path,
                     default=_REPO_ROOT / "experiments" / "baseline_v1.yaml")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument(
+        "--overlay", type=Path, nargs="*", default=None,
+        help="additive overlays; default: experiments/baseline_v1_overlay.yaml",
+    )
+    ap.add_argument("--no-overlay", action="store_true")
     ap.add_argument("--only", nargs="*", default=None, help="experiment ids to run")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
@@ -124,13 +138,31 @@ def main() -> int:
         print(f"manifest not found: {args.manifest}", file=sys.stderr)
         return 2
     spec = yaml.safe_load(args.manifest.read_text())
+
+    overlay_paths = []
+    if not args.no_overlay:
+        overlay_paths = (
+            list(args.overlay)
+            if args.overlay
+            else [_REPO_ROOT / "experiments" / "baseline_v1_overlay.yaml"]
+        )
+    applied_overlays: list[dict] = []
+    try:
+        spec, applied_overlays = apply_overlays(spec, load_overlays(overlay_paths))
+    except OverlayViolation as e:
+        print(f"{RED}OVERLAY REJECTED{RESET}: {e}", file=sys.stderr)
+        return 2
+
     experiments = spec.get("experiments", [])
     if args.only:
         experiments = [e for e in experiments if e["id"] in set(args.only)]
 
     print(f"\n{spec.get('manifest')} {spec.get('version')} "
           f"— {len(experiments)} experiment(s)")
-    print(f"{DIM}baseline revision declared: {spec.get('baseline_revision')}{RESET}\n")
+    print(f"{DIM}baseline revision declared: {spec.get('baseline_revision')}{RESET}")
+    for a in applied_overlays:
+        print(f"{DIM}overlay: {a['experiment_id']} -> {a['set_status']} ({Path(a['overlay']).name}){RESET}")
+    print()
 
     # Capture provenance BEFORE running anything: runners set
     # PRAHARI_SCENARIO_YAML as they switch scenarios, so capturing afterwards
@@ -154,9 +186,10 @@ def main() -> int:
             if c.status == "BLOCKED":
                 continue
             d = f"{c.delta:+.4f}" if c.delta is not None else "   -  "
+            ev = "" if c.evidence == "recomputed" else f"  {DIM}[{c.evidence}]{RESET}"
             print(f"      {MARK[c.status]}  {c.claim.key:<44} "
                   f"published {c.claim.published:>9.4f}   observed "
-                  f"{c.observed:>9.4f}   delta {d}")
+                  f"{c.observed:>9.4f}   delta {d}{ev}")
         print()
 
     n_match = sum(1 for r in results for c in r.claims if c.status == "MATCH")
@@ -167,6 +200,7 @@ def main() -> int:
         "manifest": spec.get("manifest"),
         "version": spec.get("version"),
         "declared_baseline_revision": spec.get("baseline_revision"),
+        "overlays_applied": applied_overlays,
         "summary": {
             "claims_matched": n_match,
             "claims_drifted": n_drift,

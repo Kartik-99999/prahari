@@ -334,19 +334,58 @@ def adversarial_probe() -> dict:
 
 
 def cicids_benchmark() -> dict:
-    bench = DATA / "benchmark" / "cicids2017"
-    csvs = sorted(bench.glob("*.csv")) if bench.exists() else []
-    if not csvs:
-        raise Blocked(
-            f"CIC-IDS-2017 CSVs absent from {bench} (gitignored dataset; "
-            "fetch per data/README.md — requires network access to the HF mirror)"
-        )
-    from services.ueba.benchmark import main as bench_main  # pragma: no cover
+    """Public benchmark, re-derived through the Phase-1 dataset adapter.
 
-    raise Blocked(
-        "dataset present but the frozen benchmark entrypoint is script-shaped; "
-        "wire in Phase 1 with the dataset adapter interface"
+    Refuses to emit a metric unless every required dataset is AVAILABLE_MATCHED
+    against experiments/datasets/fingerprints.lock.json. That is the whole point
+    of the fingerprint layer: if the raw bytes or the preprocessing changed, the
+    honest answer is "the data moved", not a number that looks like a model
+    result.
+    """
+    import numpy as np
+
+    from packages.datasets.adapters.cicids2017 import CICIDS2017Adapter
+    from packages.datasets.contract import DatasetStatus
+    from packages.datasets.protocol import run_unsupervised_benchmark
+    from packages.datasets.registry import load_lock, resolve_status
+
+    lock = load_lock()
+    subsets = {}
+    for subset in ("PortScan", "DDoS"):
+        ad = CICIDS2017Adapter(subset)
+        st = resolve_status(ad, lock, deep=False)
+        if st["status"] == DatasetStatus.MISSING.value:
+            raise Blocked(
+                f"{ad.DATASET_ID}: raw artifacts absent "
+                f"({', '.join(st.get('missing', [])[:2])}). "
+                "Fetch with `make dataset-cicids2017` (see data/README.md)."
+            )
+        if st["status"] != DatasetStatus.AVAILABLE_MATCHED.value:
+            raise Blocked(
+                f"{ad.DATASET_ID}: {st['status']} — {st['explanation']}. "
+                "Refusing to report a metric: this is a DATA/PREPROCESSING "
+                "change, not a model result."
+            )
+        ds = ad.build()
+        subsets[subset] = run_unsupervised_benchmark(ds, ds.split)
+
+    macro_roc = float(np.mean([r["roc_auc"] for r in subsets.values()]))
+    macro_det = float(
+        np.mean([r["detection_rate_at_1pct_fpr"] for r in subsets.values()])
     )
+    return {
+        "macro_roc_auc": round(macro_roc, 4),
+        "macro_detection_rate_at_1pct_fpr": round(macro_det, 4),
+        "ddos_roc_auc": subsets["DDoS"]["roc_auc"],
+        "portscan_roc_auc": subsets["PortScan"]["roc_auc"],
+        "ddos_detection_rate_at_10pct_fpr": subsets["DDoS"]["detection_fpr_sweep"]["10pct"]["detection_rate"],
+        "subsets": {k: v for k, v in subsets.items()},
+        "protocol": (
+            "frozen: benign-only fit on TRAIN, detector retention and threshold "
+            "chosen on VALIDATION, metrics on disjoint TEST; seed=42"
+        ),
+        "_source": "packages/datasets (CICIDS2017Adapter + protocol.py)",
+    }
 
 
 # --------------------------------------------------------------------------

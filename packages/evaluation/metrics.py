@@ -19,6 +19,7 @@ own the labels, so nothing in the detection path can accidentally import them.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import Enum
 
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -210,9 +211,88 @@ def brier_score(y_true: np.ndarray, y_prob: np.ndarray) -> float:
 # --------------------------------------------------------------------------
 
 
+class EvidenceClass(str, Enum):
+    """HOW a claim is supported. Formalises the Phase-0 distinction.
+
+    recomputed              re-derived from raw inputs by running the code
+    artifact_derived        read from a stored artifact of an earlier live run;
+                            reproducible only by re-running that pipeline
+    external_blocked        cannot be re-derived here (absent dataset, gated
+                            source, offline service) — reported, never skipped
+    stochastic_distribution inherently non-deterministic (e.g. a live LLM agent);
+                            supported by a DISTRIBUTION, never a fake point value
+    """
+
+    RECOMPUTED = "recomputed"
+    ARTIFACT_DERIVED = "artifact_derived"
+    EXTERNAL_BLOCKED = "external_blocked"
+    STOCHASTIC_DISTRIBUTION = "stochastic_distribution"
+
+
+@dataclass
+class Observation:
+    """A measurement: a point value, or a distribution over repeated runs.
+
+    Distribution support exists so future live-agent metrics can be expressed
+    honestly (mean +/- sd over n runs) instead of being flattened into a
+    deterministic-looking point value. Phase 1 only needs the schema; nothing
+    yet produces stochastic observations.
+    """
+
+    value: float | None = None
+    mean: float | None = None
+    sd: float | None = None
+    n_runs: int | None = None
+    minimum: float | None = None
+    maximum: float | None = None
+    samples: list[float] = field(default_factory=list)
+
+    @classmethod
+    def point(cls, v: float) -> "Observation":
+        return cls(value=float(v))
+
+    @classmethod
+    def distribution(cls, samples: list[float]) -> "Observation":
+        import statistics as _st
+
+        s = [float(x) for x in samples]
+        if not s:
+            return cls()
+        return cls(
+            value=_st.mean(s),
+            mean=_st.mean(s),
+            sd=_st.pstdev(s) if len(s) > 1 else 0.0,
+            n_runs=len(s),
+            minimum=min(s),
+            maximum=max(s),
+            samples=s,
+        )
+
+    @property
+    def is_distribution(self) -> bool:
+        return self.n_runs is not None
+
+    @property
+    def central(self) -> float | None:
+        """The value compared against a claim: the mean for a distribution."""
+        return self.mean if self.is_distribution else self.value
+
+    def to_dict(self) -> dict:
+        if not self.is_distribution:
+            return {"value": self.value}
+        return {
+            "value": self.value,
+            "mean": self.mean,
+            "sd": self.sd,
+            "n_runs": self.n_runs,
+            "min": self.minimum,
+            "max": self.maximum,
+        }
+
+
 @dataclass
 class Claim:
-    """A published number, its tolerance, and where it came from."""
+    """A published number, its tolerance, its evidence class, and its source."""
 
     key: str
     published: float
@@ -220,6 +300,7 @@ class Claim:
     unit: str = ""
     source: str = ""
     note: str = ""
+    evidence: str = EvidenceClass.RECOMPUTED.value
 
 
 @dataclass
@@ -228,6 +309,8 @@ class ClaimResult:
     observed: float | None
     status: str  # MATCH | DRIFT | BLOCKED
     detail: str = ""
+    observation: Observation | None = None
+    evidence: str = EvidenceClass.RECOMPUTED.value
 
     @property
     def delta(self) -> float | None:
@@ -236,11 +319,31 @@ class ClaimResult:
         return self.observed - self.claim.published
 
 
-def check_claim(claim: Claim, observed: float | None, detail: str = "") -> ClaimResult:
+def check_claim(
+    claim: Claim,
+    observed: float | Observation | None,
+    detail: str = "",
+    *,
+    evidence: str | None = None,
+) -> ClaimResult:
+    ev = evidence or claim.evidence
     if observed is None:
-        return ClaimResult(claim, None, "BLOCKED", detail)
-    ok = abs(observed - claim.published) <= claim.tolerance
-    return ClaimResult(claim, float(observed), "MATCH" if ok else "DRIFT", detail)
+        return ClaimResult(
+            claim, None, "BLOCKED", detail,
+            evidence=EvidenceClass.EXTERNAL_BLOCKED.value
+            if ev == EvidenceClass.RECOMPUTED.value
+            else ev,
+        )
+    obs = observed if isinstance(observed, Observation) else Observation.point(float(observed))
+    central = obs.central
+    if central is None:
+        return ClaimResult(claim, None, "BLOCKED", detail or "empty observation",
+                           observation=obs, evidence=ev)
+    ok = abs(central - claim.published) <= claim.tolerance
+    return ClaimResult(
+        claim, float(central), "MATCH" if ok else "DRIFT", detail,
+        observation=obs, evidence=ev,
+    )
 
 
 @dataclass
@@ -269,6 +372,8 @@ class ExperimentResult:
                     "delta": c.delta,
                     "tolerance": c.claim.tolerance,
                     "status": c.status,
+                    "evidence": c.evidence,
+                    "observation": c.observation.to_dict() if c.observation else None,
                     "unit": c.claim.unit,
                     "source": c.claim.source,
                     "detail": c.detail,
