@@ -1,0 +1,669 @@
+{
+  "manifest": "prahari-baseline",
+  "version": "v1",
+  "declared_baseline_revision": "796adbf",
+  "summary": {
+    "claims_matched": 25,
+    "claims_drifted": 0,
+    "claims_blocked": 3,
+    "experiments_run": 11,
+    "experiments_blocked": 1
+  },
+  "provenance": {
+    "git": {
+      "revision": "9b815df6c3da147074886463d8150b4e9db75f6b",
+      "revision_short": "9b815df",
+      "branch": "sentinel-phase0",
+      "describe": "baseline-v1-3-g9b815df",
+      "dirty": false,
+      "dirty_files": [],
+      "untracked_count": 1
+    },
+    "environment": {
+      "python": "3.14.5",
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "prahari_flags": {
+        "PRAHARI_ENSEMBLE3": null,
+        "PRAHARI_SEQ_FEATURES": null,
+        "PRAHARI_PEER_FEATURES": null,
+        "PRAHARI_INSIDER_FUSION": null,
+        "PRAHARI_OT_FEATURES": null,
+        "PRAHARI_OFFLINE": null,
+        "PRAHARI_SCENARIO_YAML": null,
+        "PRAHARI_GNN_FUSION": null
+      }
+    },
+    "data": {
+      "s1.events": {
+        "path": "/Users/kartikbhardwaj/prahari/data/events.jsonl",
+        "exists": true,
+        "sha256": "0c7b1d993db16ee6592f9e3cf9e3583e3b7198b1dab1e1ade60d6ed2f5f30d9e",
+        "bytes": 1095209
+      },
+      "s1.scores": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ueba_scores.csv",
+        "exists": true,
+        "sha256": "0dc9476341dd92081beb3c4295d95b62ed66c5ece010b12cb4160c61584a3815",
+        "bytes": 413157
+      },
+      "s1.features": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ueba_features.csv",
+        "exists": true,
+        "sha256": "6a486cb7dbe5e275aa8d274a96784b7fd5483b19b1c585c46f67ed469d942ad0",
+        "bytes": 237170
+      },
+      "s1.gt": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ground_truth.json",
+        "exists": true,
+        "sha256": "dba15de0864a30c2eb0c8691b508e90ce20464f50338971be63ea734f82c6234",
+        "bytes": 5420
+      },
+      "s2.events": {
+        "path": "/Users/kartikbhardwaj/prahari/data/scenario2/events.jsonl",
+        "exists": true,
+        "sha256": "28be841d9a282bd6753d1a4088949c7645eb2d27ecc9d2f81ca9501d22b5fcdc",
+        "bytes": 3479530
+      },
+      "s2.scores": {
+        "path": "/Users/kartikbhardwaj/prahari/data/scenario2/ueba_scores.csv",
+        "exists": true,
+        "sha256": "b5a65faf7a55ea66ae6f57b3c4e5a68641cb98f9e052e4a52d82e52a67e99285",
+        "bytes": 1095300
+      },
+      "s2.features": {
+        "path": "/Users/kartikbhardwaj/prahari/data/scenario2/ueba_features.csv",
+        "exists": true,
+        "sha256": "f94eafbcbcb2e89850b9de3e5291e0790d7ec53014da3cb20314cb48b6ae9fa5",
+        "bytes": 753401
+      },
+      "s2.gt": {
+        "path": "/Users/kartikbhardwaj/prahari/data/scenario2/ground_truth.json",
+        "exists": true,
+        "sha256": "e532ad4aa79451fd0cc7d5c213b84975f33874db7110f964be943a24c7fbdbea",
+        "bytes": 18035
+      },
+      "ot.events": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ot/events.jsonl",
+        "exists": true,
+        "sha256": "71977fa9d66f1735719fb398cf6198660f48ca30a4f9d0a762d66d1309906adc",
+        "bytes": 729181
+      },
+      "ot.scores": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ot/ueba_scores.csv",
+        "exists": true,
+        "sha256": "7ecfabc28613403c1e5f51928c4624fc9507690e552728c6ae49ee76c05266b2",
+        "bytes": 204256
+      },
+      "ot.features": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ot/ueba_features.csv",
+        "exists": true,
+        "sha256": "17bf4e7eb42493094ec1c603244cfc95dd5afcb3eb1bac8f8e4c3e80f475322c",
+        "bytes": 153854
+      },
+      "ot.gt": {
+        "path": "/Users/kartikbhardwaj/prahari/data/ot/ground_truth.json",
+        "exists": true,
+        "sha256": "1ea05b8d0ac9e9e29cba5a8b142800c27522e55551db67a5012c9b22a627b292",
+        "bytes": 12026
+      }
+    },
+    "seeds": {
+      "numpy": 42,
+      "iforest": 42
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "ueba_scenario1",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.008,
+      "metrics": {
+        "n": 2128,
+        "n_positive": 13,
+        "roc_auc": 0.9987997817785053,
+        "pr_auc": 0.8676231176231175,
+        "recall_at_0.001_fpr": 0.6153846153846154,
+        "detected_at_0.001_fpr": 8,
+        "precision_at_0.001_fpr": 0.7272727272727273,
+        "recall_at_0.01_fpr": 1.0,
+        "detected_at_0.01_fpr": 13,
+        "precision_at_0.01_fpr": 0.37142857142857144,
+        "recall_at_0.05_fpr": 1.0,
+        "detected_at_0.05_fpr": 13,
+        "precision_at_0.05_fpr": 0.1092436974789916,
+        "scenario": "s1"
+      },
+      "claims": [
+        {
+          "key": "roc_auc",
+          "published": 0.9988,
+          "observed": 0.9987997817785053,
+          "delta": -2.1822149476324881e-07,
+          "tolerance": 0.0006,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
+          "detail": ""
+        },
+        {
+          "key": "pr_auc",
+          "published": 0.868,
+          "observed": 0.8676231176231175,
+          "delta": -0.0003768823768824925,
+          "tolerance": 0.01,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
+          "detail": ""
+        },
+        {
+          "key": "recall_at_0.01_fpr",
+          "published": 1.0,
+          "observed": 1.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "fraction",
+          "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
+          "detail": ""
+        },
+        {
+          "key": "n_positive",
+          "published": 13.0,
+          "observed": 13.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "fusion_scenario1",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.527,
+      "metrics": {
+        "scenario": "s1",
+        "n_incidents": 4,
+        "n_malicious": 13,
+        "top_rank": 1,
+        "top_recall_n": 13,
+        "top_recall": 1.0,
+        "top_precision": 0.21666666666666667,
+        "top_size": 60,
+        "rank1_recall_n": 13,
+        "union_recall": 1.0,
+        "fragmentation": 1,
+        "weak_signals": 4,
+        "weak_recovered": 4,
+        "weak_below": 0.75,
+        "fused_tau": 0.9,
+        "fused_roc_auc": 0.9508637934169849,
+        "external_anchor_fraction": 0.3077,
+        "fusion_mode": "external",
+        "graph_nodes": 2128,
+        "graph_edges": 96973,
+        "has_lateral_path": true
+      },
+      "claims": [
+        {
+          "key": "top_recall_n",
+          "published": 13.0,
+          "observed": 13.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
+          "detail": ""
+        },
+        {
+          "key": "top_precision",
+          "published": 0.217,
+          "observed": 0.21666666666666667,
+          "delta": -0.0003333333333333244,
+          "tolerance": 0.005,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
+          "detail": ""
+        },
+        {
+          "key": "weak_recovered",
+          "published": 4.0,
+          "observed": 4.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
+          "detail": ""
+        },
+        {
+          "key": "weak_signals",
+          "published": 4.0,
+          "observed": 4.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "ueba_scenario2",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.008,
+      "metrics": {
+        "n": 6762,
+        "n_positive": 45,
+        "roc_auc": 0.9987477875374258,
+        "pr_auc": 0.739502438660725,
+        "recall_at_0.001_fpr": 0.13333333333333333,
+        "detected_at_0.001_fpr": 6,
+        "precision_at_0.001_fpr": 0.46153846153846156,
+        "recall_at_0.01_fpr": 1.0,
+        "detected_at_0.01_fpr": 45,
+        "precision_at_0.01_fpr": 0.39823008849557523,
+        "recall_at_0.05_fpr": 1.0,
+        "detected_at_0.05_fpr": 45,
+        "precision_at_0.05_fpr": 0.11811023622047244,
+        "scenario": "s2"
+      },
+      "claims": [
+        {
+          "key": "roc_auc",
+          "published": 0.9987,
+          "observed": 0.9987477875374258,
+          "delta": 4.778753742573638e-05,
+          "tolerance": 0.0006,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
+          "detail": ""
+        },
+        {
+          "key": "recall_at_0.01_fpr",
+          "published": 1.0,
+          "observed": 1.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "fraction",
+          "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
+          "detail": ""
+        },
+        {
+          "key": "n_positive",
+          "published": 45.0,
+          "observed": 45.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "fusion_scenario2",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 2.338,
+      "metrics": {
+        "scenario": "s2",
+        "n_incidents": 8,
+        "n_malicious": 45,
+        "top_rank": 1,
+        "top_recall_n": 31,
+        "top_recall": 0.6888888888888889,
+        "top_precision": 0.2152777777777778,
+        "top_size": 144,
+        "rank1_recall_n": 31,
+        "union_recall": 0.6888888888888889,
+        "fragmentation": 1,
+        "weak_signals": 39,
+        "weak_recovered": 25,
+        "weak_below": 0.75,
+        "fused_tau": 0.9,
+        "fused_roc_auc": 0.9149719616892462,
+        "external_anchor_fraction": 0.0,
+        "fusion_mode": "insider",
+        "graph_nodes": 6762,
+        "graph_edges": 393249,
+        "has_lateral_path": true
+      },
+      "claims": [
+        {
+          "key": "top_recall_n",
+          "published": 31.0,
+          "observed": 31.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
+          "detail": ""
+        },
+        {
+          "key": "fragmentation",
+          "published": 1.0,
+          "observed": 1.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "incidents",
+          "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
+          "detail": ""
+        },
+        {
+          "key": "external_anchor_fraction",
+          "published": 0.0,
+          "observed": 0.0,
+          "delta": 0.0,
+          "tolerance": 0.15,
+          "status": "MATCH",
+          "unit": "",
+          "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "ot_detection",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.01,
+      "metrics": {
+        "n": 1330,
+        "n_positive": 30,
+        "roc_auc": 0.8951282051282051,
+        "pr_auc": 0.3468464608578209,
+        "recall_at_0.001_fpr": 0.0,
+        "detected_at_0.001_fpr": 0,
+        "precision_at_0.001_fpr": 0.0,
+        "recall_at_0.01_fpr": 0.5,
+        "detected_at_0.01_fpr": 15,
+        "precision_at_0.01_fpr": 0.5357142857142857,
+        "recall_at_0.05_fpr": 0.6666666666666666,
+        "detected_at_0.05_fpr": 20,
+        "precision_at_0.05_fpr": 0.23529411764705882,
+        "ot_features_active": true,
+        "modbus_writes_malicious_total": 16,
+        "modbus_writes_malicious_alarmed_at_1pct": 13,
+        "modbus_writes_benign_total": 126,
+        "modbus_writes_benign_alarmed_at_1pct": 10
+      },
+      "claims": [
+        {
+          "key": "roc_auc",
+          "published": 0.895,
+          "observed": 0.8951282051282051,
+          "delta": 0.00012820512820510555,
+          "tolerance": 0.01,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
+          "detail": ""
+        },
+        {
+          "key": "modbus_writes_malicious_alarmed_at_1pct",
+          "published": 13.0,
+          "observed": 13.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
+          "detail": ""
+        },
+        {
+          "key": "modbus_writes_malicious_total",
+          "published": 16.0,
+          "observed": 16.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "attribution_scenario1",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.361,
+      "metrics": {
+        "scenario": "s1",
+        "malicious_total": 13,
+        "technique_exact": 12,
+        "technique_accuracy_pct": 92.3,
+        "events_with_inference": 13
+      },
+      "claims": [
+        {
+          "key": "technique_accuracy_pct",
+          "published": 92.3,
+          "observed": 92.3,
+          "delta": 0.0,
+          "tolerance": 0.1,
+          "status": "MATCH",
+          "unit": "percent",
+          "source": "README.md; docs/RESULTS.md \u00a73; data/metrics_slate.json .attribution",
+          "detail": ""
+        },
+        {
+          "key": "technique_exact",
+          "published": 12.0,
+          "observed": 12.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "events",
+          "source": "README.md; docs/RESULTS.md \u00a73; data/metrics_slate.json .attribution",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "adversarial_evasion",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.858,
+      "metrics": {
+        "n": 6762,
+        "n_positive": 45,
+        "roc_auc": 0.9151936214910756,
+        "pr_auc": 0.10076205514242584,
+        "recall_at_0.001_fpr": 0.0,
+        "detected_at_0.001_fpr": 0,
+        "precision_at_0.001_fpr": 0.0,
+        "recall_at_0.01_fpr": 0.13333333333333333,
+        "detected_at_0.01_fpr": 6,
+        "precision_at_0.01_fpr": 0.08108108108108109,
+        "recall_at_0.05_fpr": 0.8,
+        "detected_at_0.05_fpr": 36,
+        "precision_at_0.05_fpr": 0.0967741935483871,
+        "probe": "off-hours evasion (is_offhours=0, is_weekend=0, hour=13)"
+      },
+      "claims": [
+        {
+          "key": "roc_auc",
+          "published": 0.915,
+          "observed": 0.9151936214910756,
+          "delta": 0.00019362149107560178,
+          "tolerance": 0.01,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'Adversarial probe'; docs/RESULTS.md \u00a76",
+          "detail": ""
+        },
+        {
+          "key": "recall_at_0.05_fpr",
+          "published": 0.8,
+          "observed": 0.8,
+          "delta": 0.0,
+          "tolerance": 0.05,
+          "status": "MATCH",
+          "unit": "",
+          "source": "README.md 'Adversarial probe'; docs/RESULTS.md \u00a76",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "soar_coverage",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.001,
+      "metrics": {
+        "automation_coverage_pct": 75.0,
+        "auto": 6,
+        "gated": 2,
+        "total": 8,
+        "_source": "data/metrics_slate.json (live-loop artifact, not recomputed)"
+      },
+      "claims": [
+        {
+          "key": "automation_coverage_pct",
+          "published": 75.0,
+          "observed": 75.0,
+          "delta": 0.0,
+          "tolerance": 0.1,
+          "status": "MATCH",
+          "unit": "percent",
+          "source": "data/metrics_slate.json .soar",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "audit_chain",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.0,
+      "metrics": {
+        "ledger_entries": 10,
+        "chain_verified": true,
+        "head_hash": "dd44520f45ce",
+        "append_only_trigger": true,
+        "tamper_detection": "demonstrated (scripts/audit_tamper_demo.py)",
+        "_source": "data/metrics_slate.json (live-loop artifact, not recomputed)"
+      },
+      "claims": [
+        {
+          "key": "ledger_entries",
+          "published": 10.0,
+          "observed": 10.0,
+          "delta": 0.0,
+          "tolerance": 0.0,
+          "status": "MATCH",
+          "unit": "entries",
+          "source": "data/metrics_slate.json .auditability",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "mttd_scenario1",
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 0.0,
+      "metrics": {
+        "confirmed_at": "2026-06-29T02:13:58",
+        "attack_start": "2026-06-27T10:24:10",
+        "exfil_complete": "2026-07-16T03:05:32",
+        "mttd_days_after_foothold": 1.66,
+        "dwell_days_before_exfil": 17.04,
+        "industry_mean_dwell_days": 200,
+        "_source": "data/metrics_slate.json (live-loop artifact, not recomputed)"
+      },
+      "claims": [
+        {
+          "key": "mttd_days_after_foothold",
+          "published": 1.66,
+          "observed": 1.66,
+          "delta": 0.0,
+          "tolerance": 0.02,
+          "status": "MATCH",
+          "unit": "days",
+          "source": "data/metrics_slate.json .mttd",
+          "detail": ""
+        },
+        {
+          "key": "dwell_days_before_exfil",
+          "published": 17.04,
+          "observed": 17.04,
+          "delta": 0.0,
+          "tolerance": 0.02,
+          "status": "MATCH",
+          "unit": "days",
+          "source": "data/metrics_slate.json .mttd",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "experiment_id": "cicids2017_benchmark",
+      "status": "BLOCKED",
+      "blocked_reason": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface.",
+      "duration_s": 0.0,
+      "metrics": {},
+      "claims": [
+        {
+          "key": "macro_roc_auc",
+          "published": 0.845,
+          "observed": null,
+          "delta": null,
+          "tolerance": 0.01,
+          "status": "BLOCKED",
+          "unit": "",
+          "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
+          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+        },
+        {
+          "key": "ddos_roc_auc",
+          "published": 0.91,
+          "observed": null,
+          "delta": null,
+          "tolerance": 0.01,
+          "status": "BLOCKED",
+          "unit": "",
+          "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
+          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+        },
+        {
+          "key": "portscan_roc_auc",
+          "published": 0.781,
+          "observed": null,
+          "delta": null,
+          "tolerance": 0.01,
+          "status": "BLOCKED",
+          "unit": "",
+          "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
+          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+        }
+      ]
+    }
+  ]
+}
