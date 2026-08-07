@@ -61,14 +61,23 @@ def _git(repo: Path, *args: str) -> str:
 
 
 def git_provenance(repo: Path) -> dict:
-    dirty = _git(repo, "status", "--porcelain")
+    """Revision + working-tree state.
+
+    `dirty` counts MODIFICATIONS TO TRACKED FILES only — those change the code
+    that produced the result. Untracked files (a freshly-written result manifest,
+    scratch notebooks) do not, so they are counted separately rather than
+    marking every first run dirty.
+    """
+    tracked = _git(repo, "status", "--porcelain", "--untracked-files=no")
+    untracked = _git(repo, "ls-files", "--others", "--exclude-standard")
     return {
         "revision": _git(repo, "rev-parse", "HEAD"),
         "revision_short": _git(repo, "rev-parse", "--short", "HEAD"),
         "branch": _git(repo, "rev-parse", "--abbrev-ref", "HEAD"),
         "describe": _git(repo, "describe", "--tags", "--always", "--dirty"),
-        "dirty": bool(dirty),
-        "dirty_files": [ln[3:] for ln in dirty.splitlines()][:50],
+        "dirty": bool(tracked),
+        "dirty_files": [ln[3:] for ln in tracked.splitlines()][:50],
+        "untracked_count": len([x for x in untracked.splitlines() if x]),
     }
 
 
