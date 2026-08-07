@@ -41,3 +41,40 @@ CSVs with the same Label→binary preprocessing.
 
 `make attack-kb` fetches the live MITRE ATT&CK Enterprise STIX bundle to
 `data/attack/enterprise-attack.json` (falls back to `packages/attack_subset.json`).
+
+## SENTINEL evaluation datasets  [Phase 1]
+
+Managed by `packages/datasets` — see `docs/research/PHASE1_DATASET_FOUNDATION.md`.
+All raw files live under `data/benchmark/` and are **gitignored; never committed**.
+
+```bash
+make datasets-fetch-all     # acquire all three (hash-checked against the lock)
+make datasets-status        # what exists / what is missing
+make datasets-verify        # canonicalize + fingerprint + validate
+```
+
+| Dataset | Domain | Size | Licence | Redistributable |
+|---|---|---|---|---|
+| CIC-IDS-2017 (PortScan, DDoS) | network flow statistics | 154 MB | UNB, research use w/ citation | no |
+| TON_IoT (network) | IoT/IIoT with entities + attack families | 30 MB | UNSW Canberra, research use w/ citation | no |
+| HAI 21.03 | ICS/OT process telemetry, real timestamps | 88 MB | **CC BY-SA 4.0** | yes |
+
+Each dataset is content-addressed in `experiments/datasets/fingerprints.lock.json`
+(raw SHA-256, canonical SHA-256, split SHA-256, schema SHA-256) so a change in
+source bytes, preprocessing or partitioning is distinguishable from a change in
+model performance.
+
+### TON_IoT (network)
+
+Official: <https://research.unsw.edu.au/projects/toniot-datasets>. Fetched from
+the public mirror `codymlewis/TON_IoT_network`. This flattened distribution has
+`src_ip`/`dst_ip` and a 10-way `type` label but **no `ts` column** — there is no
+timestamp role, and none is fabricated.
+
+### HAI 21.03 (ICS/OT)
+
+Official: <https://github.com/icsdataset/hai> (maintainers' own repository, not a
+mirror). 1-second process telemetry from a boiler/turbine/water-treatment testbed
+with a HIL simulator. Default build uses `train1` + `test1..test5` at full
+resolution; `train2`/`train3` are additional attack-free periods excluded by
+default for memory. Cite per the repository's `Citation` section.

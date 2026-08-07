@@ -270,3 +270,48 @@ api-smoke:
 # absent dataset) are reported honestly rather than skipped.
 freeze-baseline:
 	$(PYTHON) scripts/freeze_baseline.py $(if $(ONLY),--only $(ONLY),) $(if $(VERBOSE),--verbose,)
+
+# --- SENTINEL Phase 1: dataset foundation -----------------------------------
+
+# What datasets exist, what is missing, do raw hashes match the lock (fast).
+datasets-status:
+	$(PYTHON) scripts/datasets_cli.py status
+
+# Deep check: canonicalize, split, fingerprint, and run the validation battery
+# (unique ids, label balance, NaN/Inf, split overlap, entity leakage,
+# feature/ground-truth separation, and a determinism re-run). Non-zero on drift.
+datasets-verify:
+	$(PYTHON) scripts/datasets_cli.py verify $(if $(DATASET),--dataset $(DATASET),) $(if $(JSON),--json $(JSON),)
+
+# Record the current fingerprints as the expected ones. Run deliberately.
+datasets-lock:
+	$(PYTHON) scripts/datasets_cli.py lock
+
+# Print one dataset's canonical identity, schema roles, split and provenance.
+dataset-show:
+	$(PYTHON) scripts/datasets_cli.py show $(DATASET)
+
+# Acquire the public datasets into the gitignored data/benchmark tree.
+# Downloads are hash-checked against the fingerprint lock.
+dataset-cicids2017:
+	$(PYTHON) scripts/fetch_datasets.py cicids2017
+
+dataset-ton-iot:
+	$(PYTHON) scripts/fetch_datasets.py ton_iot
+
+dataset-hai:
+	$(PYTHON) scripts/fetch_datasets.py hai
+
+datasets-fetch-all:
+	$(PYTHON) scripts/fetch_datasets.py --all
+
+# Public benchmark through the Phase-1 adapter. Reproduction of the published
+# protocol — it does not retune anything.
+benchmark-cicids2017:
+	$(PYTHON) -c "import json,sys; sys.path.insert(0,'.'); \
+	from packages.evaluation.runners import cicids_benchmark as b; r=b(); \
+	print(json.dumps({k:v for k,v in r.items() if k!='subsets'}, indent=2))"
+
+# SENTINEL test suite (dataset contract, hashing, splits, leakage, drift gates).
+test:
+	$(PYTHON) -m pytest tests/ -q

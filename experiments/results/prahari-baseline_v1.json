@@ -2,22 +2,37 @@
   "manifest": "prahari-baseline",
   "version": "v1",
   "declared_baseline_revision": "796adbf",
+  "overlays_applied": [
+    {
+      "overlay": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/baseline_v1_overlay.yaml",
+      "experiment_id": "cicids2017_benchmark",
+      "set_status": "active",
+      "reason": "The MachineLearningCVE Friday PortScan and DDoS CSVs were fetched from the public Hugging Face mirror c01dsnap/CIC-IDS2017 documented in data/README.md, verified by SHA-256, and registered in experiments/datasets/fingerprints.lock.json. The benchmark now runs through packages/datasets (CICIDS2017Adapter + the frozen protocol in packages/datasets/protocol.py), which reproduces services/ueba/benchmark.py step for step.\n"
+    }
+  ],
   "summary": {
-    "claims_matched": 25,
+    "claims_matched": 28,
     "claims_drifted": 0,
-    "claims_blocked": 3,
+    "claims_blocked": 0,
     "experiments_run": 11,
-    "experiments_blocked": 1
+    "experiments_blocked": 0
   },
   "provenance": {
     "git": {
-      "revision": "9b815df6c3da147074886463d8150b4e9db75f6b",
-      "revision_short": "9b815df",
-      "branch": "sentinel-phase0",
-      "describe": "baseline-v1-3-g9b815df",
-      "dirty": false,
-      "dirty_files": [],
-      "untracked_count": 1
+      "revision": "04a29d4784ef68a5dd1967c7fe67026387f1deb3",
+      "revision_short": "04a29d4",
+      "branch": "sentinel-phase1-datasets",
+      "describe": "baseline-v1-4-g04a29d4-dirty",
+      "dirty": true,
+      "dirty_files": [
+        "akefile",
+        "data/README.md",
+        "experiments/results/prahari-baseline_v1.json",
+        "packages/evaluation/metrics.py",
+        "packages/evaluation/runners.py",
+        "scripts/freeze_baseline.py"
+      ],
+      "untracked_count": 22
     },
     "environment": {
       "python": "3.14.5",
@@ -127,7 +142,7 @@
       "experiment_id": "ueba_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.008,
+      "duration_s": 0.005,
       "metrics": {
         "n": 2128,
         "n_positive": 13,
@@ -152,6 +167,10 @@
           "delta": -2.1822149476324881e-07,
           "tolerance": 0.0006,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.9987997817785053
+          },
           "unit": "",
           "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
           "detail": ""
@@ -163,6 +182,10 @@
           "delta": -0.0003768823768824925,
           "tolerance": 0.01,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.8676231176231175
+          },
           "unit": "",
           "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
           "detail": ""
@@ -174,6 +197,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 1.0
+          },
           "unit": "fraction",
           "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
           "detail": ""
@@ -185,6 +212,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 13.0
+          },
           "unit": "events",
           "source": "README.md 'Results at a glance'; docs/RESULTS.md \u00a71",
           "detail": ""
@@ -195,7 +226,7 @@
       "experiment_id": "fusion_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.527,
+      "duration_s": 0.519,
       "metrics": {
         "scenario": "s1",
         "n_incidents": 4,
@@ -227,6 +258,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 13.0
+          },
           "unit": "events",
           "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
           "detail": ""
@@ -238,6 +273,10 @@
           "delta": -0.0003333333333333244,
           "tolerance": 0.005,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.21666666666666667
+          },
           "unit": "",
           "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
           "detail": ""
@@ -249,6 +288,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 4.0
+          },
           "unit": "events",
           "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
           "detail": ""
@@ -260,6 +303,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 4.0
+          },
           "unit": "events",
           "source": "README.md; docs/RESULTS.md \u00a71; data/metrics_slate.json .fusion",
           "detail": ""
@@ -295,6 +342,10 @@
           "delta": 4.778753742573638e-05,
           "tolerance": 0.0006,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.9987477875374258
+          },
           "unit": "",
           "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
           "detail": ""
@@ -306,6 +357,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 1.0
+          },
           "unit": "fraction",
           "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
           "detail": ""
@@ -317,6 +372,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 45.0
+          },
           "unit": "events",
           "source": "README.md 'Generalization'; docs/RESULTS.md \u00a72",
           "detail": ""
@@ -327,7 +386,7 @@
       "experiment_id": "fusion_scenario2",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 2.338,
+      "duration_s": 2.337,
       "metrics": {
         "scenario": "s2",
         "n_incidents": 8,
@@ -359,6 +418,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 31.0
+          },
           "unit": "events",
           "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
           "detail": ""
@@ -370,6 +433,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 1.0
+          },
           "unit": "incidents",
           "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
           "detail": ""
@@ -381,6 +448,10 @@
           "delta": 0.0,
           "tolerance": 0.15,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.0
+          },
           "unit": "",
           "source": "docs/RESULTS.md \u00a77 ML-4; docs/ROADMAP.md item 3",
           "detail": ""
@@ -391,7 +462,7 @@
       "experiment_id": "ot_detection",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.01,
+      "duration_s": 0.009,
       "metrics": {
         "n": 1330,
         "n_positive": 30,
@@ -420,6 +491,10 @@
           "delta": 0.00012820512820510555,
           "tolerance": 0.01,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.8951282051282051
+          },
           "unit": "",
           "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
           "detail": ""
@@ -431,6 +506,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 13.0
+          },
           "unit": "events",
           "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
           "detail": ""
@@ -442,6 +521,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 16.0
+          },
           "unit": "events",
           "source": "README.md 'IT + OT'; docs/RESULTS.md \u00a74",
           "detail": ""
@@ -452,7 +535,7 @@
       "experiment_id": "attribution_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.361,
+      "duration_s": 0.328,
       "metrics": {
         "scenario": "s1",
         "malicious_total": 13,
@@ -468,6 +551,10 @@
           "delta": 0.0,
           "tolerance": 0.1,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 92.3
+          },
           "unit": "percent",
           "source": "README.md; docs/RESULTS.md \u00a73; data/metrics_slate.json .attribution",
           "detail": ""
@@ -479,6 +566,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 12.0
+          },
           "unit": "events",
           "source": "README.md; docs/RESULTS.md \u00a73; data/metrics_slate.json .attribution",
           "detail": ""
@@ -489,7 +580,7 @@
       "experiment_id": "adversarial_evasion",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.858,
+      "duration_s": 0.681,
       "metrics": {
         "n": 6762,
         "n_positive": 45,
@@ -514,6 +605,10 @@
           "delta": 0.00019362149107560178,
           "tolerance": 0.01,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.9151936214910756
+          },
           "unit": "",
           "source": "README.md 'Adversarial probe'; docs/RESULTS.md \u00a76",
           "detail": ""
@@ -525,6 +620,10 @@
           "delta": 0.0,
           "tolerance": 0.05,
           "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.8
+          },
           "unit": "",
           "source": "README.md 'Adversarial probe'; docs/RESULTS.md \u00a76",
           "detail": ""
@@ -551,6 +650,10 @@
           "delta": 0.0,
           "tolerance": 0.1,
           "status": "MATCH",
+          "evidence": "artifact_derived",
+          "observation": {
+            "value": 75.0
+          },
           "unit": "percent",
           "source": "data/metrics_slate.json .soar",
           "detail": ""
@@ -578,6 +681,10 @@
           "delta": 0.0,
           "tolerance": 0.0,
           "status": "MATCH",
+          "evidence": "artifact_derived",
+          "observation": {
+            "value": 10.0
+          },
           "unit": "entries",
           "source": "data/metrics_slate.json .auditability",
           "detail": ""
@@ -606,6 +713,10 @@
           "delta": 0.0,
           "tolerance": 0.02,
           "status": "MATCH",
+          "evidence": "artifact_derived",
+          "observation": {
+            "value": 1.66
+          },
           "unit": "days",
           "source": "data/metrics_slate.json .mttd",
           "detail": ""
@@ -617,6 +728,10 @@
           "delta": 0.0,
           "tolerance": 0.02,
           "status": "MATCH",
+          "evidence": "artifact_derived",
+          "observation": {
+            "value": 17.04
+          },
           "unit": "days",
           "source": "data/metrics_slate.json .mttd",
           "detail": ""
@@ -625,43 +740,139 @@
     },
     {
       "experiment_id": "cicids2017_benchmark",
-      "status": "BLOCKED",
-      "blocked_reason": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface.",
-      "duration_s": 0.0,
-      "metrics": {},
+      "status": "OK",
+      "blocked_reason": "",
+      "duration_s": 4.084,
+      "metrics": {
+        "macro_roc_auc": 0.8452,
+        "macro_detection_rate_at_1pct_fpr": 0.0006,
+        "ddos_roc_auc": 0.9099,
+        "portscan_roc_auc": 0.7805,
+        "ddos_detection_rate_at_10pct_fpr": 0.8459,
+        "subsets": {
+          "PortScan": {
+            "dataset_id": "cicids2017.portscan",
+            "n_features": 68,
+            "n_train_benign_fit": 17808,
+            "n_val": 20000,
+            "n_test": 20001,
+            "test_attack_ratio": 0.5548,
+            "roc_auc": 0.7805,
+            "pr_auc": 0.6875,
+            "detection_rate_at_1pct_fpr": 0.0011,
+            "detection_fpr_sweep": {
+              "1pct": {
+                "detection_rate": 0.0011,
+                "actual_fpr": 0.0117,
+                "precision": 0.1034
+              },
+              "5pct": {
+                "detection_rate": 0.0012,
+                "actual_fpr": 0.0535,
+                "precision": 0.0266
+              },
+              "10pct": {
+                "detection_rate": 0.0167,
+                "actual_fpr": 0.1065,
+                "precision": 0.1633
+              }
+            },
+            "threshold_source": "validation",
+            "per_model_val_roc": {
+              "IForest": 0.7846,
+              "ECOD": 0.0863,
+              "COPOD": 0.0065
+            },
+            "detectors_retained": [
+              "IForest"
+            ]
+          },
+          "DDoS": {
+            "dataset_id": "cicids2017.ddos",
+            "n_features": 68,
+            "n_train_benign_fit": 17315,
+            "n_val": 19999,
+            "n_test": 20001,
+            "test_attack_ratio": 0.5671,
+            "roc_auc": 0.9099,
+            "pr_auc": 0.845,
+            "detection_rate_at_1pct_fpr": 0.0,
+            "detection_fpr_sweep": {
+              "1pct": {
+                "detection_rate": 0.0,
+                "actual_fpr": 0.0098,
+                "precision": 0.0
+              },
+              "5pct": {
+                "detection_rate": 0.1668,
+                "actual_fpr": 0.05,
+                "precision": 0.8138
+              },
+              "10pct": {
+                "detection_rate": 0.8459,
+                "actual_fpr": 0.0999,
+                "precision": 0.9173
+              }
+            },
+            "threshold_source": "validation",
+            "per_model_val_roc": {
+              "IForest": 0.9097,
+              "ECOD": 0.3852,
+              "COPOD": 0.3562
+            },
+            "detectors_retained": [
+              "IForest"
+            ]
+          }
+        },
+        "protocol": "frozen: benign-only fit on TRAIN, detector retention and threshold chosen on VALIDATION, metrics on disjoint TEST; seed=42",
+        "_source": "packages/datasets (CICIDS2017Adapter + protocol.py)"
+      },
       "claims": [
         {
           "key": "macro_roc_auc",
           "published": 0.845,
-          "observed": null,
-          "delta": null,
+          "observed": 0.8452,
+          "delta": 0.00019999999999997797,
           "tolerance": 0.01,
-          "status": "BLOCKED",
+          "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.8452
+          },
           "unit": "",
           "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
-          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+          "detail": ""
         },
         {
           "key": "ddos_roc_auc",
           "published": 0.91,
-          "observed": null,
-          "delta": null,
+          "observed": 0.9099,
+          "delta": -9.999999999998899e-05,
           "tolerance": 0.01,
-          "status": "BLOCKED",
+          "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.9099
+          },
           "unit": "",
           "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
-          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+          "detail": ""
         },
         {
           "key": "portscan_roc_auc",
           "published": 0.781,
-          "observed": null,
-          "delta": null,
+          "observed": 0.7805,
+          "delta": -0.000500000000000056,
           "tolerance": 0.01,
-          "status": "BLOCKED",
+          "status": "MATCH",
+          "evidence": "recomputed",
+          "observation": {
+            "value": 0.7805
+          },
           "unit": "",
           "source": "README.md 'Public benchmark'; docs/RESULTS.md \u00a75",
-          "detail": "The CIC-IDS-2017 CSVs are gitignored and absent from this checkout (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch from the Hugging Face mirror. Phase 1 wires this through the dataset adapter interface."
+          "detail": ""
         }
       ]
     }
