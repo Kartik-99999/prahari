@@ -259,3 +259,14 @@ api:
 # Smoke-test every GET endpoint + one POST decision round-trip.
 api-smoke:
 	$(PYTHON) scripts/api_smoke.py
+
+# --- SENTINEL research programme -------------------------------------------
+
+# Phase 0: re-derive EVERY published number from the frozen code and compare it
+# to experiments/baseline_v1.yaml within declared tolerances. Emits a
+# provenance-stamped manifest (git revision, data hashes, feature flags, library
+# versions) to experiments/results/. Exits non-zero on drift, so any later phase
+# that silently moves a baseline number is caught. Blocked experiments (e.g. an
+# absent dataset) are reported honestly rather than skipped.
+freeze-baseline:
+	$(PYTHON) scripts/freeze_baseline.py $(if $(ONLY),--only $(ONLY),) $(if $(VERBOSE),--verbose,)

@@ -1,0 +1,143 @@
+# PRAHARÍ SENTINEL — Phase 0 baseline manifest (IMMUTABLE)
+#
+# Every number PRAHARÍ publishes, declared once with its source and the
+# tolerance within which a re-run must land. This file is the contract: later
+# phases (sequence models, graph models, fusion, calibration) must re-run it and
+# demonstrate they did not silently move a baseline number.
+#
+# EDITING RULE: this file is immutable once tagged. To change a claim, add
+# baseline_v2.yaml — never rewrite history, so a regression cannot be hidden by
+# editing the target.
+#
+# status: active | blocked  (blocked = declared but not re-derivable here, with
+# the reason recorded — an honest gap is a result, a silent omission is not)
+
+manifest: prahari-baseline
+version: v1
+declared_at: "2026-08-07"
+baseline_revision: "796adbf"
+description: >
+  Frozen pre-SENTINEL baseline. Re-derives the published detection, fusion,
+  attribution, OT and adversarial numbers from committed artifacts using the
+  frozen production code paths, with full provenance capture.
+
+defaults:
+  seeds:
+    numpy: 42
+    iforest: 42
+
+experiments:
+
+  - id: ueba_scenario1
+    description: "UEBA point detection on the controlled 21-day APT (13 malicious / 2115 benign)"
+    runner: ueba_detection
+    args: {scenario: s1}
+    source: "README.md 'Results at a glance'; docs/RESULTS.md §1"
+    claims:
+      - {key: roc_auc, published: 0.9988, tolerance: 0.0006}
+      - {key: pr_auc, published: 0.868, tolerance: 0.010}
+      - {key: recall_at_0.01_fpr, published: 1.0, tolerance: 0.0, unit: fraction}
+      - {key: n_positive, published: 13, tolerance: 0, unit: events}
+
+  - id: fusion_scenario1
+    description: "Graph fusion + incident assembly on the APT — the full kill chain in one incident"
+    runner: fusion
+    args: {scenario: s1}
+    source: "README.md; docs/RESULTS.md §1; data/metrics_slate.json .fusion"
+    claims:
+      - {key: top_recall_n, published: 13, tolerance: 0, unit: events}
+      - {key: top_precision, published: 0.217, tolerance: 0.005}
+      - {key: weak_recovered, published: 4, tolerance: 0, unit: events}
+      - {key: weak_signals, published: 4, tolerance: 0, unit: events}
+
+  - id: ueba_scenario2
+    description: "Held-out insider scenario, FROZEN thresholds — generalization check"
+    runner: ueba_detection
+    args: {scenario: s2}
+    source: "README.md 'Generalization'; docs/RESULTS.md §2"
+    claims:
+      - {key: roc_auc, published: 0.9987, tolerance: 0.0006}
+      - {key: recall_at_0.01_fpr, published: 1.0, tolerance: 0.0, unit: fraction}
+      - {key: n_positive, published: 45, tolerance: 0, unit: events}
+
+  - id: fusion_scenario2
+    description: "Insider-aware fusion (ML-4, auto-detected) — the campaign consolidated into one incident"
+    runner: fusion
+    args: {scenario: s2}
+    source: "docs/RESULTS.md §7 ML-4; docs/ROADMAP.md item 3"
+    claims:
+      - {key: top_recall_n, published: 31, tolerance: 0, unit: events}
+      - {key: fragmentation, published: 1, tolerance: 0, unit: incidents}
+      - {key: external_anchor_fraction, published: 0.0, tolerance: 0.15}
+
+  - id: ot_detection
+    description: "Held-out OT/ICS Modbus setpoint attack with OT-native features (G7)"
+    runner: ot_detection
+    args: {}
+    source: "README.md 'IT + OT'; docs/RESULTS.md §4"
+    claims:
+      - {key: roc_auc, published: 0.895, tolerance: 0.010}
+      - {key: modbus_writes_malicious_alarmed_at_1pct, published: 13, tolerance: 0, unit: events}
+      - {key: modbus_writes_malicious_total, published: 16, tolerance: 0, unit: events}
+
+  - id: attribution_scenario1
+    description: "Deterministic ATT&CK mapper — the stable reproducible attribution number"
+    runner: attribution_mapper
+    args: {scenario: s1}
+    source: "README.md; docs/RESULTS.md §3; data/metrics_slate.json .attribution"
+    claims:
+      - {key: technique_accuracy_pct, published: 92.3, tolerance: 0.1, unit: percent}
+      - {key: technique_exact, published: 12, tolerance: 0, unit: events}
+
+  - id: adversarial_evasion
+    description: "Attacker defeats the off-hours signal by operating in business hours (G6)"
+    runner: adversarial_probe
+    args: {}
+    source: "README.md 'Adversarial probe'; docs/RESULTS.md §6"
+    claims:
+      - {key: roc_auc, published: 0.915, tolerance: 0.010}
+      - {key: recall_at_0.05_fpr, published: 0.80, tolerance: 0.05}
+
+  - id: soar_coverage
+    description: "SOAR automation coverage — auto vs human-gated playbook steps"
+    runner: slate_section
+    args: {section: soar}
+    source: "data/metrics_slate.json .soar"
+    artifact_derived: true
+    claims:
+      - {key: automation_coverage_pct, published: 75.0, tolerance: 0.1, unit: percent}
+
+  - id: audit_chain
+    description: "Tamper-evident hash-chained ledger"
+    runner: slate_section
+    args: {section: auditability}
+    source: "data/metrics_slate.json .auditability"
+    artifact_derived: true
+    claims:
+      - {key: ledger_entries, published: 10, tolerance: 0, unit: entries}
+
+  - id: mttd_scenario1
+    description: "Mean time to detect after foothold, vs industry dwell time"
+    runner: slate_section
+    args: {section: mttd}
+    source: "data/metrics_slate.json .mttd"
+    artifact_derived: true
+    claims:
+      - {key: mttd_days_after_foothold, published: 1.66, tolerance: 0.02, unit: days}
+      - {key: dwell_days_before_exfil, published: 17.04, tolerance: 0.02, unit: days}
+
+  - id: cicids2017_benchmark
+    description: "Public benchmark (held-out, unsupervised) — the defensible public number"
+    runner: cicids_benchmark
+    args: {}
+    source: "README.md 'Public benchmark'; docs/RESULTS.md §5"
+    status: blocked
+    blocked_reason: >
+      The CIC-IDS-2017 CSVs are gitignored and absent from this checkout
+      (data/benchmark/cicids2017 is empty). Re-deriving it needs a network fetch
+      from the Hugging Face mirror. Phase 1 wires this through the dataset
+      adapter interface.
+    claims:
+      - {key: macro_roc_auc, published: 0.845, tolerance: 0.010}
+      - {key: ddos_roc_auc, published: 0.910, tolerance: 0.010}
+      - {key: portscan_roc_auc, published: 0.781, tolerance: 0.010}
