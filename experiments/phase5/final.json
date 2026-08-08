@@ -1,0 +1,909 @@
+{
+  "manifest": {
+    "protocol": "operators ranked on independent dev scenarios; frozen scenarios evaluated once after freezing the choice",
+    "dev_seeds": [
+      4242,
+      777,
+      31337
+    ],
+    "selection_metric": "incident_recall + 0.25 * incident_precision",
+    "candidates": [
+      "F1_neighbour_mean",
+      "F2_degree_norm_mass",
+      "F3_neighbour_max",
+      "F4_neighbour_median",
+      "F5_weighted_blend",
+      "F5b_symmetric_degree"
+    ],
+    "excluded_from_selection": {
+      "F0_anomaly_lift": "incumbent, reported for reference",
+      "F_ueba_only": "no-fusion floor"
+    },
+    "mode_a_per_scenario": {
+      "s1": "F5b_symmetric_degree",
+      "s2": "F5b_symmetric_degree"
+    },
+    "mode_b_global_pool": [
+      "s1",
+      "s2"
+    ],
+    "mode_b_scores": {
+      "F5b_symmetric_degree": 1.0604,
+      "F5_weighted_blend": 1.0558,
+      "F3_neighbour_max": 0.5754,
+      "F2_degree_norm_mass": 0.3181,
+      "F4_neighbour_median": 0.2447,
+      "F1_neighbour_mean": 0.1176
+    },
+    "mode_b_selected": "F5b_symmetric_degree",
+    "reason": "highest mean selection criterion across s1+s2 dev scenarios, computed without touching any frozen test scenario",
+    "frozen_before_test": true,
+    "selected_at": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d"
+  },
+  "results": [
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s1",
+        "variant": "frozen",
+        "operator": "F0_anomaly_lift",
+        "label": "F0_anomaly_lift",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 96973
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "06e5d851ae59b79e860cf697bc2f771c861f07fac85fd4c4c1ea7114b0eb2dbb",
+          "anomaly_sha256": "f4cf9a9068fa8a8c9add73c4afb6c1b11f5b51bc01fa38fd594558de11802aa5",
+          "events_sha256": "0c7b1d993db16ee6592f9e3cf9e3583e3b7198b1dab1e1ade60d6ed2f5f30d9e",
+          "features_sha256": "6a486cb7dbe5e275aa8d274a96784b7fd5483b19b1c585c46f67ed469d942ad0",
+          "scores_sha256": "0dc9476341dd92081beb3c4295d95b62ed66c5ece010b12cb4160c61584a3815",
+          "gt_sha256": "dba15de0864a30c2eb0c8691b508e90ce20464f50338971be63ea734f82c6234",
+          "yaml_sha256": "962ab29ca8bd238400e9cf86929c174334e230324a842a39897ee53c0be231e5",
+          "tau": 0.9,
+          "n_events": 2128,
+          "n_edges": 96973
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9508637934169849,
+        "pr_auc": 0.2389019160478446,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09456,
+          "alerts": 213,
+          "recall": 1.0,
+          "precision": 0.06103,
+          "tp": 13,
+          "fp": 200
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.997597,
+            "actual_fpr": 0.00142,
+            "alerts": 6,
+            "recall": 0.23077,
+            "precision": 0.5,
+            "tp": 3,
+            "fp": 3
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.988186,
+            "actual_fpr": 0.0104,
+            "alerts": 26,
+            "recall": 0.30769,
+            "precision": 0.15385,
+            "tp": 4,
+            "fp": 22
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.948449,
+            "actual_fpr": 0.05012,
+            "alerts": 110,
+            "recall": 0.30769,
+            "precision": 0.03636,
+            "tp": 4,
+            "fp": 106
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 2,
+            "true_positives": 1,
+            "recall": 0.07692,
+            "precision": 0.5
+          },
+          "0.01": {
+            "alerts": 21,
+            "true_positives": 3,
+            "recall": 0.23077,
+            "precision": 0.14286
+          },
+          "0.05": {
+            "alerts": 106,
+            "true_positives": 4,
+            "recall": 0.30769,
+            "precision": 0.03774
+          }
+        },
+        "calibration": {
+          "brier": 0.32809,
+          "ece": 0.494126
+        },
+        "downstream_frozen": {
+          "n_incidents": 4,
+          "n_malicious": 13,
+          "top_rank": 1,
+          "top_recall_n": 13,
+          "top_recall": 1.0,
+          "top_precision": 0.21666666666666667,
+          "top_size": 60,
+          "rank1_recall_n": 13,
+          "union_recall": 1.0,
+          "fragmentation": 1,
+          "weak_signals": 4,
+          "weak_recovered": 4,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 85,
+          "mean_incident_size": 53.2
+        },
+        "score_distribution": {
+          "malicious_mean": 0.9483,
+          "benign_mean": 0.4975,
+          "malicious_median": 0.9337,
+          "benign_p99": 0.9882,
+          "separation": 0.4509,
+          "overlap_frac_mal_below_benign_p99": 0.6923,
+          "top1pct_malicious_share": 0.1429,
+          "high_degree_mean_score": 0.4558,
+          "low_degree_mean_score": 0.9986,
+          "hub_amplification": -0.049
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.5247,
+        "parameters": 0,
+        "n_edges": 96973,
+        "n_nodes": 2128
+      },
+      "_why": "incumbent"
+    },
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s1",
+        "variant": "frozen",
+        "operator": "F5b_symmetric_degree",
+        "label": "F5b_symmetric_degree",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 96973
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "06e5d851ae59b79e860cf697bc2f771c861f07fac85fd4c4c1ea7114b0eb2dbb",
+          "anomaly_sha256": "f4cf9a9068fa8a8c9add73c4afb6c1b11f5b51bc01fa38fd594558de11802aa5",
+          "events_sha256": "0c7b1d993db16ee6592f9e3cf9e3583e3b7198b1dab1e1ade60d6ed2f5f30d9e",
+          "features_sha256": "6a486cb7dbe5e275aa8d274a96784b7fd5483b19b1c585c46f67ed469d942ad0",
+          "scores_sha256": "0dc9476341dd92081beb3c4295d95b62ed66c5ece010b12cb4160c61584a3815",
+          "gt_sha256": "dba15de0864a30c2eb0c8691b508e90ce20464f50338971be63ea734f82c6234",
+          "yaml_sha256": "962ab29ca8bd238400e9cf86929c174334e230324a842a39897ee53c0be231e5",
+          "tau": 0.9,
+          "n_events": 2128,
+          "n_edges": 96973
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9897435897435897,
+        "pr_auc": 0.4403278652891656,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09456,
+          "alerts": 213,
+          "recall": 1.0,
+          "precision": 0.06103,
+          "tp": 13,
+          "fp": 200
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.998537,
+            "actual_fpr": 0.00142,
+            "alerts": 4,
+            "recall": 0.07692,
+            "precision": 0.25,
+            "tp": 1,
+            "fp": 3
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.985367,
+            "actual_fpr": 0.0104,
+            "alerts": 32,
+            "recall": 0.76923,
+            "precision": 0.3125,
+            "tp": 10,
+            "fp": 22
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.94469,
+            "actual_fpr": 0.05012,
+            "alerts": 118,
+            "recall": 0.92308,
+            "precision": 0.10169,
+            "tp": 12,
+            "fp": 106
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 2,
+            "true_positives": 1,
+            "recall": 0.07692,
+            "precision": 0.5
+          },
+          "0.01": {
+            "alerts": 21,
+            "true_positives": 10,
+            "recall": 0.76923,
+            "precision": 0.47619
+          },
+          "0.05": {
+            "alerts": 106,
+            "true_positives": 12,
+            "recall": 0.92308,
+            "precision": 0.11321
+          }
+        },
+        "calibration": {
+          "brier": 0.327618,
+          "ece": 0.494126
+        },
+        "downstream_frozen": {
+          "n_incidents": 4,
+          "n_malicious": 13,
+          "top_rank": 1,
+          "top_recall_n": 13,
+          "top_recall": 1.0,
+          "top_precision": 0.22413793103448276,
+          "top_size": 58,
+          "rank1_recall_n": 13,
+          "union_recall": 1.0,
+          "fragmentation": 1,
+          "weak_signals": 4,
+          "weak_recovered": 4,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 87,
+          "mean_incident_size": 53.2
+        },
+        "score_distribution": {
+          "malicious_mean": 0.987,
+          "benign_mean": 0.4972,
+          "malicious_median": 0.9925,
+          "benign_p99": 0.9854,
+          "separation": 0.4897,
+          "overlap_frac_mal_below_benign_p99": 0.2308,
+          "top1pct_malicious_share": 0.4762,
+          "high_degree_mean_score": 0.5,
+          "low_degree_mean_score": 0.9272,
+          "hub_amplification": -0.0002
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.0623,
+        "parameters": 0,
+        "n_edges": 96973,
+        "n_nodes": 2128
+      },
+      "_why": "MODE A per-scenario"
+    },
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s1",
+        "variant": "frozen",
+        "operator": "F5b_symmetric_degree",
+        "label": "F5b_symmetric_degree",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 96973
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "06e5d851ae59b79e860cf697bc2f771c861f07fac85fd4c4c1ea7114b0eb2dbb",
+          "anomaly_sha256": "f4cf9a9068fa8a8c9add73c4afb6c1b11f5b51bc01fa38fd594558de11802aa5",
+          "events_sha256": "0c7b1d993db16ee6592f9e3cf9e3583e3b7198b1dab1e1ade60d6ed2f5f30d9e",
+          "features_sha256": "6a486cb7dbe5e275aa8d274a96784b7fd5483b19b1c585c46f67ed469d942ad0",
+          "scores_sha256": "0dc9476341dd92081beb3c4295d95b62ed66c5ece010b12cb4160c61584a3815",
+          "gt_sha256": "dba15de0864a30c2eb0c8691b508e90ce20464f50338971be63ea734f82c6234",
+          "yaml_sha256": "962ab29ca8bd238400e9cf86929c174334e230324a842a39897ee53c0be231e5",
+          "tau": 0.9,
+          "n_events": 2128,
+          "n_edges": 96973
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9897435897435897,
+        "pr_auc": 0.4403278652891656,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09456,
+          "alerts": 213,
+          "recall": 1.0,
+          "precision": 0.06103,
+          "tp": 13,
+          "fp": 200
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.998537,
+            "actual_fpr": 0.00142,
+            "alerts": 4,
+            "recall": 0.07692,
+            "precision": 0.25,
+            "tp": 1,
+            "fp": 3
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.985367,
+            "actual_fpr": 0.0104,
+            "alerts": 32,
+            "recall": 0.76923,
+            "precision": 0.3125,
+            "tp": 10,
+            "fp": 22
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.94469,
+            "actual_fpr": 0.05012,
+            "alerts": 118,
+            "recall": 0.92308,
+            "precision": 0.10169,
+            "tp": 12,
+            "fp": 106
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 2,
+            "true_positives": 1,
+            "recall": 0.07692,
+            "precision": 0.5
+          },
+          "0.01": {
+            "alerts": 21,
+            "true_positives": 10,
+            "recall": 0.76923,
+            "precision": 0.47619
+          },
+          "0.05": {
+            "alerts": 106,
+            "true_positives": 12,
+            "recall": 0.92308,
+            "precision": 0.11321
+          }
+        },
+        "calibration": {
+          "brier": 0.327618,
+          "ece": 0.494126
+        },
+        "downstream_frozen": {
+          "n_incidents": 4,
+          "n_malicious": 13,
+          "top_rank": 1,
+          "top_recall_n": 13,
+          "top_recall": 1.0,
+          "top_precision": 0.22413793103448276,
+          "top_size": 58,
+          "rank1_recall_n": 13,
+          "union_recall": 1.0,
+          "fragmentation": 1,
+          "weak_signals": 4,
+          "weak_recovered": 4,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 87,
+          "mean_incident_size": 53.2
+        },
+        "score_distribution": {
+          "malicious_mean": 0.987,
+          "benign_mean": 0.4972,
+          "malicious_median": 0.9925,
+          "benign_p99": 0.9854,
+          "separation": 0.4897,
+          "overlap_frac_mal_below_benign_p99": 0.2308,
+          "top1pct_malicious_share": 0.4762,
+          "high_degree_mean_score": 0.5,
+          "low_degree_mean_score": 0.9272,
+          "hub_amplification": -0.0002
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.0623,
+        "parameters": 0,
+        "n_edges": 96973,
+        "n_nodes": 2128
+      },
+      "_why": "MODE B global"
+    },
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s2",
+        "variant": "frozen",
+        "operator": "F0_anomaly_lift",
+        "label": "F0_anomaly_lift",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 393249
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "24703608729d9defaa132e0c1acfd4e63ea84cb4b33f81497991ae100b730975",
+          "anomaly_sha256": "9fb812a4647ea9abcd9ab2613f781e0feb8338277975c577e66e056b73eba8d1",
+          "events_sha256": "28be841d9a282bd6753d1a4088949c7645eb2d27ecc9d2f81ca9501d22b5fcdc",
+          "features_sha256": "f94eafbcbcb2e89850b9de3e5291e0790d7ec53014da3cb20314cb48b6ae9fa5",
+          "scores_sha256": "b5a65faf7a55ea66ae6f57b3c4e5a68641cb98f9e052e4a52d82e52a67e99285",
+          "gt_sha256": "e532ad4aa79451fd0cc7d5c213b84975f33874db7110f964be943a24c7fbdbea",
+          "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+          "tau": 0.9,
+          "n_events": 6762,
+          "n_edges": 393249
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9149719616892462,
+        "pr_auc": 0.10045106283476767,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09617,
+          "alerts": 677,
+          "recall": 0.68889,
+          "precision": 0.04579,
+          "tp": 31,
+          "fp": 646
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.998563,
+            "actual_fpr": 0.00104,
+            "alerts": 10,
+            "recall": 0.06667,
+            "precision": 0.3,
+            "tp": 3,
+            "fp": 7
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.989157,
+            "actual_fpr": 0.01012,
+            "alerts": 74,
+            "recall": 0.13333,
+            "precision": 0.08108,
+            "tp": 6,
+            "fp": 68
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.947826,
+            "actual_fpr": 0.05002,
+            "alerts": 353,
+            "recall": 0.37778,
+            "precision": 0.04816,
+            "tp": 17,
+            "fp": 336
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 7,
+            "true_positives": 2,
+            "recall": 0.04444,
+            "precision": 0.28571
+          },
+          "0.01": {
+            "alerts": 68,
+            "true_positives": 6,
+            "recall": 0.13333,
+            "precision": 0.08824
+          },
+          "0.05": {
+            "alerts": 338,
+            "true_positives": 17,
+            "recall": 0.37778,
+            "precision": 0.0503
+          }
+        },
+        "calibration": {
+          "brier": 0.32792,
+          "ece": 0.493419
+        },
+        "downstream_frozen": {
+          "n_incidents": 8,
+          "n_malicious": 45,
+          "top_rank": 1,
+          "top_recall_n": 31,
+          "top_recall": 0.6888888888888889,
+          "top_precision": 0.2152777777777778,
+          "top_size": 144,
+          "rank1_recall_n": 31,
+          "union_recall": 0.6888888888888889,
+          "fragmentation": 1,
+          "weak_signals": 39,
+          "weak_recovered": 25,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 144,
+          "mean_incident_size": 84.6
+        },
+        "score_distribution": {
+          "malicious_mean": 0.9123,
+          "benign_mean": 0.4973,
+          "malicious_median": 0.9429,
+          "benign_p99": 0.9892,
+          "separation": 0.415,
+          "overlap_frac_mal_below_benign_p99": 0.8667,
+          "top1pct_malicious_share": 0.0896,
+          "high_degree_mean_score": 0.3307,
+          "low_degree_mean_score": null,
+          "hub_amplification": -0.1856
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.7382,
+        "parameters": 0,
+        "n_edges": 393249,
+        "n_nodes": 6762
+      },
+      "_why": "incumbent"
+    },
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s2",
+        "variant": "frozen",
+        "operator": "F5b_symmetric_degree",
+        "label": "F5b_symmetric_degree",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 393249
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "24703608729d9defaa132e0c1acfd4e63ea84cb4b33f81497991ae100b730975",
+          "anomaly_sha256": "9fb812a4647ea9abcd9ab2613f781e0feb8338277975c577e66e056b73eba8d1",
+          "events_sha256": "28be841d9a282bd6753d1a4088949c7645eb2d27ecc9d2f81ca9501d22b5fcdc",
+          "features_sha256": "f94eafbcbcb2e89850b9de3e5291e0790d7ec53014da3cb20314cb48b6ae9fa5",
+          "scores_sha256": "b5a65faf7a55ea66ae6f57b3c4e5a68641cb98f9e052e4a52d82e52a67e99285",
+          "gt_sha256": "e532ad4aa79451fd0cc7d5c213b84975f33874db7110f964be943a24c7fbdbea",
+          "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+          "tau": 0.9,
+          "n_events": 6762,
+          "n_edges": 393249
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9969695465899128,
+        "pr_auc": 0.6385449303376347,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09409,
+          "alerts": 677,
+          "recall": 1.0,
+          "precision": 0.06647,
+          "tp": 45,
+          "fp": 632
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.996044,
+            "actual_fpr": 0.00104,
+            "alerts": 27,
+            "recall": 0.44444,
+            "precision": 0.74074,
+            "tp": 20,
+            "fp": 7
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.983709,
+            "actual_fpr": 0.01012,
+            "alerts": 111,
+            "recall": 0.95556,
+            "precision": 0.38739,
+            "tp": 43,
+            "fp": 68
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.943685,
+            "actual_fpr": 0.05002,
+            "alerts": 381,
+            "recall": 1.0,
+            "precision": 0.11811,
+            "tp": 45,
+            "fp": 336
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 7,
+            "true_positives": 5,
+            "recall": 0.11111,
+            "precision": 0.71429
+          },
+          "0.01": {
+            "alerts": 68,
+            "true_positives": 36,
+            "recall": 0.8,
+            "precision": 0.52941
+          },
+          "0.05": {
+            "alerts": 338,
+            "true_positives": 45,
+            "recall": 1.0,
+            "precision": 0.13314
+          }
+        },
+        "calibration": {
+          "brier": 0.326836,
+          "ece": 0.493419
+        },
+        "downstream_frozen": {
+          "n_incidents": 8,
+          "n_malicious": 45,
+          "top_rank": 1,
+          "top_recall_n": 45,
+          "top_recall": 1.0,
+          "top_precision": 0.22727272727272727,
+          "top_size": 198,
+          "rank1_recall_n": 45,
+          "union_recall": 1.0,
+          "fragmentation": 1,
+          "weak_signals": 39,
+          "weak_recovered": 39,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 198,
+          "mean_incident_size": 84.6
+        },
+        "score_distribution": {
+          "malicious_mean": 0.9937,
+          "benign_mean": 0.4968,
+          "malicious_median": 0.9957,
+          "benign_p99": 0.9837,
+          "separation": 0.497,
+          "overlap_frac_mal_below_benign_p99": 0.0444,
+          "top1pct_malicious_share": 0.5373,
+          "high_degree_mean_score": 0.389,
+          "low_degree_mean_score": null,
+          "hub_amplification": -0.1217
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.2546,
+        "parameters": 0,
+        "n_edges": 393249,
+        "n_nodes": 6762
+      },
+      "_why": "MODE A per-scenario"
+    },
+    {
+      "identity": {
+        "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+        "scenario": "s2",
+        "variant": "frozen",
+        "operator": "F5b_symmetric_degree",
+        "label": "F5b_symmetric_degree",
+        "topology": "real",
+        "tag": "final",
+        "n_edges": 393249
+      },
+      "provenance": {
+        "fingerprints": {
+          "graph_sha256": "24703608729d9defaa132e0c1acfd4e63ea84cb4b33f81497991ae100b730975",
+          "anomaly_sha256": "9fb812a4647ea9abcd9ab2613f781e0feb8338277975c577e66e056b73eba8d1",
+          "events_sha256": "28be841d9a282bd6753d1a4088949c7645eb2d27ecc9d2f81ca9501d22b5fcdc",
+          "features_sha256": "f94eafbcbcb2e89850b9de3e5291e0790d7ec53014da3cb20314cb48b6ae9fa5",
+          "scores_sha256": "b5a65faf7a55ea66ae6f57b3c4e5a68641cb98f9e052e4a52d82e52a67e99285",
+          "gt_sha256": "e532ad4aa79451fd0cc7d5c213b84975f33874db7110f964be943a24c7fbdbea",
+          "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+          "tau": 0.9,
+          "n_events": 6762,
+          "n_edges": 393249
+        },
+        "libraries": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.3",
+          "scipy": "1.18.0",
+          "sklearn": "1.9.0",
+          "networkx": "3.6.1",
+          "pyod": "3.6.1",
+          "torch": "2.13.0"
+        },
+        "zero_parameter": true,
+        "deterministic": true,
+        "uses_torch": false
+      },
+      "metrics": {
+        "roc_auc": 0.9969695465899128,
+        "pr_auc": 0.6385449303376347,
+        "frozen_operating_point": {
+          "tau": 0.9,
+          "actual_fpr": 0.09409,
+          "alerts": 677,
+          "recall": 1.0,
+          "precision": 0.06647,
+          "tp": 45,
+          "fp": 632
+        },
+        "fair_operating_points": {
+          "0.001": {
+            "requested_fpr": 0.001,
+            "threshold": 0.996044,
+            "actual_fpr": 0.00104,
+            "alerts": 27,
+            "recall": 0.44444,
+            "precision": 0.74074,
+            "tp": 20,
+            "fp": 7
+          },
+          "0.01": {
+            "requested_fpr": 0.01,
+            "threshold": 0.983709,
+            "actual_fpr": 0.01012,
+            "alerts": 111,
+            "recall": 0.95556,
+            "precision": 0.38739,
+            "tp": 43,
+            "fp": 68
+          },
+          "0.05": {
+            "requested_fpr": 0.05,
+            "threshold": 0.943685,
+            "actual_fpr": 0.05002,
+            "alerts": 381,
+            "recall": 1.0,
+            "precision": 0.11811,
+            "tp": 45,
+            "fp": 336
+          }
+        },
+        "equal_alert_budget": {
+          "0.001": {
+            "alerts": 7,
+            "true_positives": 5,
+            "recall": 0.11111,
+            "precision": 0.71429
+          },
+          "0.01": {
+            "alerts": 68,
+            "true_positives": 36,
+            "recall": 0.8,
+            "precision": 0.52941
+          },
+          "0.05": {
+            "alerts": 338,
+            "true_positives": 45,
+            "recall": 1.0,
+            "precision": 0.13314
+          }
+        },
+        "calibration": {
+          "brier": 0.326836,
+          "ece": 0.493419
+        },
+        "downstream_frozen": {
+          "n_incidents": 8,
+          "n_malicious": 45,
+          "top_rank": 1,
+          "top_recall_n": 45,
+          "top_recall": 1.0,
+          "top_precision": 0.22727272727272727,
+          "top_size": 198,
+          "rank1_recall_n": 45,
+          "union_recall": 1.0,
+          "fragmentation": 1,
+          "weak_signals": 39,
+          "weak_recovered": 39,
+          "weak_below": 0.75,
+          "fused_tau": 0.9,
+          "largest_incident": 198,
+          "mean_incident_size": 84.6
+        },
+        "score_distribution": {
+          "malicious_mean": 0.9937,
+          "benign_mean": 0.4968,
+          "malicious_median": 0.9957,
+          "benign_p99": 0.9837,
+          "separation": 0.497,
+          "overlap_frac_mal_below_benign_p99": 0.0444,
+          "top1pct_malicious_share": 0.5373,
+          "high_degree_mean_score": 0.389,
+          "low_degree_mean_score": null,
+          "hub_amplification": -0.1217
+        }
+      },
+      "efficiency": {
+        "fusion_seconds": 0.2546,
+        "parameters": 0,
+        "n_edges": 393249,
+        "n_nodes": 6762
+      },
+      "_why": "MODE B global"
+    }
+  ]
+}

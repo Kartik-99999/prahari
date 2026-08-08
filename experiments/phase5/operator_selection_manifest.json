@@ -1,0 +1,41 @@
+{
+  "protocol": "operators ranked on independent dev scenarios; frozen scenarios evaluated once after freezing the choice",
+  "dev_seeds": [
+    4242,
+    777,
+    31337
+  ],
+  "selection_metric": "incident_recall + 0.25 * incident_precision",
+  "candidates": [
+    "F1_neighbour_mean",
+    "F2_degree_norm_mass",
+    "F3_neighbour_max",
+    "F4_neighbour_median",
+    "F5_weighted_blend",
+    "F5b_symmetric_degree"
+  ],
+  "excluded_from_selection": {
+    "F0_anomaly_lift": "incumbent, reported for reference",
+    "F_ueba_only": "no-fusion floor"
+  },
+  "mode_a_per_scenario": {
+    "s1": "F5b_symmetric_degree",
+    "s2": "F5b_symmetric_degree"
+  },
+  "mode_b_global_pool": [
+    "s1",
+    "s2"
+  ],
+  "mode_b_scores": {
+    "F5b_symmetric_degree": 1.0604,
+    "F5_weighted_blend": 1.0558,
+    "F3_neighbour_max": 0.5754,
+    "F2_degree_norm_mass": 0.3181,
+    "F4_neighbour_median": 0.2447,
+    "F1_neighbour_mean": 0.1176
+  },
+  "mode_b_selected": "F5b_symmetric_degree",
+  "reason": "highest mean selection criterion across s1+s2 dev scenarios, computed without touching any frozen test scenario",
+  "frozen_before_test": true,
+  "selected_at": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "operator": "F0_anomaly_lift",
+    "formula": "PPR(a)_i / PR_uniform_i",
+    "denominator": "uniform PageRank (structural centrality)",
+    "self_contribution": "implicit via teleport",
+    "degree_handling": "divides out centrality",
+    "zero_neighbour": "ratio ~ 1 (isolated node)",
+    "range": "(0, inf) then rank-calibrated",
+    "suspected_failure": "the uniform term grows with the same edges that carry anomaly heat, cancelling the signal in dense neighbourhoods"
+  },
+  {
+    "operator": "F1_neighbour_mean",
+    "formula": "mean_j a_j",
+    "denominator": "|N(i)|",
+    "self_contribution": "excluded",
+    "degree_handling": "averaged out",
+    "zero_neighbour": "fallback_to_own_anomaly_score",
+    "range": "[0,1] then rank-calibrated"
+  },
+  {
+    "operator": "F2_degree_norm_mass",
+    "formula": "a_i + sum_j w_ij a_j / sqrt(|N(i)|)",
+    "denominator": "sqrt(degree)",
+    "self_contribution": "additive",
+    "degree_handling": "damped, not cancelled",
+    "zero_neighbour": "fallback_to_own_anomaly_score",
+    "range": "[0, inf) then ranked"
+  },
+  {
+    "operator": "F3_neighbour_max",
+    "formula": "max_j a_j",
+    "denominator": "none",
+    "self_contribution": "excluded",
+    "degree_handling": "none",
+    "zero_neighbour": "fallback_to_own_anomaly_score"
+  },
+  {
+    "operator": "F4_neighbour_median",
+    "formula": "median_j a_j",
+    "denominator": "none",
+    "self_contribution": "excluded",
+    "degree_handling": "none",
+    "zero_neighbour": "fallback_to_own_anomaly_score"
+  },
+  {
+    "operator": "F5_weighted_blend",
+    "formula": "0.5 a_i + 0.5 * sum_j w_ij a_j / sum_j w_ij",
+    "denominator": "sum of edge weights",
+    "self_contribution": "explicit 50%",
+    "degree_handling": "weight-normalised",
+    "zero_neighbour": "fallback_to_own_anomaly_score"
+  },
+  {
+    "operator": "F5b_symmetric_degree",
+    "formula": "a_i + sum_j a_j / sqrt(d_i d_j)",
+    "denominator": "sqrt(d_i d_j)",
+    "self_contribution": "additive",
+    "degree_handling": "symmetric normalisation",
+    "zero_neighbour": "fallback_to_own_anomaly_score"
+  }
+]

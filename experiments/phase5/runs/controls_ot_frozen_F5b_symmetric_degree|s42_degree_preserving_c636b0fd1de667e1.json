@@ -1,0 +1,143 @@
+{
+  "identity": {
+    "git_revision": "c64550edf3d326af73e7a7e5659d0959f9f6ee5d",
+    "scenario": "ot",
+    "variant": "frozen",
+    "operator": "F5b_symmetric_degree",
+    "label": "F5b_symmetric_degree|s42",
+    "topology": "degree_preserving",
+    "tag": "controls",
+    "n_edges": 35065
+  },
+  "provenance": {
+    "fingerprints": {
+      "graph_sha256": "8a55e05b86f0efa491e0206d8ab0f406d65915756cfd72ef0a3bb270b74c1d8e",
+      "anomaly_sha256": "5cc5547af27de8b68d474e284396a82322c5a02cbc345bd0c87c7958fcee5391",
+      "events_sha256": "71977fa9d66f1735719fb398cf6198660f48ca30a4f9d0a762d66d1309906adc",
+      "features_sha256": "17bf4e7eb42493094ec1c603244cfc95dd5afcb3eb1bac8f8e4c3e80f475322c",
+      "scores_sha256": "7ecfabc28613403c1e5f51928c4624fc9507690e552728c6ae49ee76c05266b2",
+      "gt_sha256": "1ea05b8d0ac9e9e29cba5a8b142800c27522e55551db67a5012c9b22a627b292",
+      "yaml_sha256": "87af6f8cfd245efa05363edfe6e23000f72f87a1d6d1ed094dc3de04bd53a0c3",
+      "tau": 0.9,
+      "n_events": 1330,
+      "n_edges": 35065
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "zero_parameter": true,
+    "deterministic": true,
+    "uses_torch": false
+  },
+  "metrics": {
+    "roc_auc": 0.821102564102564,
+    "pr_auc": 0.2707973443391316,
+    "frozen_operating_point": {
+      "tau": 0.9,
+      "actual_fpr": 0.08846,
+      "alerts": 134,
+      "recall": 0.63333,
+      "precision": 0.14179,
+      "tp": 19,
+      "fp": 115
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "requested_fpr": 0.001,
+        "threshold": 0.996768,
+        "actual_fpr": 0.00154,
+        "alerts": 5,
+        "recall": 0.1,
+        "precision": 0.6,
+        "tp": 3,
+        "fp": 2
+      },
+      "0.01": {
+        "requested_fpr": 0.01,
+        "threshold": 0.984218,
+        "actual_fpr": 0.01,
+        "alerts": 21,
+        "recall": 0.26667,
+        "precision": 0.38095,
+        "tp": 8,
+        "fp": 13
+      },
+      "0.05": {
+        "requested_fpr": 0.05,
+        "threshold": 0.940639,
+        "actual_fpr": 0.05,
+        "alerts": 79,
+        "recall": 0.46667,
+        "precision": 0.17722,
+        "tp": 14,
+        "fp": 65
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 1,
+        "true_positives": 1,
+        "recall": 0.03333,
+        "precision": 1.0
+      },
+      "0.01": {
+        "alerts": 13,
+        "true_positives": 7,
+        "recall": 0.23333,
+        "precision": 0.53846
+      },
+      "0.05": {
+        "alerts": 66,
+        "true_positives": 13,
+        "recall": 0.43333,
+        "precision": 0.19697
+      }
+    },
+    "calibration": {
+      "brier": 0.319533,
+      "ece": 0.47782
+    },
+    "downstream_frozen": {
+      "n_incidents": 4,
+      "n_malicious": 30,
+      "top_rank": 1,
+      "top_recall_n": 19,
+      "top_recall": 0.6333333333333333,
+      "top_precision": 0.7916666666666666,
+      "top_size": 24,
+      "rank1_recall_n": 19,
+      "union_recall": 0.6333333333333333,
+      "fragmentation": 1,
+      "weak_signals": 12,
+      "weak_recovered": 1,
+      "weak_below": 0.75,
+      "fused_tau": 0.9,
+      "largest_incident": 94,
+      "mean_incident_size": 33.5
+    },
+    "score_distribution": {
+      "malicious_mean": 0.8142,
+      "benign_mean": 0.4931,
+      "malicious_median": 0.9383,
+      "benign_p99": 0.9842,
+      "separation": 0.3211,
+      "overlap_frac_mal_below_benign_p99": 0.7333,
+      "top1pct_malicious_share": 0.5385,
+      "high_degree_mean_score": 0.5194,
+      "low_degree_mean_score": null,
+      "hub_amplification": 0.0204
+    }
+  },
+  "efficiency": {
+    "fusion_seconds": 0.0246,
+    "parameters": 0,
+    "n_edges": 35065,
+    "n_nodes": 1330
+  }
+}

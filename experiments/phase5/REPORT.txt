@@ -1,0 +1,289 @@
+
+==============================================================================================================
+  TABLE 1 — s1 APT operator comparison (frozen graph, frozen TAU)
+  operator                      ROC   PR-AUC   R@0.1%    R@1%    R@5%    P@1%   incident  inc prec   size
+  ---------------------------------------------------------------------------------------------------------
+  F0_anomaly_lift            0.9509   0.2389    0.231   0.308   0.308   0.154      13/13     0.217     60  <- INCUMBENT
+  F_ueba_only                0.9988   0.8676    0.615   1.000   1.000   0.371      13/13     0.255     51  <- no fusion
+  F1_neighbour_mean          0.6897   0.1819    0.154   0.231   0.231   0.120       3/13     0.079     38
+  F2_degree_norm_mass        0.8924   0.1100    0.077   0.077   0.231   0.043       9/13     0.118     76
+  F3_neighbour_max           0.9125   0.0352    0.077   0.077   0.308   0.026       8/13     0.038    212
+  F4_neighbour_median        0.6415   0.1267    0.077   0.231   0.231   0.103       3/13     0.176     17
+  F5_weighted_blend          0.9951   0.5780    0.154   0.846   1.000   0.333      13/13     0.203     64
+  F5b_symmetric_degree       0.9897   0.4403    0.077   0.769   0.923   0.312      13/13     0.224     58
+
+
+==============================================================================================================
+  TABLE 2 — s2 INSIDER operator comparison
+  operator                      ROC   PR-AUC   R@0.1%    R@1%    R@5%    P@1%   incident  inc prec   size
+  ---------------------------------------------------------------------------------------------------------
+  F0_anomaly_lift            0.9150   0.1005    0.067   0.133   0.378   0.081      31/45     0.215    144  <- INCUMBENT
+  F_ueba_only                0.9987   0.7395    0.622   1.000   1.000   0.398      45/45     0.200    225  <- no fusion
+  F1_neighbour_mean          0.7418   0.0122    0.000   0.000   0.000   0.000       0/45     0.000    133
+  F2_degree_norm_mass        0.8055   0.0263    0.022   0.089   0.089   0.056       6/45     0.025    237
+  F3_neighbour_max           0.9140   0.0681    0.244   0.244   0.489   0.128      22/45     0.075    292
+  F4_neighbour_median        0.7714   0.0282    0.000   0.000   0.311   0.000      14/45     0.059    238
+  F5_weighted_blend          0.9948   0.4368    0.156   0.822   1.000   0.352      45/45     0.202    223
+  F5b_symmetric_degree       0.9970   0.6385    0.444   0.956   1.000   0.387      45/45     0.227    198
+
+
+==============================================================================================================
+  TABLE 3 — OT regression check vs Phase 4
+  operator                      ROC   PR-AUC   R@0.1%    R@1%    R@5%    P@1%   incident  inc prec   size
+  ---------------------------------------------------------------------------------------------------------
+  F0_anomaly_lift            0.8029   0.0531    0.000   0.000   0.100   0.000       4/30     0.800      5  <- INCUMBENT
+  F_ueba_only                0.8951   0.3468    0.033   0.500   0.667   0.536      22/30     0.595     37  <- no fusion
+  F1_neighbour_mean          0.7351   0.0454    0.000   0.000   0.200   0.000       6/30     0.545     11
+  F2_degree_norm_mass        0.9333   0.6080    0.400   0.633   0.667   0.594      20/30     0.444     45
+  F3_neighbour_max           0.8440   0.0863    0.000   0.000   0.467   0.000      14/30     0.173     81
+  F4_neighbour_median        0.6045   0.0307    0.000   0.000   0.000   0.000       0/30     0.000    126
+  F5_weighted_blend          0.9261   0.3083    0.000   0.433   0.633   0.500      22/30     0.846     26
+  F5b_symmetric_degree       0.8974   0.3213    0.100   0.333   0.500   0.435      19/30     0.864     22
+
+  Phase 4 reference (full graph): F0 ROC 0.8029 PR 0.0531 inc 4/30 prec 0.800
+                                  F2 ROC 0.9333 PR 0.6080 inc 20/30 prec 0.444
+  Phase 4 headline 27/30 was on the HOST-PRUNED graph, a different topology.
+
+
+==============================================================================================================
+  TABLE 4 — OPERATOR SELECTION (dev scenarios only; frozen sets untouched)
+    selection metric : incident_recall + 0.25 * incident_precision
+    dev seeds        : [4242, 777, 31337]
+    excluded         : F0_anomaly_lift, F_ueba_only
+
+    MODE B global ranking (mean criterion over s1+s2 dev):
+      F5b_symmetric_degree      1.0604
+      F5_weighted_blend         1.0558
+      F3_neighbour_max          0.5754
+      F2_degree_norm_mass       0.3181
+      F4_neighbour_median       0.2447
+      F1_neighbour_mean         0.1176
+    MODE A per-scenario : {'s1': 'F5b_symmetric_degree', 's2': 'F5b_symmetric_degree'}
+    MODE B selected     : F5b_symmetric_degree
+
+    SINGLE frozen evaluation after freezing the operator:
+    scenariowhy                   operator                      ROC   PR-AUC   incident  inc prec
+    s1    incumbent             F0_anomaly_lift            0.9509   0.2389      13/13     0.217
+    s1    MODE A per-scenario   F5b_symmetric_degree       0.9897   0.4403      13/13     0.224
+    s1    MODE B global         F5b_symmetric_degree       0.9897   0.4403      13/13     0.224
+    s2    incumbent             F0_anomaly_lift            0.9150   0.1005      31/45     0.215
+    s2    MODE A per-scenario   F5b_symmetric_degree       0.9970   0.6385      45/45     0.227
+    s2    MODE B global         F5b_symmetric_degree       0.9970   0.6385      45/45     0.227
+
+
+==============================================================================================================
+  TABLE 5 — REAL vs RANDOM vs DEGREE-PRESERVING topology
+  scen operator                topology                         ROC   incident        inc prec
+  ----------------------------------------------------------------------------------------------
+  ot   F0_anomaly_lift         degree_preserving      0.8973±0.0040   22.3/30      0.486±0.027
+  ot   F0_anomaly_lift         random                 0.8939±0.0061   22.0/30      0.595±0.013
+  ot   F0_anomaly_lift         real                          0.8029    4.0/30            0.800
+  ot   F5b_symmetric_degree    degree_preserving      0.8246±0.0043   18.7/30      0.767±0.022
+  ot   F5b_symmetric_degree    random                 0.8919±0.0053   20.7/30      0.591±0.020
+  ot   F5b_symmetric_degree    real                          0.8974   19.0/30            0.864
+  s1   F0_anomaly_lift         degree_preserving      0.9956±0.0001   13.0/13      0.151±0.002
+  s1   F0_anomaly_lift         random                 0.9966±0.0002   13.0/13      0.240±0.011
+  s1   F0_anomaly_lift         real                          0.9509   13.0/13            0.217
+  s1   F5b_symmetric_degree    degree_preserving      0.9950±0.0004   13.0/13      0.520±0.000
+  s1   F5b_symmetric_degree    random                 0.9983±0.0002   13.0/13      0.240±0.008
+  s1   F5b_symmetric_degree    real                          0.9897   13.0/13            0.224
+  s2   F0_anomaly_lift         degree_preserving      0.9919±0.0001   45.0/45      0.165±0.003
+  s2   F0_anomaly_lift         random                 0.9964±0.0003   45.0/45      0.213±0.005
+  s2   F0_anomaly_lift         real                          0.9150   31.0/45            0.215
+  s2   F5b_symmetric_degree    degree_preserving      0.9982±0.0001   45.0/45      0.421±0.020
+  s2   F5b_symmetric_degree    random                 0.9979±0.0003   45.0/45      0.212±0.002
+  s2   F5b_symmetric_degree    real                          0.9970   45.0/45            0.227
+
+
+==============================================================================================================
+  TABLE 6 — DEGREE-STRATIFIED recall @1% FPR, and score-distribution diagnosis
+
+  s1: mean degree 91.14 (malicious 43.23, benign 91.43), isolated 0
+    operator                      d0      d1    d2-5   d6-20    d>20  separation  buried%
+    F0_anomaly_lift            -      1.000   -      1.000   0.100      0.4509    69.2%
+    F_ueba_only                -      1.000   -      1.000   1.000      0.4988     0.0%
+    F1_neighbour_mean          -      1.000   -      1.000   0.000      0.1897    76.9%
+    F2_degree_norm_mass        -      1.000   -      0.000   0.000      0.3924    92.3%
+    F3_neighbour_max           -      0.000   -      0.000   0.100      0.4125    92.3%
+    F4_neighbour_median        -      1.000   -      1.000   0.000      0.1415    76.9%
+    F5_weighted_blend          -      1.000   -      1.000   0.800      0.4951    15.4%
+    F5b_symmetric_degree       -      0.000   -      1.000   0.800      0.4897    23.1%
+
+  s2: mean degree 116.31 (malicious 124.18, benign 116.26), isolated 0
+    operator                      d0      d1    d2-5   d6-20    d>20  separation  buried%
+    F0_anomaly_lift            -      -      -      -      0.133      0.4150    86.7%
+    F_ueba_only                -      -      -      -      1.000      0.4987     0.0%
+    F1_neighbour_mean          -      -      -      -      0.000      0.2418   100.0%
+    F2_degree_norm_mass        -      -      -      -      0.089      0.3055    91.1%
+    F3_neighbour_max           -      -      -      -      0.244      0.4140    75.6%
+    F4_neighbour_median        -      -      -      -      0.000      0.2714   100.0%
+    F5_weighted_blend          -      -      -      -      0.822      0.4948    17.8%
+    F5b_symmetric_degree       -      -      -      -      0.956      0.4970     4.4%
+
+  ot: mean degree 52.73 (malicious 36.4, benign 53.11), isolated 0
+    operator                      d0      d1    d2-5   d6-20    d>20  separation  buried%
+    F0_anomaly_lift            -      -      -      -      0.000      0.3029   100.0%
+    F_ueba_only                -      -      -      -      0.500      0.3951    50.0%
+    F1_neighbour_mean          -      -      -      -      0.000      0.2351   100.0%
+    F2_degree_norm_mass        -      -      -      -      0.633      0.4333    36.7%
+    F3_neighbour_max           -      -      -      -      0.000      0.3440   100.0%
+    F4_neighbour_median        -      -      -      -      0.000      0.1045   100.0%
+    F5_weighted_blend          -      -      -      -      0.433      0.4261    56.7%
+    F5b_symmetric_degree       -      -      -      -      0.333      0.3974    66.7%
+
+  'buried%' = share of MALICIOUS events scoring below the benign 99th
+  percentile — i.e. events the operator pushes under a 1% FPR threshold.
+
+
+==============================================================================================================
+  TABLE 7 — PRECISION / FALSE-POSITIVE TRADE-OFF (frozen downstream)
+  scen operator                  malicious incident sz  false pos  inc prec  frag  weak rec  alerts
+  -------------------------------------------------------------------------------------------------
+  ot   F0_anomaly_lift                4/30           5          1     0.800     1         1     134
+  ot   F1_neighbour_mean              6/30          11          5     0.545     1         3     134
+  ot   F2_degree_norm_mass           20/30          45         25     0.444     1         9     134
+  ot   F3_neighbour_max              14/30          81         67     0.173     1         6     145
+  ot   F4_neighbour_median            0/30         126        126     0.000     0         0     133
+  ot   F5_weighted_blend             22/30          26          4     0.846     1         4     134
+  ot   F5b_symmetric_degree          19/30          22          3     0.864     1         2     134
+  ot   F_ueba_only                   22/30          37         15     0.595     1         4     134
+  s1   F0_anomaly_lift               13/13          60         47     0.217     1         4     213
+  s1   F1_neighbour_mean              3/13          38         35     0.079     1         1     213
+  s1   F2_degree_norm_mass            9/13          76         67     0.118     1         2     213
+  s1   F3_neighbour_max               8/13         212        204     0.038     1         2     212
+  s1   F4_neighbour_median            3/13          17         14     0.176     1         1     211
+  s1   F5_weighted_blend             13/13          64         51     0.203     1         4     213
+  s1   F5b_symmetric_degree          13/13          58         45     0.224     1         4     213
+  s1   F_ueba_only                   13/13          51         38     0.255     1         4     213
+  s2   F0_anomaly_lift               31/45         144        113     0.215     1        25     677
+  s2   F1_neighbour_mean              0/45         133        133     0.000     0         0     677
+  s2   F2_degree_norm_mass            6/45         237        231     0.025     1         4     677
+  s2   F3_neighbour_max              22/45         292        270     0.075     1        18     708
+  s2   F4_neighbour_median           14/45         238        224     0.059     1        11     691
+  s2   F5_weighted_blend             45/45         223        178     0.202     1        39     677
+  s2   F5b_symmetric_degree          45/45         198        153     0.227     1        39     677
+  s2   F_ueba_only                   45/45         225        180     0.200     1        39     677
+
+
+==============================================================================================================
+  TABLE 8 — CALIBRATION (requested vs actual FPR, threshold, alerts)
+  scen operator                    req   actual  threshold  alerts   recall    prec     ECE    Brier
+  --------------------------------------------------------------------------------------------------
+  ot   F0_anomaly_lift           0.001   0.0015     0.9990       2    0.000   0.000   0.478   0.3203
+  ot   F0_anomaly_lift           0.010   0.0100     0.9902      13    0.000   0.000   0.478   0.3203
+  ot   F0_anomaly_lift           0.050   0.0500     0.9489      68    0.100   0.044   0.478   0.3203
+  ot   F1_neighbour_mean         0.001   0.0015     0.9990       2    0.000   0.000   0.478   0.3233
+  ot   F1_neighbour_mean         0.010   0.0100     0.9902      13    0.000   0.000   0.478   0.3233
+  ot   F1_neighbour_mean         0.050   0.0500     0.9467      71    0.200   0.085   0.478   0.3233
+  ot   F2_degree_norm_mass       0.001   0.0015     0.9900      14    0.400   0.857   0.478   0.3146
+  ot   F2_degree_norm_mass       0.010   0.0100     0.9759      32    0.633   0.594   0.478   0.3146
+  ot   F2_degree_norm_mass       0.050   0.0500     0.9361      85    0.667   0.235   0.478   0.3146
+  ot   F3_neighbour_max          0.001   0.0246     0.9883      32    0.000   0.000   0.478   0.3184
+  ot   F3_neighbour_max          0.010   0.0246     0.9883      32    0.000   0.000   0.478   0.3184
+  ot   F3_neighbour_max          0.050   0.1008     0.9218     145    0.467   0.097   0.478   0.3184
+  ot   F4_neighbour_median       0.001   0.0046     0.9977       6    0.000   0.000   0.478   0.3291
+  ot   F4_neighbour_median       0.010   0.0100     0.9899      13    0.000   0.000   0.478   0.3291
+  ot   F4_neighbour_median       0.050   0.0500     0.9512      65    0.000   0.000   0.478   0.3291
+  ot   F5_weighted_blend         0.001   0.0015     0.9990       2    0.000   0.000   0.478   0.3149
+  ot   F5_weighted_blend         0.010   0.0100     0.9805      26    0.433   0.500   0.478   0.3149
+  ot   F5_weighted_blend         0.050   0.0500     0.9369      84    0.633   0.226   0.478   0.3149
+  ot   F5b_symmetric_degree      0.001   0.0015     0.9968       5    0.100   0.600   0.478   0.3162
+  ot   F5b_symmetric_degree      0.010   0.0100     0.9827      23    0.333   0.435   0.478   0.3162
+  ot   F5b_symmetric_degree      0.050   0.0500     0.9399      80    0.500   0.188   0.478   0.3162
+  ot   F_ueba_only               0.001   0.0015     0.9985       3    0.033   0.333   0.478   0.3163
+  ot   F_ueba_only               0.010   0.0100     0.9790      28    0.500   0.536   0.478   0.3163
+  ot   F_ueba_only               0.050   0.0500     0.9361      85    0.667   0.235   0.478   0.3163
+  s1   F0_anomaly_lift           0.001   0.0014     0.9976       6    0.231   0.500   0.494   0.3281
+  s1   F0_anomaly_lift           0.010   0.0104     0.9882      26    0.308   0.154   0.494   0.3281
+  s1   F0_anomaly_lift           0.050   0.0501     0.9484     110    0.308   0.036   0.494   0.3281
+  s1   F1_neighbour_mean         0.001   0.0014     0.9981       5    0.154   0.400   0.494   0.3313
+  s1   F1_neighbour_mean         0.010   0.0104     0.9887      25    0.231   0.120   0.494   0.3313
+  s1   F1_neighbour_mean         0.050   0.0501     0.9489     109    0.231   0.028   0.494   0.3313
+  s1   F2_degree_norm_mass       0.001   0.0014     0.9985       4    0.077   0.250   0.494   0.3288
+  s1   F2_degree_norm_mass       0.010   0.0104     0.9896      23    0.077   0.043   0.494   0.3288
+  s1   F2_degree_norm_mass       0.050   0.0501     0.9489     109    0.231   0.028   0.494   0.3288
+  s1   F3_neighbour_max          0.001   0.0175     0.9913      38    0.077   0.026   0.494   0.3284
+  s1   F3_neighbour_max          0.010   0.0175     0.9913      38    0.077   0.026   0.494   0.3284
+  s1   F3_neighbour_max          0.050   0.0761     0.9396     165    0.308   0.024   0.494   0.3284
+  s1   F4_neighbour_median       0.001   0.0038     0.9979       9    0.077   0.111   0.494   0.3318
+  s1   F4_neighbour_median       0.010   0.0123     0.9880      29    0.231   0.103   0.494   0.3318
+  s1   F4_neighbour_median       0.050   0.0515     0.9516     112    0.231   0.027   0.494   0.3318
+  s1   F5_weighted_blend         0.001   0.0014     0.9981       5    0.154   0.400   0.494   0.3276
+  s1   F5_weighted_blend         0.010   0.0104     0.9849      33    0.846   0.333   0.494   0.3276
+  s1   F5_weighted_blend         0.050   0.0501     0.9442     119    1.000   0.109   0.494   0.3276
+  s1   F5b_symmetric_degree      0.001   0.0014     0.9985       4    0.077   0.250   0.494   0.3276
+  s1   F5b_symmetric_degree      0.010   0.0104     0.9854      32    0.769   0.312   0.494   0.3276
+  s1   F5b_symmetric_degree      0.050   0.0501     0.9447     118    0.923   0.102   0.494   0.3276
+  s1   F_ueba_only               0.001   0.0014     0.9956      11    0.615   0.727   0.494   0.3275
+  s1   F_ueba_only               0.010   0.0104     0.9840      35    1.000   0.371   0.494   0.3275
+  s1   F_ueba_only               0.050   0.0501     0.9442     119    1.000   0.109   0.494   0.3275
+  s2   F0_anomaly_lift           0.001   0.0010     0.9986      10    0.067   0.300   0.493   0.3279
+  s2   F0_anomaly_lift           0.010   0.0101     0.9892      74    0.133   0.081   0.493   0.3279
+  s2   F0_anomaly_lift           0.050   0.0500     0.9478     353    0.378   0.048   0.493   0.3279
+  s2   F1_neighbour_mean         0.001   0.0010     0.9990       7    0.000   0.000   0.493   0.3302
+  s2   F1_neighbour_mean         0.010   0.0101     0.9901      68    0.000   0.000   0.493   0.3302
+  s2   F1_neighbour_mean         0.050   0.0500     0.9503     336    0.000   0.000   0.493   0.3302
+  s2   F2_degree_norm_mass       0.001   0.0010     0.9989       8    0.022   0.125   0.493   0.3294
+  s2   F2_degree_norm_mass       0.010   0.0101     0.9895      72    0.089   0.056   0.493   0.3294
+  s2   F2_degree_norm_mass       0.050   0.0500     0.9497     340    0.089   0.012   0.493   0.3294
+  s2   F3_neighbour_max          0.001   0.0112     0.9937      86    0.244   0.128   0.493   0.3279
+  s2   F3_neighbour_max          0.010   0.0112     0.9937      86    0.244   0.128   0.493   0.3279
+  s2   F3_neighbour_max          0.050   0.0706     0.9447     496    0.489   0.044   0.493   0.3279
+  s2   F4_neighbour_median       0.001   0.0010     0.9989       7    0.000   0.000   0.493   0.3298
+  s2   F4_neighbour_median       0.010   0.0101     0.9902      68    0.000   0.000   0.493   0.3298
+  s2   F4_neighbour_median       0.050   0.0509     0.9482     356    0.311   0.039   0.493   0.3298
+  s2   F5_weighted_blend         0.001   0.0010     0.9981      14    0.156   0.500   0.493   0.3269
+  s2   F5_weighted_blend         0.010   0.0101     0.9846     105    0.822   0.352   0.493   0.3269
+  s2   F5_weighted_blend         0.050   0.0500     0.9437     381    1.000   0.118   0.493   0.3269
+  s2   F5b_symmetric_degree      0.001   0.0010     0.9960      27    0.444   0.741   0.493   0.3268
+  s2   F5b_symmetric_degree      0.010   0.0101     0.9837     111    0.956   0.387   0.493   0.3268
+  s2   F5b_symmetric_degree      0.050   0.0500     0.9437     381    1.000   0.118   0.493   0.3268
+  s2   F_ueba_only               0.001   0.0010     0.9949      35    0.622   0.800   0.493   0.3268
+  s2   F_ueba_only               0.010   0.0101     0.9834     113    1.000   0.398   0.493   0.3268
+  s2   F_ueba_only               0.050   0.0500     0.9437     381    1.000   0.118   0.493   0.3268
+
+
+==============================================================================================================
+  TABLE 9 — EFFICIENCY (all operators are zero-parameter and torch-free)
+  scen operator                   nodes    edges  fusion s  params
+  ------------------------------------------------------------------
+  ot   F0_anomaly_lift             1330    35065     0.051       0
+  ot   F1_neighbour_mean           1330    35065     0.069       0
+  ot   F2_degree_norm_mass         1330    35065     0.011       0
+  ot   F3_neighbour_max            1330    35065     0.012       0
+  ot   F4_neighbour_median         1330    35065     0.019       0
+  ot   F5_weighted_blend           1330    35065     0.013       0
+  ot   F5b_symmetric_degree        1330    35065     0.022       0
+  ot   F_ueba_only                 1330    35065     0.000       0
+  s1   F0_anomaly_lift             2128    96973     0.186       0
+  s1   F1_neighbour_mean           2128    96973     0.035       0
+  s1   F2_degree_norm_mass         2128    96973     0.034       0
+  s1   F3_neighbour_max            2128    96973     0.034       0
+  s1   F4_neighbour_median         2128    96973     0.046       0
+  s1   F5_weighted_blend           2128    96973     0.036       0
+  s1   F5b_symmetric_degree        2128    96973     0.061       0
+  s1   F_ueba_only                 2128    96973     0.000       0
+  s2   F0_anomaly_lift             6762   393249     0.743       0
+  s2   F1_neighbour_mean           6762   393249     0.147       0
+  s2   F2_degree_norm_mass         6762   393249     0.135       0
+  s2   F3_neighbour_max            6762   393249     0.143       0
+  s2   F4_neighbour_median         6762   393249     0.183       0
+  s2   F5_weighted_blend           6762   393249     0.146       0
+  s2   F5b_symmetric_degree        6762   393249     0.254       0
+  s2   F_ueba_only                 6762   393249     0.001       0
+
+
+==============================================================================================================
+  TABLE 10 — RELATION ABLATION for the selected global operator
+  scen variant             ROC   PR-AUC    R@1%   incident  inc prec   size    edges
+  ------------------------------------------------------------------------------------
+  ot   real             0.8974   0.3213   0.333      19/30     0.864     22    35065
+  ot   no_host          0.9642   0.7209   0.767      27/30     0.551     49      102
+  ot   no_user          0.8876   0.4511   0.400      21/30     0.375     56      285
+  s1   real             0.9897   0.4403   0.769      13/13     0.224     58    96973
+  s1   no_other         0.9899   0.4458   0.769      13/13     0.224     58    96624
+  s2   real             0.9970   0.6385   0.956      45/45     0.227    198   393249
+  s2   no_host          0.9993   0.9558   0.978      45/45     0.158    284     2426
+  s2   no_other         0.9970   0.6380   0.956      45/45     0.228    197   391517
+  s2   no_user          0.9859   0.8316   0.844      40/45     0.727     55   184680
+
