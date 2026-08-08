@@ -364,3 +364,42 @@ phase3-ton:
 # The seven required tables, aggregated over seeds.
 phase3-report:
 	$(PYTHON) scripts/phase3_report.py
+
+# --- SENTINEL Phase 4: OT topology attribution + precision -------------------
+# Research only. FROZEN: UEBA, TAU, PR_ALPHA, incident assembly/scoring and the
+# scenario generator are untouched; only the graph/fusion mechanism varies.
+
+phase4-relations:
+	$(PYTHON) scripts/phase4_experiment.py relations $(if $(VARIANTS),--variants $(VARIANTS),)
+
+phase4-fusion:
+	$(PYTHON) scripts/phase4_experiment.py fusion $(if $(VARIANTS),--variants $(VARIANTS),)
+
+phase4-controls:
+	$(PYTHON) scripts/phase4_experiment.py controls $(if $(VARIANTS),--variants $(VARIANTS),)
+
+phase4-sparsify:
+	$(PYTHON) scripts/phase4_experiment.py sparsify $(if $(VARIANTS),--variants $(VARIANTS),)
+
+phase4-depth:
+	$(PYTHON) scripts/phase4_experiment.py depth $(if $(VARIANTS),--variants $(VARIANTS),)
+
+phase4-motifs:
+	$(PYTHON) scripts/phase4_experiment.py motifs $(if $(VARIANTS),--variants $(VARIANTS),)
+
+# Selects the graph configuration on INDEPENDENT dev OT scenarios, then
+# evaluates the frozen seed-1337 scenario exactly once.
+phase4-select:
+	$(PYTHON) scripts/phase4_experiment.py select
+
+phase4-report:
+	$(PYTHON) scripts/phase4_report.py
+
+# Regenerate the independent dev OT scenarios used for label-free selection.
+phase4-devdata:
+	@for s in 4242 777 31337; do \
+	  mkdir -p data/ot_dev$$s; \
+	  $(PYTHON) -m packages.scenario.ot_scenario --seed $$s --out data/ot_dev$$s/events.jsonl --ground-truth data/ot_dev$$s/ground_truth.json; \
+	  PRAHARI_SCENARIO_YAML=$(OT_YAML) $(PYTHON) -m services.ueba.features --events data/ot_dev$$s/events.jsonl --out data/ot_dev$$s/ueba_features.csv; \
+	  $(PYTHON) -m services.ueba.score --features data/ot_dev$$s/ueba_features.csv --out data/ot_dev$$s/ueba_scores.csv --no-write; \
+	done
