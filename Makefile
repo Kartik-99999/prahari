@@ -341,3 +341,26 @@ phase2-seqlen:
 # Aggregate seed distributions into the report tables.
 phase2-report:
 	$(PYTHON) scripts/phase2_report.py
+
+# --- SENTINEL Phase 3: topology attribution ---------------------------------
+# Research only (needs the optional torch extra). Downstream PRAHARI behaviour
+# is FROZEN: TAU, PR_ALPHA, incident assembly and scoring are untouched, so any
+# difference between arms is attributable to the fusion representation alone.
+
+# G0 no-graph MLP · G1 identity GCN · G2 real graph · G3 random rewire ·
+# G4 degree-preserving rewire · G7 anomaly-withheld · G8 incumbent PageRank.
+phase3-prahari:
+	$(PYTHON) scripts/phase3_experiment.py prahari $(if $(SCENARIO),--scenario $(SCENARIO),)
+
+# G5 edge-type ablations, edge-deletion sweep, edge-type permutation, G6 temporal.
+phase3-corrupt:
+	$(PYTHON) scripts/phase3_experiment.py corrupt $(if $(SCENARIO),--scenario $(SCENARIO),)
+
+# TON_IoT bipartite event<->entity graph. --attack-rate rebalances the 76.3%
+# attack prevalence, which otherwise inverts the anomaly-detection assumption.
+phase3-ton:
+	$(PYTHON) scripts/phase3_experiment.py ton --attack-rate $(if $(RATE),$(RATE),0.10)
+
+# The seven required tables, aggregated over seeds.
+phase3-report:
+	$(PYTHON) scripts/phase3_report.py
