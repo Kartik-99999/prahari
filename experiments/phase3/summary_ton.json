@@ -1,0 +1,4312 @@
+[
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G0",
+      "label": "G0_mlp_nograph",
+      "seed": 42,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8949503263888889,
+      "pr_auc": 0.43356205220419386,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986775,
+          "alerts": 529,
+          "recall": 0.04225,
+          "precision": 0.31947,
+          "tp": 169,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.901101,
+          "alerts": 3956,
+          "recall": 0.539,
+          "precision": 0.54499,
+          "tp": 2156,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 155,
+          "recall": 0.03875,
+          "precision": 0.3875
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1078,
+          "recall": 0.2695,
+          "precision": 0.539
+        }
+      },
+      "calibration": {
+        "brier": 0.262215,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 1.747,
+      "inference_seconds": 0.0055,
+      "nodes_per_second": 7249988.7,
+      "peak_rss_mb": 1177.6,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G0",
+      "label": "G0_mlp_nograph",
+      "seed": 1,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8836683090277777,
+      "pr_auc": 0.3717466367717026,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98705,
+          "alerts": 518,
+          "recall": 0.0395,
+          "precision": 0.30502,
+          "tp": 158,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.926001,
+          "alerts": 2960,
+          "recall": 0.29,
+          "precision": 0.39189,
+          "tp": 1160,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 137,
+          "recall": 0.03425,
+          "precision": 0.3425
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1072,
+          "recall": 0.268,
+          "precision": 0.536
+        }
+      },
+      "calibration": {
+        "brier": 0.264246,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 1.687,
+      "inference_seconds": 0.0033,
+      "nodes_per_second": 12057726.4,
+      "peak_rss_mb": 1242.2,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G0",
+      "label": "G0_mlp_nograph",
+      "seed": 7,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8748835729166666,
+      "pr_auc": 0.34923287726498053,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986425,
+          "alerts": 543,
+          "recall": 0.04575,
+          "precision": 0.33702,
+          "tp": 183,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928101,
+          "alerts": 2876,
+          "recall": 0.269,
+          "precision": 0.37413,
+          "tp": 1076,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 8,
+          "recall": 0.002,
+          "precision": 0.2
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 154,
+          "recall": 0.0385,
+          "precision": 0.385
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 818,
+          "recall": 0.2045,
+          "precision": 0.409
+        }
+      },
+      "calibration": {
+        "brier": 0.265827,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 1.683,
+      "inference_seconds": 0.0033,
+      "nodes_per_second": 12097080.3,
+      "peak_rss_mb": 1244.7,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G0",
+      "label": "G0_mlp_nograph",
+      "seed": 13,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8622138993055555,
+      "pr_auc": 0.33022403727056515,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.001,
+          "threshold": 0.99865,
+          "alerts": 54,
+          "recall": 0.0045,
+          "precision": 0.33333,
+          "tp": 18,
+          "fp": 36
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98705,
+          "alerts": 518,
+          "recall": 0.0395,
+          "precision": 0.30502,
+          "tp": 158,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928201,
+          "alerts": 2872,
+          "recall": 0.268,
+          "precision": 0.37326,
+          "tp": 1072,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 155,
+          "recall": 0.03875,
+          "precision": 0.3875
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1069,
+          "recall": 0.26725,
+          "precision": 0.5345
+        }
+      },
+      "calibration": {
+        "brier": 0.268108,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 1.679,
+      "inference_seconds": 0.0035,
+      "nodes_per_second": 11560556.7,
+      "peak_rss_mb": 1246.0,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G0",
+      "label": "G0_mlp_nograph",
+      "seed": 2024,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8802223159722222,
+      "pr_auc": 0.37277916174343345,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.985651,
+          "alerts": 574,
+          "recall": 0.0535,
+          "precision": 0.37282,
+          "tp": 214,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05014,
+          "threshold": 0.928237,
+          "alerts": 2881,
+          "recall": 0.269,
+          "precision": 0.37348,
+          "tp": 1076,
+          "fp": 1805
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 146,
+          "recall": 0.0365,
+          "precision": 0.365
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1071,
+          "recall": 0.26775,
+          "precision": 0.5355
+        }
+      },
+      "calibration": {
+        "brier": 0.264866,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 1.676,
+      "inference_seconds": 0.0033,
+      "nodes_per_second": 11991004.3,
+      "peak_rss_mb": 1249.0,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G1",
+      "label": "G1_gcn_identity",
+      "seed": 42,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8949503263888889,
+      "pr_auc": 0.43356205220419386,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986775,
+          "alerts": 529,
+          "recall": 0.04225,
+          "precision": 0.31947,
+          "tp": 169,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.901101,
+          "alerts": 3956,
+          "recall": 0.539,
+          "precision": 0.54499,
+          "tp": 2156,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 155,
+          "recall": 0.03875,
+          "precision": 0.3875
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1078,
+          "recall": 0.2695,
+          "precision": 0.539
+        }
+      },
+      "calibration": {
+        "brier": 0.262215,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 2.872,
+      "inference_seconds": 0.0067,
+      "nodes_per_second": 5928743.6,
+      "peak_rss_mb": 1255.2,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G1",
+      "label": "G1_gcn_identity",
+      "seed": 1,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8836683090277777,
+      "pr_auc": 0.3717466367717026,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98705,
+          "alerts": 518,
+          "recall": 0.0395,
+          "precision": 0.30502,
+          "tp": 158,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.926001,
+          "alerts": 2960,
+          "recall": 0.29,
+          "precision": 0.39189,
+          "tp": 1160,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 137,
+          "recall": 0.03425,
+          "precision": 0.3425
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1072,
+          "recall": 0.268,
+          "precision": 0.536
+        }
+      },
+      "calibration": {
+        "brier": 0.264246,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 2.874,
+      "inference_seconds": 0.007,
+      "nodes_per_second": 5713877.6,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G1",
+      "label": "G1_gcn_identity",
+      "seed": 7,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8748835729166666,
+      "pr_auc": 0.34923287726498053,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986425,
+          "alerts": 543,
+          "recall": 0.04575,
+          "precision": 0.33702,
+          "tp": 183,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928101,
+          "alerts": 2876,
+          "recall": 0.269,
+          "precision": 0.37413,
+          "tp": 1076,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 8,
+          "recall": 0.002,
+          "precision": 0.2
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 154,
+          "recall": 0.0385,
+          "precision": 0.385
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 818,
+          "recall": 0.2045,
+          "precision": 0.409
+        }
+      },
+      "calibration": {
+        "brier": 0.265827,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 2.868,
+      "inference_seconds": 0.0064,
+      "nodes_per_second": 6267790.7,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G1",
+      "label": "G1_gcn_identity",
+      "seed": 13,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8622138993055555,
+      "pr_auc": 0.33022403727056515,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.001,
+          "threshold": 0.99865,
+          "alerts": 54,
+          "recall": 0.0045,
+          "precision": 0.33333,
+          "tp": 18,
+          "fp": 36
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98705,
+          "alerts": 518,
+          "recall": 0.0395,
+          "precision": 0.30502,
+          "tp": 158,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928201,
+          "alerts": 2872,
+          "recall": 0.268,
+          "precision": 0.37326,
+          "tp": 1072,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 155,
+          "recall": 0.03875,
+          "precision": 0.3875
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1069,
+          "recall": 0.26725,
+          "precision": 0.5345
+        }
+      },
+      "calibration": {
+        "brier": 0.268108,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 2.897,
+      "inference_seconds": 0.0065,
+      "nodes_per_second": 6201109.1,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G1",
+      "label": "G1_gcn_identity",
+      "seed": 2024,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8802223159722222,
+      "pr_auc": 0.37277916174343345,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.985651,
+          "alerts": 574,
+          "recall": 0.0535,
+          "precision": 0.37282,
+          "tp": 214,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05014,
+          "threshold": 0.928237,
+          "alerts": 2881,
+          "recall": 0.269,
+          "precision": 0.37348,
+          "tp": 1076,
+          "fp": 1805
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 146,
+          "recall": 0.0365,
+          "precision": 0.365
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1071,
+          "recall": 0.26775,
+          "precision": 0.5355
+        }
+      },
+      "calibration": {
+        "brier": 0.264866,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 2.919,
+      "inference_seconds": 0.0064,
+      "nodes_per_second": 6214034.3,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G2",
+      "label": "G2_gcn_real",
+      "seed": 42,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8799074965277778,
+      "pr_auc": 0.3268950870600767,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.9885,
+          "alerts": 460,
+          "recall": 0.025,
+          "precision": 0.21739,
+          "tp": 100,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.926851,
+          "alerts": 2926,
+          "recall": 0.2815,
+          "precision": 0.38483,
+          "tp": 1126,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 98,
+          "recall": 0.0245,
+          "precision": 0.245
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 830,
+          "recall": 0.2075,
+          "precision": 0.415
+        }
+      },
+      "calibration": {
+        "brier": 0.264923,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.821,
+      "inference_seconds": 0.0129,
+      "nodes_per_second": 3090841.6,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G2",
+      "label": "G2_gcn_real",
+      "seed": 1,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8832869236111112,
+      "pr_auc": 0.32806190783761474,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.987675,
+          "alerts": 493,
+          "recall": 0.03325,
+          "precision": 0.26978,
+          "tp": 133,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.930076,
+          "alerts": 2797,
+          "recall": 0.24925,
+          "precision": 0.35645,
+          "tp": 997,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 10,
+          "recall": 0.0025,
+          "precision": 0.25
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 100,
+          "recall": 0.025,
+          "precision": 0.25
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 859,
+          "recall": 0.21475,
+          "precision": 0.4295
+        }
+      },
+      "calibration": {
+        "brier": 0.264315,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.871,
+      "inference_seconds": 0.0151,
+      "nodes_per_second": 2654045.3,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G2",
+      "label": "G2_gcn_real",
+      "seed": 7,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8743259895833333,
+      "pr_auc": 0.31532545240271515,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.001,
+          "threshold": 0.998825,
+          "alerts": 47,
+          "recall": 0.00275,
+          "precision": 0.23404,
+          "tp": 11,
+          "fp": 36
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98855,
+          "alerts": 458,
+          "recall": 0.0245,
+          "precision": 0.21397,
+          "tp": 98,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928176,
+          "alerts": 2873,
+          "recall": 0.26825,
+          "precision": 0.37348,
+          "tp": 1073,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 10,
+          "recall": 0.0025,
+          "precision": 0.25
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 90,
+          "recall": 0.0225,
+          "precision": 0.225
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 834,
+          "recall": 0.2085,
+          "precision": 0.417
+        }
+      },
+      "calibration": {
+        "brier": 0.265928,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.792,
+      "inference_seconds": 0.0126,
+      "nodes_per_second": 3162680.4,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G2",
+      "label": "G2_gcn_real",
+      "seed": 13,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8848539340277778,
+      "pr_auc": 0.34097205720731993,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986825,
+          "alerts": 527,
+          "recall": 0.04175,
+          "precision": 0.31689,
+          "tp": 167,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925001,
+          "alerts": 3000,
+          "recall": 0.3,
+          "precision": 0.4,
+          "tp": 1200,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 10,
+          "recall": 0.0025,
+          "precision": 0.25
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 117,
+          "recall": 0.02925,
+          "precision": 0.2925
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 829,
+          "recall": 0.20725,
+          "precision": 0.4145
+        }
+      },
+      "calibration": {
+        "brier": 0.264032,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.084,
+      "inference_seconds": 0.0149,
+      "nodes_per_second": 2680403.7,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G2",
+      "label": "G2_gcn_real",
+      "seed": 2024,
+      "graph_sha256": "740be737ee8dda055df312fa20d91289a18e37eb80f5518dc32afa35d3eec6ce",
+      "edge_sha256": "b6cc1b8821ffce1b1e0f7f19ac2092efea380e3b08f49fb48982459071a4811f",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.882110986111111,
+      "pr_auc": 0.33437123429054655,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.988025,
+          "alerts": 479,
+          "recall": 0.02975,
+          "precision": 0.24843,
+          "tp": 119,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.927476,
+          "alerts": 2901,
+          "recall": 0.27525,
+          "precision": 0.37952,
+          "tp": 1101,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 10,
+          "recall": 0.0025,
+          "precision": 0.25
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 102,
+          "recall": 0.0255,
+          "precision": 0.255
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 859,
+          "recall": 0.21475,
+          "precision": 0.4295
+        }
+      },
+      "calibration": {
+        "brier": 0.264526,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.906,
+      "inference_seconds": 0.0129,
+      "nodes_per_second": 3091419.2,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G3",
+      "label": "G3_gcn_random",
+      "seed": 42,
+      "graph_sha256": "bf2ba3a9c92c36ffcb229ee311f16d36a13a3a51b6e44aa0415446d52096d7b5",
+      "edge_sha256": "1e5a206964bd6f8b99c37f3e73337dc267d274e23690df927fbaa6736c9f8aa2",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "random_rewire",
+        "seed": 42,
+        "preserves": "node types + edge count"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8457712152777779,
+      "pr_auc": 0.3321307089111285,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99885,
+          "alerts": 47,
+          "recall": 0.0025,
+          "precision": 0.21277,
+          "tp": 10,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.9893,
+          "alerts": 428,
+          "recall": 0.017,
+          "precision": 0.15888,
+          "tp": 68,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924051,
+          "alerts": 3038,
+          "recall": 0.3095,
+          "precision": 0.4075,
+          "tp": 1238,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 10,
+          "recall": 0.0025,
+          "precision": 0.25
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 68,
+          "recall": 0.017,
+          "precision": 0.17
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1045,
+          "recall": 0.26125,
+          "precision": 0.5225
+        }
+      },
+      "calibration": {
+        "brier": 0.271104,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.509,
+      "inference_seconds": 0.0143,
+      "nodes_per_second": 2795085.4,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G3",
+      "label": "G3_gcn_random",
+      "seed": 1,
+      "graph_sha256": "b6f96a122eb13996cfbea46ca345c2e2ca48813a685251e1752ac8a6e23ab9e7",
+      "edge_sha256": "a01a6efc27ba6e7d96a078a3f02e2857af17caab23e80c0327d8aabc3805a786",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "random_rewire",
+        "seed": 1,
+        "preserves": "node types + edge count"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8486574270833334,
+      "pr_auc": 0.3326636879070566,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.9987,
+          "alerts": 53,
+          "recall": 0.004,
+          "precision": 0.30189,
+          "tp": 16,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.989225,
+          "alerts": 431,
+          "recall": 0.01775,
+          "precision": 0.16473,
+          "tp": 71,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924378,
+          "alerts": 3025,
+          "recall": 0.30625,
+          "precision": 0.40496,
+          "tp": 1225,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 13,
+          "recall": 0.00325,
+          "precision": 0.325
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 71,
+          "recall": 0.01775,
+          "precision": 0.1775
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1040,
+          "recall": 0.26,
+          "precision": 0.52
+        }
+      },
+      "calibration": {
+        "brier": 0.270585,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.383,
+      "inference_seconds": 0.0146,
+      "nodes_per_second": 2741369.0,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G3",
+      "label": "G3_gcn_random",
+      "seed": 7,
+      "graph_sha256": "e6799a6e6ee5026ef516c3f32fd899b594f118f3480504e0621db7787f321c7a",
+      "edge_sha256": "ac53d09c362c765dd008139811543ae5076f1876bb6995cc3dd483cccda08963",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "random_rewire",
+        "seed": 7,
+        "preserves": "node types + edge count"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8532272291666666,
+      "pr_auc": 0.3318031651894261,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.9987,
+          "alerts": 53,
+          "recall": 0.004,
+          "precision": 0.30189,
+          "tp": 16,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.989375,
+          "alerts": 425,
+          "recall": 0.01625,
+          "precision": 0.15294,
+          "tp": 65,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.923851,
+          "alerts": 3046,
+          "recall": 0.3115,
+          "precision": 0.40906,
+          "tp": 1246,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 13,
+          "recall": 0.00325,
+          "precision": 0.325
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 65,
+          "recall": 0.01625,
+          "precision": 0.1625
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1062,
+          "recall": 0.2655,
+          "precision": 0.531
+        }
+      },
+      "calibration": {
+        "brier": 0.269762,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.361,
+      "inference_seconds": 0.0143,
+      "nodes_per_second": 2802780.5,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G3",
+      "label": "G3_gcn_random",
+      "seed": 13,
+      "graph_sha256": "5204e42e357865e3ace03ffe5508b48bd7748bf6927b421047440620810e10f2",
+      "edge_sha256": "61ec6280ebbdc2341f59e85d6142685461f09b5549fe518f53aa4344f1daf66c",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "random_rewire",
+        "seed": 13,
+        "preserves": "node types + edge count"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8504180347222222,
+      "pr_auc": 0.33501438550858287,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998725,
+          "alerts": 52,
+          "recall": 0.00375,
+          "precision": 0.28846,
+          "tp": 15,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98925,
+          "alerts": 430,
+          "recall": 0.0175,
+          "precision": 0.16279,
+          "tp": 70,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924776,
+          "alerts": 3009,
+          "recall": 0.30225,
+          "precision": 0.40179,
+          "tp": 1209,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 14,
+          "recall": 0.0035,
+          "precision": 0.35
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 70,
+          "recall": 0.0175,
+          "precision": 0.175
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1047,
+          "recall": 0.26175,
+          "precision": 0.5235
+        }
+      },
+      "calibration": {
+        "brier": 0.270268,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.445,
+      "inference_seconds": 0.0143,
+      "nodes_per_second": 2800270.8,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G3",
+      "label": "G3_gcn_random",
+      "seed": 2024,
+      "graph_sha256": "3c53e8b8fb0adb417a108c1d702673b2bf48b6248623d14cc7ca1ffe238cbc4b",
+      "edge_sha256": "74b7673954727a6c653c2a0a940447937aebbcb195bd271d6eaa0d9beeb56762",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "random_rewire",
+        "seed": 2024,
+        "preserves": "node types + edge count"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8494807604166665,
+      "pr_auc": 0.33466250672523334,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.9987,
+          "alerts": 53,
+          "recall": 0.004,
+          "precision": 0.30189,
+          "tp": 16,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.9892,
+          "alerts": 432,
+          "recall": 0.018,
+          "precision": 0.16667,
+          "tp": 72,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.923752,
+          "alerts": 3050,
+          "recall": 0.3125,
+          "precision": 0.40984,
+          "tp": 1250,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 13,
+          "recall": 0.00325,
+          "precision": 0.325
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 69,
+          "recall": 0.01725,
+          "precision": 0.1725
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1050,
+          "recall": 0.2625,
+          "precision": 0.525
+        }
+      },
+      "calibration": {
+        "brier": 0.270437,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.457,
+      "inference_seconds": 0.0157,
+      "nodes_per_second": 2552071.5,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G4",
+      "label": "G4_gcn_degpreserve",
+      "seed": 42,
+      "graph_sha256": "6f7c3f49ee412167568e3c61acb339cc812d00624ac9df15596abd570cdc00d9",
+      "edge_sha256": "c507552d58e5db27adcbcbc551e49f8a6fa0bd015b29ccb12d484f9deded3729",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "degree_preserving_rewire",
+        "seed": 42,
+        "swaps_performed": 230674,
+        "swaps_requested": 308970,
+        "preserves": "degree sequence + node types"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.815322388888889,
+      "pr_auc": 0.31623147812707814,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98635,
+          "alerts": 546,
+          "recall": 0.0465,
+          "precision": 0.34066,
+          "tp": 186,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924651,
+          "alerts": 3014,
+          "recall": 0.3035,
+          "precision": 0.40279,
+          "tp": 1214,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 135,
+          "recall": 0.03375,
+          "precision": 0.3375
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1078,
+          "recall": 0.2695,
+          "precision": 0.539
+        }
+      },
+      "calibration": {
+        "brier": 0.276585,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.016,
+      "inference_seconds": 0.0134,
+      "nodes_per_second": 2994665.8,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G4",
+      "label": "G4_gcn_degpreserve",
+      "seed": 1,
+      "graph_sha256": "bb219e195e07c17e25eae36fd288b1bf9646a98e011f1ce2747bc8df1f83c1d1",
+      "edge_sha256": "82cf4617e91aa13200f0b714a7e02bc8ae3def4f2fcc15e697311d86d995d8e6",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "degree_preserving_rewire",
+        "seed": 1,
+        "swaps_performed": 231258,
+        "swaps_requested": 308970,
+        "preserves": "degree sequence + node types"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8277989895833334,
+      "pr_auc": 0.319566604711623,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986625,
+          "alerts": 535,
+          "recall": 0.04375,
+          "precision": 0.3271,
+          "tp": 175,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925226,
+          "alerts": 2991,
+          "recall": 0.29775,
+          "precision": 0.39819,
+          "tp": 1191,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 17,
+          "recall": 0.00425,
+          "precision": 0.425
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 143,
+          "recall": 0.03575,
+          "precision": 0.3575
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1026,
+          "recall": 0.2565,
+          "precision": 0.513
+        }
+      },
+      "calibration": {
+        "brier": 0.274339,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.943,
+      "inference_seconds": 0.0137,
+      "nodes_per_second": 2923264.2,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G4",
+      "label": "G4_gcn_degpreserve",
+      "seed": 7,
+      "graph_sha256": "c5054a3a6ee171f78739a98832a680189f8981d5d9300f059afd4fcef9309f8e",
+      "edge_sha256": "fbbc7b8cb8d9fe1c58ae2049928e3c8bd4e94fcd6d26e25fc8a4b0dffc90899c",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "degree_preserving_rewire",
+        "seed": 7,
+        "swaps_performed": 231240,
+        "swaps_requested": 308970,
+        "preserves": "degree sequence + node types"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8087646284722223,
+      "pr_auc": 0.3021020384966098,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98595,
+          "alerts": 562,
+          "recall": 0.0505,
+          "precision": 0.35943,
+          "tp": 202,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924451,
+          "alerts": 3022,
+          "recall": 0.3055,
+          "precision": 0.40437,
+          "tp": 1222,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 17,
+          "recall": 0.00425,
+          "precision": 0.425
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 132,
+          "recall": 0.033,
+          "precision": 0.33
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1047,
+          "recall": 0.26175,
+          "precision": 0.5235
+        }
+      },
+      "calibration": {
+        "brier": 0.277765,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.983,
+      "inference_seconds": 0.0134,
+      "nodes_per_second": 2978083.0,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G4",
+      "label": "G4_gcn_degpreserve",
+      "seed": 13,
+      "graph_sha256": "d5f9ccba8525ca4562b4eb7780fab5d1d59ab7f8d3002a5aeeddb6e35fdab77e",
+      "edge_sha256": "f9095843e3404ed498536a525882cf09e8fb13e38612e4c5e252201426907125",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "degree_preserving_rewire",
+        "seed": 13,
+        "swaps_performed": 230358,
+        "swaps_requested": 308970,
+        "preserves": "degree sequence + node types"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8243422361111111,
+      "pr_auc": 0.32473894845734497,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98655,
+          "alerts": 538,
+          "recall": 0.0445,
+          "precision": 0.33086,
+          "tp": 178,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925327,
+          "alerts": 2987,
+          "recall": 0.29675,
+          "precision": 0.39739,
+          "tp": 1187,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 17,
+          "recall": 0.00425,
+          "precision": 0.425
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 148,
+          "recall": 0.037,
+          "precision": 0.37
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1080,
+          "recall": 0.27,
+          "precision": 0.54
+        }
+      },
+      "calibration": {
+        "brier": 0.274962,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.427,
+      "inference_seconds": 0.0151,
+      "nodes_per_second": 2648743.5,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G4",
+      "label": "G4_gcn_degpreserve",
+      "seed": 2024,
+      "graph_sha256": "9ae8f64d6f733a10b05dc888b2c8a1bd834906c0166fc194ea969d3e66cd885a",
+      "edge_sha256": "73d4e25522b25c6a20d10393b23e5e8623bbb34092e6b957bf5e3a048343aff0",
+      "n_nodes": 40598,
+      "n_edges": 102990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "degree_preserving_rewire",
+        "seed": 2024,
+        "swaps_performed": 230637,
+        "swaps_requested": 308970,
+        "preserves": "degree sequence + node types"
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8249865000000001,
+      "pr_auc": 0.3310622418084604,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.986475,
+          "alerts": 541,
+          "recall": 0.04525,
+          "precision": 0.33457,
+          "tp": 181,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.924402,
+          "alerts": 3024,
+          "recall": 0.306,
+          "precision": 0.40476,
+          "tp": 1224,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 164,
+          "recall": 0.041,
+          "precision": 0.41
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1091,
+          "recall": 0.27275,
+          "precision": 0.5455
+        }
+      },
+      "calibration": {
+        "brier": 0.274846,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 6.283,
+      "inference_seconds": 0.0135,
+      "nodes_per_second": 2972752.8,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_DST",
+      "seed": 42,
+      "graph_sha256": "2fdc00b3dbd91ff4030856679c172ee6f8de447ee8ab0dbdd7a8847e80172c76",
+      "edge_sha256": "113a24d24920272d37b8f8d250793a2d21238ec44d976da2748f485b18a9f284",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_DST",
+        "removed_relations": [
+          "HAS_DST"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8729454340277778,
+      "pr_auc": 0.3289722700156834,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.987675,
+          "alerts": 493,
+          "recall": 0.03325,
+          "precision": 0.26978,
+          "tp": 133,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05078,
+          "threshold": 0.924688,
+          "alerts": 3033,
+          "recall": 0.30125,
+          "precision": 0.3973,
+          "tp": 1205,
+          "fp": 1828
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 133,
+          "recall": 0.03325,
+          "precision": 0.3325
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 942,
+          "recall": 0.2355,
+          "precision": 0.471
+        }
+      },
+      "calibration": {
+        "brier": 0.266176,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.705,
+      "inference_seconds": 0.0103,
+      "nodes_per_second": 3877503.1,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_DST",
+      "seed": 1,
+      "graph_sha256": "2fdc00b3dbd91ff4030856679c172ee6f8de447ee8ab0dbdd7a8847e80172c76",
+      "edge_sha256": "113a24d24920272d37b8f8d250793a2d21238ec44d976da2748f485b18a9f284",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_DST",
+        "removed_relations": [
+          "HAS_DST"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8778701979166665,
+      "pr_auc": 0.35010766906888213,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.980575,
+          "alerts": 777,
+          "recall": 0.10425,
+          "precision": 0.53668,
+          "tp": 417,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925476,
+          "alerts": 2981,
+          "recall": 0.29525,
+          "precision": 0.39618,
+          "tp": 1181,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 144,
+          "recall": 0.036,
+          "precision": 0.36
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 1084,
+          "recall": 0.271,
+          "precision": 0.542
+        }
+      },
+      "calibration": {
+        "brier": 0.26529,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.627,
+      "inference_seconds": 0.0103,
+      "nodes_per_second": 3866306.2,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_DST",
+      "seed": 7,
+      "graph_sha256": "2fdc00b3dbd91ff4030856679c172ee6f8de447ee8ab0dbdd7a8847e80172c76",
+      "edge_sha256": "113a24d24920272d37b8f8d250793a2d21238ec44d976da2748f485b18a9f284",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_DST",
+        "removed_relations": [
+          "HAS_DST"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8640113506944445,
+      "pr_auc": 0.3109868031273437,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98325,
+          "alerts": 670,
+          "recall": 0.0775,
+          "precision": 0.46269,
+          "tp": 310,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.931351,
+          "alerts": 2746,
+          "recall": 0.2365,
+          "precision": 0.3445,
+          "tp": 946,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 12,
+          "recall": 0.003,
+          "precision": 0.3
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 139,
+          "recall": 0.03475,
+          "precision": 0.3475
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 673,
+          "recall": 0.16825,
+          "precision": 0.3365
+        }
+      },
+      "calibration": {
+        "brier": 0.267784,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.667,
+      "inference_seconds": 0.0103,
+      "nodes_per_second": 3873451.2,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_SRC",
+      "seed": 42,
+      "graph_sha256": "e8acc80364910b9331df1f87c94339889165839ff93251f5eb94fef738aa53b6",
+      "edge_sha256": "13ce4caa1ba240f3ef5208280955519efe57673951561f0b91386f06b96b49c1",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_SRC",
+        "removed_relations": [
+          "HAS_SRC"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8448529687499999,
+      "pr_auc": 0.3100282133042519,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98835,
+          "alerts": 466,
+          "recall": 0.0265,
+          "precision": 0.22747,
+          "tp": 106,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925176,
+          "alerts": 2993,
+          "recall": 0.29825,
+          "precision": 0.3986,
+          "tp": 1193,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 78,
+          "recall": 0.0195,
+          "precision": 0.195
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 946,
+          "recall": 0.2365,
+          "precision": 0.473
+        }
+      },
+      "calibration": {
+        "brier": 0.271233,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.661,
+      "inference_seconds": 0.0112,
+      "nodes_per_second": 3560210.1,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_SRC",
+      "seed": 1,
+      "graph_sha256": "e8acc80364910b9331df1f87c94339889165839ff93251f5eb94fef738aa53b6",
+      "edge_sha256": "13ce4caa1ba240f3ef5208280955519efe57673951561f0b91386f06b96b49c1",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_SRC",
+        "removed_relations": [
+          "HAS_SRC"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8367499687500001,
+      "pr_auc": 0.3047349216865866,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.988275,
+          "alerts": 469,
+          "recall": 0.02725,
+          "precision": 0.23241,
+          "tp": 109,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.928476,
+          "alerts": 2861,
+          "recall": 0.26525,
+          "precision": 0.37085,
+          "tp": 1061,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 84,
+          "recall": 0.021,
+          "precision": 0.21
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 828,
+          "recall": 0.207,
+          "precision": 0.414
+        }
+      },
+      "calibration": {
+        "brier": 0.272691,
+        "ece": 0.400013
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.671,
+      "inference_seconds": 0.0102,
+      "nodes_per_second": 3917535.9,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_HAS_SRC",
+      "seed": 7,
+      "graph_sha256": "e8acc80364910b9331df1f87c94339889165839ff93251f5eb94fef738aa53b6",
+      "edge_sha256": "13ce4caa1ba240f3ef5208280955519efe57673951561f0b91386f06b96b49c1",
+      "n_nodes": 40598,
+      "n_edges": 62990,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:HAS_SRC",
+        "removed_relations": [
+          "HAS_SRC"
+        ],
+        "edges_before": 102990,
+        "edges_after": 62990
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8495923020833334,
+      "pr_auc": 0.2863063580926206,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.998825,
+          "alerts": 48,
+          "recall": 0.00275,
+          "precision": 0.22917,
+          "tp": 11,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.987175,
+          "alerts": 513,
+          "recall": 0.03825,
+          "precision": 0.29825,
+          "tp": 153,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.934826,
+          "alerts": 2607,
+          "recall": 0.20175,
+          "precision": 0.30955,
+          "tp": 807,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 11,
+          "recall": 0.00275,
+          "precision": 0.275
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 98,
+          "recall": 0.0245,
+          "precision": 0.245
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 717,
+          "recall": 0.17925,
+          "precision": 0.3585
+        }
+      },
+      "calibration": {
+        "brier": 0.27038,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 4.653,
+      "inference_seconds": 0.0109,
+      "nodes_per_second": 3676076.6,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_USES_SERVICE",
+      "seed": 42,
+      "graph_sha256": "89dacbeeec945e497b9320182b85a5aa3802ef28e554dc88d947202878e8f6a4",
+      "edge_sha256": "7655ff23c261856eebdfba53657e82e83d66dfe7da5302c9b204e6a7161ecfbf",
+      "n_nodes": 40598,
+      "n_edges": 80000,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:USES_SERVICE",
+        "removed_relations": [
+          "USES_SERVICE"
+        ],
+        "edges_before": 102990,
+        "edges_after": 80000
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8972320694444444,
+      "pr_auc": 0.36587841309490454,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.9877,
+          "alerts": 492,
+          "recall": 0.033,
+          "precision": 0.26829,
+          "tp": 132,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.92633,
+          "alerts": 2947,
+          "recall": 0.28675,
+          "precision": 0.38921,
+          "tp": 1147,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 17,
+          "recall": 0.00425,
+          "precision": 0.425
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 113,
+          "recall": 0.02825,
+          "precision": 0.2825
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 888,
+          "recall": 0.222,
+          "precision": 0.444
+        }
+      },
+      "calibration": {
+        "brier": 0.261804,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.138,
+      "inference_seconds": 0.0116,
+      "nodes_per_second": 3456706.7,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_USES_SERVICE",
+      "seed": 1,
+      "graph_sha256": "89dacbeeec945e497b9320182b85a5aa3802ef28e554dc88d947202878e8f6a4",
+      "edge_sha256": "7655ff23c261856eebdfba53657e82e83d66dfe7da5302c9b204e6a7161ecfbf",
+      "n_nodes": 40598,
+      "n_edges": 80000,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:USES_SERVICE",
+        "removed_relations": [
+          "USES_SERVICE"
+        ],
+        "edges_before": 102990,
+        "edges_after": 80000
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.8958642881944444,
+      "pr_auc": 0.35638249604323696,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.987675,
+          "alerts": 493,
+          "recall": 0.03325,
+          "precision": 0.26978,
+          "tp": 133,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05,
+          "threshold": 0.925735,
+          "alerts": 2971,
+          "recall": 0.29275,
+          "precision": 0.39414,
+          "tp": 1171,
+          "fp": 1800
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 17,
+          "recall": 0.00425,
+          "precision": 0.425
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 84,
+          "recall": 0.021,
+          "precision": 0.21
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 864,
+          "recall": 0.216,
+          "precision": 0.432
+        }
+      },
+      "calibration": {
+        "brier": 0.262051,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.126,
+      "inference_seconds": 0.0114,
+      "nodes_per_second": 3502652.4,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  },
+  {
+    "identity": {
+      "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+      "dataset": "ton_iot.network",
+      "arm": "G5",
+      "label": "G5_no_USES_SERVICE",
+      "seed": 7,
+      "graph_sha256": "89dacbeeec945e497b9320182b85a5aa3802ef28e554dc88d947202878e8f6a4",
+      "edge_sha256": "7655ff23c261856eebdfba53657e82e83d66dfe7da5302c9b204e6a7161ecfbf",
+      "n_nodes": 40598,
+      "n_edges": 80000,
+      "max_events": 40000,
+      "rebalance": {
+        "target_attack_rate": 0.1,
+        "seed": 42,
+        "n_after": 55556
+      },
+      "n_features": 89,
+      "tag": "ton"
+    },
+    "provenance": {
+      "libraries": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "scipy": "1.18.0",
+        "sklearn": "1.9.0",
+        "networkx": "3.6.1",
+        "pyod": "3.6.1",
+        "torch": "2.13.0"
+      },
+      "graph_config": {
+        "structure": "bipartite event<->entity",
+        "relations": [
+          "HAS_SRC",
+          "HAS_DST",
+          "USES_SERVICE"
+        ],
+        "max_events": 40000,
+        "subsample_seed": 42,
+        "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+        "corruption": "ablate:USES_SERVICE",
+        "removed_relations": [
+          "USES_SERVICE"
+        ],
+        "edges_before": 102990,
+        "edges_after": 80000
+      },
+      "dataset_fingerprint": {
+        "dataset_id": "ton_iot.network",
+        "adapter_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "raw_sha256": {
+          "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+        },
+        "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+        "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+        "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+        "n_records": 211043
+      }
+    },
+    "metrics": {
+      "roc_auc": 0.89099409375,
+      "pr_auc": 0.35949498195239415,
+      "fair_operating_points": {
+        "0.001": {
+          "requested_fpr": 0.001,
+          "actual_fpr": 0.00103,
+          "threshold": 0.99865,
+          "alerts": 55,
+          "recall": 0.0045,
+          "precision": 0.32727,
+          "tp": 18,
+          "fp": 37
+        },
+        "0.01": {
+          "requested_fpr": 0.01,
+          "actual_fpr": 0.01,
+          "threshold": 0.98765,
+          "alerts": 494,
+          "recall": 0.0335,
+          "precision": 0.27126,
+          "tp": 134,
+          "fp": 360
+        },
+        "0.05": {
+          "requested_fpr": 0.05,
+          "actual_fpr": 0.05078,
+          "threshold": 0.920937,
+          "alerts": 3178,
+          "recall": 0.3375,
+          "precision": 0.4248,
+          "tp": 1350,
+          "fp": 1828
+        }
+      },
+      "equal_alert_budget": {
+        "0.001": {
+          "alerts": 40,
+          "true_positives": 18,
+          "recall": 0.0045,
+          "precision": 0.45
+        },
+        "0.01": {
+          "alerts": 400,
+          "true_positives": 117,
+          "recall": 0.02925,
+          "precision": 0.2925
+        },
+        "0.05": {
+          "alerts": 2000,
+          "true_positives": 928,
+          "recall": 0.232,
+          "precision": 0.464
+        }
+      },
+      "calibration": {
+        "brier": 0.262927,
+        "ece": 0.400012
+      }
+    },
+    "efficiency": {
+      "trainable_parameters": 10777,
+      "model_size_bytes": 43108,
+      "train_seconds": 5.184,
+      "inference_seconds": 0.0121,
+      "nodes_per_second": 3313052.5,
+      "peak_rss_mb": 1260.8,
+      "epochs": 200
+    }
+  }
+]

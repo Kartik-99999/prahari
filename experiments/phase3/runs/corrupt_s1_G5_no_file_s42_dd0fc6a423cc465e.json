@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+    "scenario": "s1",
+    "arm": "G2",
+    "label": "G5_no_file",
+    "seed": 42,
+    "graph_sha256": "0878366ff3aa335443a4faa16506d50f94e779508aed5f39131f608d240583c9",
+    "edge_sha256": "24c5bc9022e99817e5c07cce0ff74c4990a31871d57906c292bfb1a55c7cc798",
+    "n_nodes": 2128,
+    "n_edges": 96626,
+    "feature_columns": [
+      "hour_of_day",
+      "is_offhours",
+      "is_weekend",
+      "new_user_host",
+      "new_process_on_host",
+      "new_external_dst_for_host",
+      "first_external_auth_src",
+      "process_global_rarity",
+      "user_host_rarity",
+      "distinct_hosts_touched",
+      "distinct_external_dsts",
+      "external_dst",
+      "external_auth_src",
+      "anomaly_score"
+    ],
+    "n_features": 14,
+    "tag": "corrupt"
+  },
+  "provenance": {
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "graph_config": {
+      "structure": "event-similarity (frozen services.graph.fuse)",
+      "relations": [
+        "extip",
+        "file",
+        "host",
+        "process"
+      ],
+      "auto_mode": "external",
+      "window_hours": 48,
+      "decay_tau_hours": 24.0,
+      "corruption": "ablate:file",
+      "removed_relations": [
+        "file"
+      ],
+      "edges_before": 96973,
+      "edges_after": 96626
+    }
+  },
+  "metrics": {
+    "roc_auc": 0.9970903800691034,
+    "pr_auc": 0.7793288725252782,
+    "frozen_tau_operating_point": {
+      "tau": 0.9,
+      "actual_fpr": 0.09456,
+      "alerts": 213,
+      "recall": 1.0,
+      "precision": 0.06103,
+      "tp": 13,
+      "fp": 200
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "requested_fpr": 0.001,
+        "actual_fpr": 0.00142,
+        "threshold": 0.995247,
+        "alerts": 11,
+        "recall": 0.61538,
+        "precision": 0.72727,
+        "tp": 8,
+        "fp": 3
+      },
+      "0.01": {
+        "requested_fpr": 0.01,
+        "actual_fpr": 0.0104,
+        "threshold": 0.984897,
+        "alerts": 33,
+        "recall": 0.84615,
+        "precision": 0.33333,
+        "tp": 11,
+        "fp": 22
+      },
+      "0.05": {
+        "requested_fpr": 0.05,
+        "actual_fpr": 0.05012,
+        "threshold": 0.94422,
+        "alerts": 119,
+        "recall": 1.0,
+        "precision": 0.10924,
+        "tp": 13,
+        "fp": 106
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 2,
+        "true_positives": 2,
+        "recall": 0.15385,
+        "precision": 1.0
+      },
+      "0.01": {
+        "alerts": 21,
+        "true_positives": 10,
+        "recall": 0.76923,
+        "precision": 0.47619
+      },
+      "0.05": {
+        "alerts": 106,
+        "true_positives": 13,
+        "recall": 1.0,
+        "precision": 0.12264
+      }
+    },
+    "calibration": {
+      "brier": 0.327529,
+      "ece": 0.494126,
+      "note": "fused scores are percentile-ranked, so already in [0,1]"
+    }
+  },
+  "downstream_frozen": {
+    "n_incidents": 4,
+    "n_malicious": 13,
+    "top_rank": 1,
+    "top_recall_n": 13,
+    "top_recall": 1.0,
+    "top_precision": 0.21666666666666667,
+    "top_size": 60,
+    "rank1_recall_n": 13,
+    "union_recall": 1.0,
+    "fragmentation": 1,
+    "weak_signals": 4,
+    "weak_recovered": 4,
+    "weak_below": 0.75,
+    "fused_tau": 0.9,
+    "alerts_above_tau": 213,
+    "tau": 0.9
+  },
+  "efficiency": {
+    "trainable_parameters": 3502,
+    "model_size_bytes": 14008,
+    "train_seconds": 3.059,
+    "inference_seconds": 0.0047,
+    "nodes_per_second": 449577.4,
+    "peak_rss_mb": 616.9,
+    "epochs": 300
+  }
+}

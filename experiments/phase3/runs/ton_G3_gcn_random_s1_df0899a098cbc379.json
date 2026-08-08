@@ -1,0 +1,127 @@
+{
+  "identity": {
+    "git_revision": "20bdfe6a683a215d92335f7a80876b8cf6379946",
+    "dataset": "ton_iot.network",
+    "arm": "G3",
+    "label": "G3_gcn_random",
+    "seed": 1,
+    "graph_sha256": "b6f96a122eb13996cfbea46ca345c2e2ca48813a685251e1752ac8a6e23ab9e7",
+    "edge_sha256": "a01a6efc27ba6e7d96a078a3f02e2857af17caab23e80c0327d8aabc3805a786",
+    "n_nodes": 40598,
+    "n_edges": 102990,
+    "max_events": 40000,
+    "rebalance": {
+      "target_attack_rate": 0.1,
+      "seed": 42,
+      "n_after": 55556
+    },
+    "n_features": 89,
+    "tag": "ton"
+  },
+  "provenance": {
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "graph_config": {
+      "structure": "bipartite event<->entity",
+      "relations": [
+        "HAS_SRC",
+        "HAS_DST",
+        "USES_SERVICE"
+      ],
+      "max_events": 40000,
+      "subsample_seed": 42,
+      "rationale": "event-similarity cliques are infeasible here: one source IP carries 61 633 events (~1.9e9 edges); the bipartite form expresses the same relations in ~6e5 edges",
+      "corruption": "random_rewire",
+      "seed": 1,
+      "preserves": "node types + edge count"
+    },
+    "dataset_fingerprint": {
+      "dataset_id": "ton_iot.network",
+      "adapter_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "raw_sha256": {
+        "train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974"
+      },
+      "canonical_sha256": "ff0082b3fd9a8449bd82c2ade6ebc01cd09d6f1e946b3afe82fb80b742d9bc7c",
+      "split_sha256": "9384e8843f1db01534fdff860ce2d41a97067b0847646b1924694b3b1d040621",
+      "feature_schema_sha256": "8717b50a3c858ba42f21f7de380e68927bafe57cbec74f830758bc0da65d515d",
+      "n_records": 211043
+    }
+  },
+  "metrics": {
+    "roc_auc": 0.8486574270833334,
+    "pr_auc": 0.3326636879070566,
+    "fair_operating_points": {
+      "0.001": {
+        "requested_fpr": 0.001,
+        "actual_fpr": 0.00103,
+        "threshold": 0.9987,
+        "alerts": 53,
+        "recall": 0.004,
+        "precision": 0.30189,
+        "tp": 16,
+        "fp": 37
+      },
+      "0.01": {
+        "requested_fpr": 0.01,
+        "actual_fpr": 0.01,
+        "threshold": 0.989225,
+        "alerts": 431,
+        "recall": 0.01775,
+        "precision": 0.16473,
+        "tp": 71,
+        "fp": 360
+      },
+      "0.05": {
+        "requested_fpr": 0.05,
+        "actual_fpr": 0.05,
+        "threshold": 0.924378,
+        "alerts": 3025,
+        "recall": 0.30625,
+        "precision": 0.40496,
+        "tp": 1225,
+        "fp": 1800
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 40,
+        "true_positives": 13,
+        "recall": 0.00325,
+        "precision": 0.325
+      },
+      "0.01": {
+        "alerts": 400,
+        "true_positives": 71,
+        "recall": 0.01775,
+        "precision": 0.1775
+      },
+      "0.05": {
+        "alerts": 2000,
+        "true_positives": 1040,
+        "recall": 0.26,
+        "precision": 0.52
+      }
+    },
+    "calibration": {
+      "brier": 0.270585,
+      "ece": 0.400013
+    }
+  },
+  "efficiency": {
+    "trainable_parameters": 10777,
+    "model_size_bytes": 43108,
+    "train_seconds": 6.383,
+    "inference_seconds": 0.0146,
+    "nodes_per_second": 2741369.0,
+    "peak_rss_mb": 1260.8,
+    "epochs": 200
+  }
+}
