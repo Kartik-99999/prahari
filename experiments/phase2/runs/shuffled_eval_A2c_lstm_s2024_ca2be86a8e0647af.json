@@ -1,0 +1,367 @@
+{
+  "identity": {
+    "git_revision": "7ecbd9ecb5c8b4160a8936a7bc81623cec794f4a",
+    "dataset_id": "hai.21_03",
+    "adapter_version": "1.0.0",
+    "raw_sha256": {
+      "train1.csv.gz": "fdd0162315b32817ba665e2cc8990eb09c47c4edc29683a86b11dc9df062b3a9",
+      "test1.csv.gz": "532de41bed372206941609d05b763958f59abecfd63c8c123649f823452e445e",
+      "test2.csv.gz": "c5572e0ed19906107ceb56c4b4f40e165153fc7ba87b3506230d53d2478c29bb",
+      "test3.csv.gz": "bff835894baff0c73871bc01ece4f5cf759d455a049e808b012128767420caaf",
+      "test4.csv.gz": "51380fd28fd985b94a10cae3d8b80926becb3af9f233f2d3a38ab8be9482a482",
+      "test5.csv.gz": "f0d59308b167ed95d0e81fb3e27c906682c9b21d3dba0ab4c4d696565df35179"
+    },
+    "canonical_sha256": "6331f37e8598204176e9fbee02551405e558e9d2750e5741778fd591b2da2b1c",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d",
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "feature_schema_sha256": "4fb8975b47e68881df149cb2e128332d21ec99ab7e31e9478f7d81d02e093c3a",
+    "model": {
+      "name": "A2c_lstm",
+      "kind": "lstm",
+      "n_features": 57,
+      "context_length": 32,
+      "hidden": 56,
+      "latent": 32,
+      "layers": 1,
+      "heads": 4,
+      "ff_mult": 2,
+      "dropout": 0.0
+    },
+    "train": {
+      "epochs": 8,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "seed": 2024,
+      "train_stride": 2,
+      "early_stop_patience": 3,
+      "max_train_windows": null,
+      "shuffle_context": false,
+      "shuffle_eval_only": true
+    },
+    "tag": "shuffled_eval"
+  },
+  "provenance": {
+    "git": {
+      "revision": "7ecbd9ecb5c8b4160a8936a7bc81623cec794f4a",
+      "revision_short": "7ecbd9e",
+      "branch": "sentinel-phase2-temporal",
+      "describe": "baseline-v1-11-g7ecbd9e-dirty",
+      "dirty": true,
+      "dirty_files": [
+        "xperiments/results/prahari-baseline_v1.json"
+      ],
+      "untracked_count": 80
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "preprocessing": {
+      "n_input_columns": 79,
+      "n_kept_columns": 57,
+      "dropped_constant_in_train": [
+        "P1_PCV02D",
+        "P1_PP01AD",
+        "P1_PP01AR",
+        "P1_PP01BD",
+        "P1_PP01BR",
+        "P1_PP02D",
+        "P1_PP02R",
+        "P1_STSP",
+        "P2_ASD",
+        "P2_AutoGO",
+        "P2_Emerg",
+        "P2_MSD",
+        "P2_ManualGO",
+        "P2_OnOff",
+        "P2_RTR",
+        "P2_TripEx",
+        "P2_VTR01",
+        "P2_VTR02",
+        "P2_VTR03",
+        "P2_VTR04",
+        "P3_LH",
+        "P3_LL"
+      ],
+      "fitted_on_rows": 172800,
+      "fit_scope": "TRAIN ROWS ONLY",
+      "clip": 50.0
+    },
+    "window_spec": {
+      "dataset_id": "hai.21_03",
+      "canonical_sha256": "6331f37e8598204176e9fbee02551405e558e9d2750e5741778fd591b2da2b1c",
+      "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d",
+      "group_key": "source_file",
+      "context_length": 32,
+      "stride": 1,
+      "n_features": 57,
+      "feature_columns": [
+        "P1_B2004",
+        "P1_B2016",
+        "P1_B3004",
+        "P1_B3005",
+        "P1_B4002",
+        "P1_B4005",
+        "P1_B400B",
+        "P1_B4022",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01D",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01D",
+        "P1_PCV01Z",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT02",
+        "P1_TIT01",
+        "P1_TIT02",
+        "P2_24Vdc",
+        "P2_CO_rpm",
+        "P2_HILout",
+        "P2_SIT01",
+        "P2_SIT02",
+        "P2_VT01",
+        "P2_VXT02",
+        "P2_VXT03",
+        "P2_VYT02",
+        "P2_VYT03",
+        "P3_FIT01",
+        "P3_LCP01D",
+        "P3_LCV01D",
+        "P3_LIT01",
+        "P3_PIT01",
+        "P4_HT_FD",
+        "P4_HT_LD",
+        "P4_HT_PO",
+        "P4_HT_PS",
+        "P4_LD",
+        "P4_ST_FD",
+        "P4_ST_GOV",
+        "P4_ST_LD",
+        "P4_ST_PO",
+        "P4_ST_PS",
+        "P4_ST_PT01",
+        "P4_ST_TT01"
+      ],
+      "feature_schema_sha256": "4fb8975b47e68881df149cb2e128332d21ec99ab7e31e9478f7d81d02e093c3a",
+      "objective": "next_step",
+      "padding": "none",
+      "convention": "1"
+    },
+    "window_sizes": {
+      "train": 172768,
+      "val": 107969,
+      "test": 131938
+    },
+    "split_config": {
+      "assignment": {
+        "test3": "val",
+        "test4": "test",
+        "test5": "test",
+        "train1": "train"
+      },
+      "truncate_at": "2020-07-13 00:00:00",
+      "truncate_groups": [
+        "train1"
+      ],
+      "rows_dropped_for_overlap": 43201,
+      "rows_considered": 456004,
+      "time_bounds": {
+        "train": {
+          "first": "2020-07-11 00:00:00",
+          "last": "2020-07-12 23:59:59",
+          "n": 172800,
+          "groups": [
+            "train1"
+          ]
+        },
+        "val": {
+          "first": "2020-07-13 00:00:00",
+          "last": "2020-07-14 06:00:00",
+          "n": 108001,
+          "groups": [
+            "test3"
+          ]
+        },
+        "test": {
+          "first": "2020-07-28 12:00:00",
+          "last": "2020-07-31 12:30:00",
+          "n": 132002,
+          "groups": [
+            "test4",
+            "test5"
+          ]
+        }
+      },
+      "note": "test1/test2 chronologically precede train1 and are excluded; train1 truncated at test3's start to remove the capture overlap"
+    }
+  },
+  "selected_epoch": 7,
+  "selection_criterion": "validation loss (label-free)",
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.42236877916576376,
+      "val_loss": 19.349472273220744
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.14349814383911633,
+      "val_loss": 18.335686890052063
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11532800064211224,
+      "val_loss": 17.57027986575229
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.10520440326518186,
+      "val_loss": 17.077490358621446
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.10002411057257303,
+      "val_loss": 16.769118690008447
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.09704847876027373,
+      "val_loss": 16.70437741073576
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.09505103783660254,
+      "val_loss": 16.618017798684875
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.09364035373971427,
+      "val_loss": 16.53542130070881
+    }
+  ],
+  "efficiency": {
+    "trainable_parameters": 29009,
+    "model_size_bytes": 116036,
+    "train_seconds": 35.74,
+    "epochs_run": 8,
+    "train_windows": 86384,
+    "inference_seconds_test": 2.838,
+    "windows_per_second_test": 46497.6,
+    "peak_rss_mb": 2526.8,
+    "torch_threads": 4,
+    "p50_latency_ms_per_window": 0.01434541797351585,
+    "p95_latency_ms_per_window": 0.016152917901650705
+  },
+  "metrics": {
+    "threshold_free": {
+      "n": 131938,
+      "n_positive": 3334,
+      "roc_auc": 0.8421956611290413,
+      "pr_auc": 0.28055216120016896
+    },
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13557,
+        "precision": 0.87427,
+        "tp": 452,
+        "fp": 65,
+        "fn": 2882
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00054,
+        "recall": 0.15357,
+        "precision": 0.88124,
+        "tp": 512,
+        "fp": 69,
+        "fn": 2822
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0006,
+        "recall": 0.15657,
+        "precision": 0.87145,
+        "tp": 522,
+        "fp": 77,
+        "fn": 2812
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.18116,
+        "precision": 0.82401,
+        "tp": 604,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.19916,
+        "precision": 0.34034,
+        "tp": 664,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.43821,
+        "precision": 0.18512,
+        "tp": 1461,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 114,
+        "recall": 0.03419,
+        "precision": 0.86364
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 650,
+        "recall": 0.19496,
+        "precision": 0.4928
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1437,
+        "recall": 0.43101,
+        "precision": 0.21783
+      }
+    },
+    "calibration": {
+      "brier": 0.139054,
+      "ece": 0.317343,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    }
+  }
+}

@@ -1,0 +1,375 @@
+[
+  {
+    "model": "A1_iforest_ecod",
+    "kind": "classical",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 0,
+    "shuffle_context": false,
+    "roc_auc": 0.8569828840054514,
+    "pr_auc": 0.3622185807244114,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00209,
+        "recall": 0.19376,
+        "precision": 0.70601,
+        "tp": 646,
+        "fp": 269,
+        "fn": 2688
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.01362,
+        "recall": 0.38692,
+        "precision": 0.4242,
+        "tp": 1290,
+        "fp": 1751,
+        "fn": 2044
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.06669,
+        "recall": 0.59418,
+        "precision": 0.18765,
+        "tp": 1981,
+        "fp": 8576,
+        "fn": 1353
+      }
+    },
+    "calibration": {
+      "brier": 0.304798,
+      "ece": 0.443221,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 0,
+      "model_size_bytes": 0,
+      "train_seconds": 2.48,
+      "inference_seconds_test": 2.703,
+      "windows_per_second_test": 48807.9,
+      "note": "tree ensemble + ECDF; parameter count not comparable to a neural net"
+    },
+    "selected_epoch": null,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2a_mlp_ae",
+    "kind": "mlp_ae",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 0,
+    "shuffle_context": false,
+    "roc_auc": 0.8491687638025255,
+    "pr_auc": 0.2207425112634351,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00037,
+        "recall": 0.07828,
+        "precision": 0.84466,
+        "tp": 261,
+        "fp": 48,
+        "fn": 3073
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0005,
+        "recall": 0.11668,
+        "precision": 0.85872,
+        "tp": 389,
+        "fp": 64,
+        "fn": 2945
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0005,
+        "recall": 0.12597,
+        "precision": 0.86777,
+        "tp": 420,
+        "fp": 64,
+        "fn": 2914
+      }
+    },
+    "calibration": {
+      "brier": 0.11426,
+      "ece": 0.273713,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 23129,
+      "model_size_bytes": 92516,
+      "train_seconds": 0.36,
+      "epochs_run": 2,
+      "train_windows": 21596,
+      "inference_seconds_test": 0.132,
+      "windows_per_second_test": 1003058.4,
+      "peak_rss_mb": 2494.5,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.0002076415981377977,
+      "p95_latency_ms_per_window": 0.00026763046676592223
+    },
+    "selected_epoch": 1,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2a_mlp_lag1",
+    "kind": "mlp_lag1",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 1,
+    "shuffle_context": false,
+    "roc_auc": 0.8577467230263941,
+    "pr_auc": 0.2271948572220577,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00039,
+        "recall": 0.07858,
+        "precision": 0.83974,
+        "tp": 262,
+        "fp": 50,
+        "fn": 3072
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.10978,
+        "precision": 0.84919,
+        "tp": 366,
+        "fp": 65,
+        "fn": 2968
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.12807,
+        "precision": 0.86789,
+        "tp": 427,
+        "fp": 65,
+        "fn": 2907
+      }
+    },
+    "calibration": {
+      "brier": 0.137585,
+      "ece": 0.311687,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 20409,
+      "model_size_bytes": 81636,
+      "train_seconds": 0.31,
+      "epochs_run": 2,
+      "train_windows": 21596,
+      "inference_seconds_test": 0.127,
+      "windows_per_second_test": 1037903.6,
+      "peak_rss_mb": 2494.5,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.00018070508289724785,
+      "p95_latency_ms_per_window": 0.00021217060499623122
+    },
+    "selected_epoch": 1,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 32,
+    "shuffle_context": false,
+    "roc_auc": 0.8520679763459457,
+    "pr_auc": 0.24861613579421846,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.12088,
+        "precision": 0.86111,
+        "tp": 403,
+        "fp": 65,
+        "fn": 2931
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13407,
+        "precision": 0.87305,
+        "tp": 447,
+        "fp": 65,
+        "fn": 2887
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13617,
+        "precision": 0.87476,
+        "tp": 454,
+        "fp": 65,
+        "fn": 2880
+      }
+    },
+    "calibration": {
+      "brier": 0.126665,
+      "ece": 0.283486,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 3.82,
+      "epochs_run": 2,
+      "train_windows": 21596,
+      "inference_seconds_test": 1.593,
+      "windows_per_second_test": 82841.4,
+      "peak_rss_mb": 2494.5,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010938110349911767,
+      "p95_latency_ms_per_window": 0.012759213177849048
+    },
+    "selected_epoch": 1,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 32,
+    "shuffle_context": false,
+    "roc_auc": 0.8561929514815523,
+    "pr_auc": 0.2550189892973563,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0005,
+        "recall": 0.12118,
+        "precision": 0.86325,
+        "tp": 404,
+        "fp": 64,
+        "fn": 2930
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14067,
+        "precision": 0.87828,
+        "tp": 469,
+        "fp": 65,
+        "fn": 2865
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14397,
+        "precision": 0.88073,
+        "tp": 480,
+        "fp": 65,
+        "fn": 2854
+      }
+    },
+    "calibration": {
+      "brier": 0.131127,
+      "ece": 0.292781,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 4.54,
+      "epochs_run": 2,
+      "train_windows": 21596,
+      "inference_seconds_test": 1.97,
+      "windows_per_second_test": 66968.4,
+      "peak_rss_mb": 2494.5,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.013828654296332843,
+      "p95_latency_ms_per_window": 0.015619201757388623
+    },
+    "selected_epoch": 1,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 42,
+    "tag": "smoke",
+    "context_length": 32,
+    "shuffle_context": false,
+    "roc_auc": 0.8614564026170225,
+    "pr_auc": 0.2314267422886037,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.08458,
+        "precision": 0.81268,
+        "tp": 282,
+        "fp": 65,
+        "fn": 3052
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13137,
+        "precision": 0.86905,
+        "tp": 438,
+        "fp": 66,
+        "fn": 2896
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13137,
+        "precision": 0.86905,
+        "tp": 438,
+        "fp": 66,
+        "fn": 2896
+      }
+    },
+    "calibration": {
+      "brier": 0.13796,
+      "ece": 0.313482,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 10.02,
+      "epochs_run": 2,
+      "train_windows": 21596,
+      "inference_seconds_test": 4.413,
+      "windows_per_second_test": 29898.6,
+      "peak_rss_mb": 2494.5,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.032187418941731494,
+      "p95_latency_ms_per_window": 0.03509023085754848
+    },
+    "selected_epoch": 1,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  }
+]

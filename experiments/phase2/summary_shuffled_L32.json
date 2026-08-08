@@ -1,0 +1,1682 @@
+[
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 42,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8584791556198419,
+    "pr_auc": 0.28741644950882256,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14727,
+        "precision": 0.88151,
+        "tp": 491,
+        "fp": 66,
+        "fn": 2843
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00061,
+        "recall": 0.15837,
+        "precision": 0.86985,
+        "tp": 528,
+        "fp": 79,
+        "fn": 2806
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00066,
+        "recall": 0.16257,
+        "precision": 0.86443,
+        "tp": 542,
+        "fp": 85,
+        "fn": 2792
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.18266,
+        "precision": 0.8252,
+        "tp": 609,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.19196,
+        "precision": 0.33212,
+        "tp": 640,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.44631,
+        "precision": 0.1879,
+        "tp": 1488,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 634,
+        "recall": 0.19016,
+        "precision": 0.48067
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1462,
+        "recall": 0.43851,
+        "precision": 0.22162
+      }
+    },
+    "calibration": {
+      "brier": 0.179881,
+      "ece": 0.380157,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 36.53,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.166,
+      "windows_per_second_test": 60921.0,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010972697264577391,
+      "p95_latency_ms_per_window": 0.011821071199651631
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 1,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8641783621907698,
+    "pr_auc": 0.2847201480281218,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00052,
+        "recall": 0.11848,
+        "precision": 0.85498,
+        "tp": 395,
+        "fp": 67,
+        "fn": 2939
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00063,
+        "recall": 0.15207,
+        "precision": 0.86224,
+        "tp": 507,
+        "fp": 81,
+        "fn": 2827
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00065,
+        "recall": 0.15477,
+        "precision": 0.86,
+        "tp": 516,
+        "fp": 84,
+        "fn": 2818
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.17726,
+        "precision": 0.82083,
+        "tp": 591,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.18746,
+        "precision": 0.32688,
+        "tp": 625,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.42382,
+        "precision": 0.18014,
+        "tp": 1413,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 132,
+        "recall": 0.03959,
+        "precision": 1.0
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 619,
+        "recall": 0.18566,
+        "precision": 0.46929
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1379,
+        "recall": 0.41362,
+        "precision": 0.20903
+      }
+    },
+    "calibration": {
+      "brier": 0.1831,
+      "ece": 0.384418,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 35.05,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.111,
+      "windows_per_second_test": 62500.0,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010577961916169443,
+      "p95_latency_ms_per_window": 0.01157980947006365
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 7,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8698013873011532,
+    "pr_auc": 0.29594664501339485,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00056,
+        "recall": 0.12058,
+        "precision": 0.8481,
+        "tp": 402,
+        "fp": 72,
+        "fn": 2932
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00066,
+        "recall": 0.16557,
+        "precision": 0.86656,
+        "tp": 552,
+        "fp": 85,
+        "fn": 2782
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00069,
+        "recall": 0.17127,
+        "precision": 0.86515,
+        "tp": 571,
+        "fp": 89,
+        "fn": 2763
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.18746,
+        "precision": 0.82891,
+        "tp": 625,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.20576,
+        "precision": 0.34769,
+        "tp": 686,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.45051,
+        "precision": 0.18934,
+        "tp": 1502,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 675,
+        "recall": 0.20246,
+        "precision": 0.51175
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1452,
+        "recall": 0.43551,
+        "precision": 0.2201
+      }
+    },
+    "calibration": {
+      "brier": 0.186488,
+      "ece": 0.390386,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 35.99,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.164,
+      "windows_per_second_test": 60961.8,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010807943361612615,
+      "p95_latency_ms_per_window": 0.0122425048854069
+    },
+    "selected_epoch": 5,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 13,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.855893223706663,
+    "pr_auc": 0.2884267706143984,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00044,
+        "recall": 0.10978,
+        "precision": 0.86525,
+        "tp": 366,
+        "fp": 57,
+        "fn": 2968
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00068,
+        "recall": 0.15177,
+        "precision": 0.85329,
+        "tp": 506,
+        "fp": 87,
+        "fn": 2828
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00075,
+        "recall": 0.16497,
+        "precision": 0.85139,
+        "tp": 550,
+        "fp": 96,
+        "fn": 2784
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.18506,
+        "precision": 0.82708,
+        "tp": 617,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.20096,
+        "precision": 0.34236,
+        "tp": 670,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.44751,
+        "precision": 0.18831,
+        "tp": 1492,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 657,
+        "recall": 0.19706,
+        "precision": 0.4981
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1458,
+        "recall": 0.43731,
+        "precision": 0.22101
+      }
+    },
+    "calibration": {
+      "brier": 0.18571,
+      "ece": 0.389129,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 35.55,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.104,
+      "windows_per_second_test": 62699.8,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010702595702127837,
+      "p95_latency_ms_per_window": 0.011097042382957056
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2b_gru",
+    "kind": "gru",
+    "seed": 2024,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8607366890902868,
+    "pr_auc": 0.27715741644525743,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0004,
+        "recall": 0.10618,
+        "precision": 0.87407,
+        "tp": 354,
+        "fp": 51,
+        "fn": 2980
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00063,
+        "recall": 0.15147,
+        "precision": 0.86177,
+        "tp": 505,
+        "fp": 81,
+        "fn": 2829
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00068,
+        "recall": 0.15657,
+        "precision": 0.85714,
+        "tp": 522,
+        "fp": 87,
+        "fn": 2812
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.17127,
+        "precision": 0.81571,
+        "tp": 571,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.18236,
+        "precision": 0.32084,
+        "tp": 608,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.44061,
+        "precision": 0.18595,
+        "tp": 1469,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 603,
+        "recall": 0.18086,
+        "precision": 0.45716
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1424,
+        "recall": 0.42711,
+        "precision": 0.21586
+      }
+    },
+    "calibration": {
+      "brier": 0.178455,
+      "ece": 0.377013,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 27321,
+      "model_size_bytes": 109284,
+      "train_seconds": 35.62,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.078,
+      "windows_per_second_test": 63480.5,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.010477172850187344,
+      "p95_latency_ms_per_window": 0.011089324121726916
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 42,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8612907981994159,
+    "pr_auc": 0.27356021966978394,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14037,
+        "precision": 0.87805,
+        "tp": 468,
+        "fp": 65,
+        "fn": 2866
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14727,
+        "precision": 0.88151,
+        "tp": 491,
+        "fp": 66,
+        "fn": 2843
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00062,
+        "recall": 0.15447,
+        "precision": 0.86555,
+        "tp": 515,
+        "fp": 80,
+        "fn": 2819
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.17457,
+        "precision": 0.81857,
+        "tp": 582,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.18236,
+        "precision": 0.32084,
+        "tp": 608,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.42172,
+        "precision": 0.17941,
+        "tp": 1406,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 605,
+        "recall": 0.18146,
+        "precision": 0.45868
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1369,
+        "recall": 0.41062,
+        "precision": 0.20752
+      }
+    },
+    "calibration": {
+      "brier": 0.152916,
+      "ece": 0.342629,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 39.2,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.539,
+      "windows_per_second_test": 51962.8,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.013576212893440243,
+      "p95_latency_ms_per_window": 0.014180742579839032
+    },
+    "selected_epoch": 5,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 1,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8645279645200008,
+    "pr_auc": 0.2709302864652104,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13257,
+        "precision": 0.87179,
+        "tp": 442,
+        "fp": 65,
+        "fn": 2892
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00054,
+        "recall": 0.14187,
+        "precision": 0.87269,
+        "tp": 473,
+        "fp": 69,
+        "fn": 2861
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00059,
+        "recall": 0.14337,
+        "precision": 0.86282,
+        "tp": 478,
+        "fp": 76,
+        "fn": 2856
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.16737,
+        "precision": 0.81223,
+        "tp": 558,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.17576,
+        "precision": 0.31287,
+        "tp": 586,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.43311,
+        "precision": 0.18337,
+        "tp": 1444,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 582,
+        "recall": 0.17457,
+        "precision": 0.44124
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1414,
+        "recall": 0.42412,
+        "precision": 0.21434
+      }
+    },
+    "calibration": {
+      "brier": 0.181457,
+      "ece": 0.383153,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 40.29,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.518,
+      "windows_per_second_test": 52390.4,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.013436401367528106,
+      "p95_latency_ms_per_window": 0.016009701264962928
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 7,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8595093627070984,
+    "pr_auc": 0.2703604410252539,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.12807,
+        "precision": 0.86789,
+        "tp": 427,
+        "fp": 65,
+        "fn": 2907
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14217,
+        "precision": 0.87941,
+        "tp": 474,
+        "fp": 65,
+        "fn": 2860
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.14487,
+        "precision": 0.88139,
+        "tp": 483,
+        "fp": 65,
+        "fn": 2851
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.16737,
+        "precision": 0.81223,
+        "tp": 558,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.17726,
+        "precision": 0.3147,
+        "tp": 591,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.43161,
+        "precision": 0.18285,
+        "tp": 1439,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 590,
+        "recall": 0.17696,
+        "precision": 0.44731
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1395,
+        "recall": 0.41842,
+        "precision": 0.21146
+      }
+    },
+    "calibration": {
+      "brier": 0.182293,
+      "ece": 0.384239,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 40.69,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.614,
+      "windows_per_second_test": 50468.0,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.01358662890282858,
+      "p95_latency_ms_per_window": 0.015784607128566105
+    },
+    "selected_epoch": 6,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 13,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8640034846441181,
+    "pr_auc": 0.28336834080854134,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13737,
+        "precision": 0.87572,
+        "tp": 458,
+        "fp": 65,
+        "fn": 2876
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00054,
+        "recall": 0.14937,
+        "precision": 0.87831,
+        "tp": 498,
+        "fp": 69,
+        "fn": 2836
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00059,
+        "recall": 0.15207,
+        "precision": 0.86964,
+        "tp": 507,
+        "fp": 76,
+        "fn": 2827
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.17636,
+        "precision": 0.82008,
+        "tp": 588,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.18626,
+        "precision": 0.32547,
+        "tp": 621,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.46011,
+        "precision": 0.19259,
+        "tp": 1534,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 618,
+        "recall": 0.18536,
+        "precision": 0.46854
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1461,
+        "recall": 0.43821,
+        "precision": 0.22146
+      }
+    },
+    "calibration": {
+      "brier": 0.176616,
+      "ece": 0.37416,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 40.56,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.568,
+      "windows_per_second_test": 51374.3,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.01373738671617275,
+      "p95_latency_ms_per_window": 0.015232978124757324
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2c_lstm",
+    "kind": "lstm",
+    "seed": 2024,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8681784684399314,
+    "pr_auc": 0.2811869427356253,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13737,
+        "precision": 0.87572,
+        "tp": 458,
+        "fp": 65,
+        "fn": 2876
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.15087,
+        "precision": 0.88556,
+        "tp": 503,
+        "fp": 65,
+        "fn": 2831
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00053,
+        "recall": 0.15237,
+        "precision": 0.88194,
+        "tp": 508,
+        "fp": 68,
+        "fn": 2826
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.17696,
+        "precision": 0.82058,
+        "tp": 590,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.18746,
+        "precision": 0.32688,
+        "tp": 625,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.47001,
+        "precision": 0.19592,
+        "tp": 1567,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 109,
+        "recall": 0.03269,
+        "precision": 0.82576
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 617,
+        "recall": 0.18506,
+        "precision": 0.46778
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1511,
+        "recall": 0.45321,
+        "precision": 0.22904
+      }
+    },
+    "calibration": {
+      "brier": 0.183926,
+      "ece": 0.385582,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 29009,
+      "model_size_bytes": 116036,
+      "train_seconds": 41.17,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 2.619,
+      "windows_per_second_test": 50378.7,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.013894531253555442,
+      "p95_latency_ms_per_window": 0.01555052499959686
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 42,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8508800537643707,
+    "pr_auc": 0.2618018230830519,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00065,
+        "recall": 0.11008,
+        "precision": 0.81375,
+        "tp": 367,
+        "fp": 84,
+        "fn": 2967
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00067,
+        "recall": 0.14517,
+        "precision": 0.84912,
+        "tp": 484,
+        "fp": 86,
+        "fn": 2850
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00067,
+        "recall": 0.14727,
+        "precision": 0.85095,
+        "tp": 491,
+        "fp": 86,
+        "fn": 2843
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.16347,
+        "precision": 0.80861,
+        "tp": 545,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.17007,
+        "precision": 0.30583,
+        "tp": 567,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.41152,
+        "precision": 0.17583,
+        "tp": 1372,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 122,
+        "recall": 0.03659,
+        "precision": 0.92424
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 566,
+        "recall": 0.16977,
+        "precision": 0.42911
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1352,
+        "recall": 0.40552,
+        "precision": 0.20494
+      }
+    },
+    "calibration": {
+      "brier": 0.169148,
+      "ece": 0.365743,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 97.51,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 6.154,
+      "windows_per_second_test": 21440.0,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.039269287110954565,
+      "p95_latency_ms_per_window": 0.04242482558645121
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 1,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8615983635875233,
+    "pr_auc": 0.28659313530862773,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.0006,
+        "recall": 0.11698,
+        "precision": 0.83512,
+        "tp": 390,
+        "fp": 77,
+        "fn": 2944
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00072,
+        "recall": 0.16827,
+        "precision": 0.8578,
+        "tp": 561,
+        "fp": 93,
+        "fn": 2773
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00074,
+        "recall": 0.16977,
+        "precision": 0.85628,
+        "tp": 566,
+        "fp": 95,
+        "fn": 2768
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.18656,
+        "precision": 0.82823,
+        "tp": 622,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.19886,
+        "precision": 0.34,
+        "tp": 663,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.42412,
+        "precision": 0.18024,
+        "tp": 1414,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 119,
+        "recall": 0.03569,
+        "precision": 0.90152
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 658,
+        "recall": 0.19736,
+        "precision": 0.49886
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1396,
+        "recall": 0.41872,
+        "precision": 0.21161
+      }
+    },
+    "calibration": {
+      "brier": 0.148255,
+      "ece": 0.332503,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 71.6,
+      "epochs_run": 6,
+      "train_windows": 86384,
+      "inference_seconds_test": 5.262,
+      "windows_per_second_test": 25076.0,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.03310791015920245,
+      "p95_latency_ms_per_window": 0.036132946777200914
+    },
+    "selected_epoch": 2,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 7,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8506271639205796,
+    "pr_auc": 0.25956406132767823,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00054,
+        "recall": 0.10708,
+        "precision": 0.83803,
+        "tp": 357,
+        "fp": 69,
+        "fn": 2977
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00071,
+        "recall": 0.14457,
+        "precision": 0.84119,
+        "tp": 482,
+        "fp": 91,
+        "fn": 2852
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00071,
+        "recall": 0.14727,
+        "precision": 0.84364,
+        "tp": 491,
+        "fp": 91,
+        "fn": 2843
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.15987,
+        "precision": 0.80514,
+        "tp": 533,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.16767,
+        "precision": 0.30282,
+        "tp": 559,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.40402,
+        "precision": 0.17318,
+        "tp": 1347,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 123,
+        "recall": 0.03689,
+        "precision": 0.93182
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 557,
+        "recall": 0.16707,
+        "precision": 0.42229
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1319,
+        "recall": 0.39562,
+        "precision": 0.19994
+      }
+    },
+    "calibration": {
+      "brier": 0.182694,
+      "ece": 0.386783,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 105.66,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 4.962,
+      "windows_per_second_test": 26591.8,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.03184179589865721,
+      "p95_latency_ms_per_window": 0.03336942128875364
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 13,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8470219201470893,
+    "pr_auc": 0.2498992352188433,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00068,
+        "recall": 0.11068,
+        "precision": 0.80744,
+        "tp": 369,
+        "fp": 88,
+        "fn": 2965
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00073,
+        "recall": 0.14187,
+        "precision": 0.83422,
+        "tp": 473,
+        "fp": 94,
+        "fn": 2861
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00073,
+        "recall": 0.14247,
+        "precision": 0.8348,
+        "tp": 475,
+        "fp": 94,
+        "fn": 2859
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.14997,
+        "precision": 0.79491,
+        "tp": 500,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.15987,
+        "precision": 0.29286,
+        "tp": 533,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.40702,
+        "precision": 0.17424,
+        "tp": 1357,
+        "fp": 6431
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 114,
+        "recall": 0.03419,
+        "precision": 0.86364
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 527,
+        "recall": 0.15807,
+        "precision": 0.39955
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1339,
+        "recall": 0.40162,
+        "precision": 0.20297
+      }
+    },
+    "calibration": {
+      "brier": 0.170444,
+      "ece": 0.368794,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 88.01,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 4.865,
+      "windows_per_second_test": 27117.4,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.03108129882534172,
+      "p95_latency_ms_per_window": 0.032077160450683095
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  },
+  {
+    "model": "A2d_transformer",
+    "kind": "transformer",
+    "seed": 2024,
+    "tag": "shuffled",
+    "context_length": 32,
+    "shuffle_context": true,
+    "roc_auc": 0.8480766126330579,
+    "pr_auc": 0.26613489245331295,
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00058,
+        "recall": 0.09748,
+        "precision": 0.8125,
+        "tp": 325,
+        "fp": 75,
+        "fn": 3009
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00075,
+        "recall": 0.15207,
+        "precision": 0.8394,
+        "tp": 507,
+        "fp": 97,
+        "fn": 2827
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00077,
+        "recall": 0.15447,
+        "precision": 0.83876,
+        "tp": 515,
+        "fp": 99,
+        "fn": 2819
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.16797,
+        "precision": 0.81277,
+        "tp": 560,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01001,
+        "recall": 0.17546,
+        "precision": 0.3125,
+        "tp": 585,
+        "fp": 1287
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05001,
+        "recall": 0.40972,
+        "precision": 0.17517,
+        "tp": 1366,
+        "fp": 6432
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 132,
+        "recall": 0.03959,
+        "precision": 1.0
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 580,
+        "recall": 0.17397,
+        "precision": 0.43973
+      },
+      "0.05": {
+        "alerts": 6597,
+        "true_positives": 1344,
+        "recall": 0.40312,
+        "precision": 0.20373
+      }
+    },
+    "calibration": {
+      "brier": 0.172955,
+      "ece": 0.372038,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    },
+    "efficiency": {
+      "trainable_parameters": 74361,
+      "model_size_bytes": 1346020,
+      "train_seconds": 88.56,
+      "epochs_run": 8,
+      "train_windows": 86384,
+      "inference_seconds_test": 5.29,
+      "windows_per_second_test": 24938.8,
+      "peak_rss_mb": 2428.0,
+      "torch_threads": 4,
+      "p50_latency_ms_per_window": 0.033188434571229664,
+      "p95_latency_ms_per_window": 0.038822964844342764
+    },
+    "selected_epoch": 7,
+    "window_sha256": "6451f59ea5aa0c6eade44d9fc0655ba7d894fb783944a615b08d9ee2efcb3de9",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d"
+  }
+]

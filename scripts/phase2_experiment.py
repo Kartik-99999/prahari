@@ -435,8 +435,12 @@ def main() -> int:
         p.add_argument("--shuffle-eval-only", action="store_true")
         p.add_argument("--include-classical", action="store_true", default=True)
 
-    p = sub.add_parser("run"); common(p); p.set_defaults(fn=cmd_run)
-    p = sub.add_parser("smoke"); common(p)
+    p = sub.add_parser("run")
+    common(p)
+    p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("smoke")
+    common(p)
     p.set_defaults(fn=cmd_run, seeds="42", epochs=2, train_stride=8, tag="smoke")
 
     p = sub.add_parser("seqlen")

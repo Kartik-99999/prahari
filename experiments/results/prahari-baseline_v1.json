@@ -19,20 +19,15 @@
   },
   "provenance": {
     "git": {
-      "revision": "04a29d4784ef68a5dd1967c7fe67026387f1deb3",
-      "revision_short": "04a29d4",
-      "branch": "sentinel-phase1-datasets",
-      "describe": "baseline-v1-4-g04a29d4-dirty",
+      "revision": "7ecbd9ecb5c8b4160a8936a7bc81623cec794f4a",
+      "revision_short": "7ecbd9e",
+      "branch": "sentinel-phase2-temporal",
+      "describe": "baseline-v1-11-g7ecbd9e-dirty",
       "dirty": true,
       "dirty_files": [
-        "akefile",
-        "data/README.md",
-        "experiments/results/prahari-baseline_v1.json",
-        "packages/evaluation/metrics.py",
-        "packages/evaluation/runners.py",
-        "scripts/freeze_baseline.py"
+        "xperiments/results/prahari-baseline_v1.json"
       ],
-      "untracked_count": 22
+      "untracked_count": 87
     },
     "environment": {
       "python": "3.14.5",
@@ -226,7 +221,7 @@
       "experiment_id": "fusion_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.519,
+      "duration_s": 0.523,
       "metrics": {
         "scenario": "s1",
         "n_incidents": 4,
@@ -386,7 +381,7 @@
       "experiment_id": "fusion_scenario2",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 2.337,
+      "duration_s": 2.294,
       "metrics": {
         "scenario": "s2",
         "n_incidents": 8,
@@ -535,7 +530,7 @@
       "experiment_id": "attribution_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.328,
+      "duration_s": 0.352,
       "metrics": {
         "scenario": "s1",
         "malicious_total": 13,
@@ -580,7 +575,7 @@
       "experiment_id": "adversarial_evasion",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.681,
+      "duration_s": 0.717,
       "metrics": {
         "n": 6762,
         "n_positive": 45,
@@ -742,7 +737,7 @@
       "experiment_id": "cicids2017_benchmark",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 4.084,
+      "duration_s": 3.999,
       "metrics": {
         "macro_roc_auc": 0.8452,
         "macro_detection_rate_at_1pct_fpr": 0.0006,

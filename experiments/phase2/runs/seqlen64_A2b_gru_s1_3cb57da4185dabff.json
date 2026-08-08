@@ -1,0 +1,359 @@
+{
+  "identity": {
+    "git_revision": "fc25210247c5c82cdf11ec1e58191f7df0b5a04f",
+    "dataset_id": "hai.21_03",
+    "adapter_version": "1.0.0",
+    "raw_sha256": {
+      "train1.csv.gz": "fdd0162315b32817ba665e2cc8990eb09c47c4edc29683a86b11dc9df062b3a9",
+      "test1.csv.gz": "532de41bed372206941609d05b763958f59abecfd63c8c123649f823452e445e",
+      "test2.csv.gz": "c5572e0ed19906107ceb56c4b4f40e165153fc7ba87b3506230d53d2478c29bb",
+      "test3.csv.gz": "bff835894baff0c73871bc01ece4f5cf759d455a049e808b012128767420caaf",
+      "test4.csv.gz": "51380fd28fd985b94a10cae3d8b80926becb3af9f233f2d3a38ab8be9482a482",
+      "test5.csv.gz": "f0d59308b167ed95d0e81fb3e27c906682c9b21d3dba0ab4c4d696565df35179"
+    },
+    "canonical_sha256": "6331f37e8598204176e9fbee02551405e558e9d2750e5741778fd591b2da2b1c",
+    "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d",
+    "window_sha256": "16bb69df323537d789406a7ba125cd7bbad13ef2f6eab67b929adc6a79d1330d",
+    "feature_schema_sha256": "4fb8975b47e68881df149cb2e128332d21ec99ab7e31e9478f7d81d02e093c3a",
+    "model": {
+      "name": "A2b_gru",
+      "kind": "gru",
+      "n_features": 57,
+      "context_length": 64,
+      "hidden": 64,
+      "latent": 32,
+      "layers": 1,
+      "heads": 4,
+      "ff_mult": 2,
+      "dropout": 0.0
+    },
+    "train": {
+      "epochs": 6,
+      "batch_size": 512,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "seed": 1,
+      "train_stride": 4,
+      "early_stop_patience": 3,
+      "max_train_windows": null,
+      "shuffle_context": false
+    },
+    "tag": "seqlen64"
+  },
+  "provenance": {
+    "git": {
+      "revision": "fc25210247c5c82cdf11ec1e58191f7df0b5a04f",
+      "revision_short": "fc25210",
+      "branch": "sentinel-phase2-temporal",
+      "describe": "baseline-v1-8-gfc25210-dirty",
+      "dirty": true,
+      "dirty_files": [
+        "akefile",
+        "packages/datasets/splits.py",
+        "pyproject.toml",
+        "tests/conftest.py"
+      ],
+      "untracked_count": 65
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "preprocessing": {
+      "n_input_columns": 79,
+      "n_kept_columns": 57,
+      "dropped_constant_in_train": [
+        "P1_PCV02D",
+        "P1_PP01AD",
+        "P1_PP01AR",
+        "P1_PP01BD",
+        "P1_PP01BR",
+        "P1_PP02D",
+        "P1_PP02R",
+        "P1_STSP",
+        "P2_ASD",
+        "P2_AutoGO",
+        "P2_Emerg",
+        "P2_MSD",
+        "P2_ManualGO",
+        "P2_OnOff",
+        "P2_RTR",
+        "P2_TripEx",
+        "P2_VTR01",
+        "P2_VTR02",
+        "P2_VTR03",
+        "P2_VTR04",
+        "P3_LH",
+        "P3_LL"
+      ],
+      "fitted_on_rows": 172800,
+      "fit_scope": "TRAIN ROWS ONLY",
+      "clip": 50.0
+    },
+    "window_spec": {
+      "dataset_id": "hai.21_03",
+      "canonical_sha256": "6331f37e8598204176e9fbee02551405e558e9d2750e5741778fd591b2da2b1c",
+      "split_sha256": "239f8b33ef11738d82a991b05c5ec7eba66cd5ce9b1b60066e3646e307b1347d",
+      "group_key": "source_file",
+      "context_length": 64,
+      "stride": 1,
+      "n_features": 57,
+      "feature_columns": [
+        "P1_B2004",
+        "P1_B2016",
+        "P1_B3004",
+        "P1_B3005",
+        "P1_B4002",
+        "P1_B4005",
+        "P1_B400B",
+        "P1_B4022",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01D",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01D",
+        "P1_PCV01Z",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT02",
+        "P1_TIT01",
+        "P1_TIT02",
+        "P2_24Vdc",
+        "P2_CO_rpm",
+        "P2_HILout",
+        "P2_SIT01",
+        "P2_SIT02",
+        "P2_VT01",
+        "P2_VXT02",
+        "P2_VXT03",
+        "P2_VYT02",
+        "P2_VYT03",
+        "P3_FIT01",
+        "P3_LCP01D",
+        "P3_LCV01D",
+        "P3_LIT01",
+        "P3_PIT01",
+        "P4_HT_FD",
+        "P4_HT_LD",
+        "P4_HT_PO",
+        "P4_HT_PS",
+        "P4_LD",
+        "P4_ST_FD",
+        "P4_ST_GOV",
+        "P4_ST_LD",
+        "P4_ST_PO",
+        "P4_ST_PS",
+        "P4_ST_PT01",
+        "P4_ST_TT01"
+      ],
+      "feature_schema_sha256": "4fb8975b47e68881df149cb2e128332d21ec99ab7e31e9478f7d81d02e093c3a",
+      "objective": "next_step",
+      "padding": "none",
+      "convention": "1"
+    },
+    "window_sizes": {
+      "train": 172736,
+      "val": 107937,
+      "test": 131874
+    },
+    "split_config": {
+      "assignment": {
+        "test3": "val",
+        "test4": "test",
+        "test5": "test",
+        "train1": "train"
+      },
+      "truncate_at": "2020-07-13 00:00:00",
+      "truncate_groups": [
+        "train1"
+      ],
+      "rows_dropped_for_overlap": 43201,
+      "rows_considered": 456004,
+      "time_bounds": {
+        "train": {
+          "first": "2020-07-11 00:00:00",
+          "last": "2020-07-12 23:59:59",
+          "n": 172800,
+          "groups": [
+            "train1"
+          ]
+        },
+        "val": {
+          "first": "2020-07-13 00:00:00",
+          "last": "2020-07-14 06:00:00",
+          "n": 108001,
+          "groups": [
+            "test3"
+          ]
+        },
+        "test": {
+          "first": "2020-07-28 12:00:00",
+          "last": "2020-07-31 12:30:00",
+          "n": 132002,
+          "groups": [
+            "test4",
+            "test5"
+          ]
+        }
+      },
+      "note": "test1/test2 chronologically precede train1 and are excluded; train1 truncated at test3's start to remove the capture overlap"
+    }
+  },
+  "selected_epoch": 5,
+  "selection_criterion": "validation loss (label-free)",
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.4875477813446509,
+      "val_loss": 18.640129336536628
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.19222302872324573,
+      "val_loss": 17.453052696648527
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.14420108400249357,
+      "val_loss": 16.78943197695197
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1265095172187009,
+      "val_loss": 16.582801633726852
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11646764685419499,
+      "val_loss": 16.423489856348
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11016980957249528,
+      "val_loss": 16.264269619263175
+    }
+  ],
+  "efficiency": {
+    "trainable_parameters": 27321,
+    "model_size_bytes": 109284,
+    "train_seconds": 40.84,
+    "epochs_run": 6,
+    "train_windows": 43184,
+    "inference_seconds_test": 5.02,
+    "windows_per_second_test": 26267.6,
+    "peak_rss_mb": 3164.7,
+    "torch_threads": 4,
+    "p50_latency_ms_per_window": 0.03417004394279388,
+    "p95_latency_ms_per_window": 0.04128391122861784
+  },
+  "metrics": {
+    "threshold_free": {
+      "n": 131874,
+      "n_positive": 3334,
+      "roc_auc": 0.8524051016776573,
+      "pr_auc": 0.24760763692313315
+    },
+    "operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13437,
+        "precision": 0.87329,
+        "tp": 448,
+        "fp": 65,
+        "fn": 2886
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13647,
+        "precision": 0.875,
+        "tp": 455,
+        "fp": 65,
+        "fn": 2879
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "validation benign quantile",
+        "achieved_fpr": 0.00051,
+        "recall": 0.13647,
+        "precision": 0.875,
+        "tp": 455,
+        "fp": 65,
+        "fn": 2879
+      }
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "target_fpr": 0.001,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.001,
+        "recall": 0.15297,
+        "precision": 0.79812,
+        "tp": 510,
+        "fp": 129
+      },
+      "0.01": {
+        "target_fpr": 0.01,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.01,
+        "recall": 0.15687,
+        "precision": 0.28911,
+        "tp": 523,
+        "fp": 1286
+      },
+      "0.05": {
+        "target_fpr": 0.05,
+        "threshold_from": "TEST benign quantile (oracle calibration)",
+        "achieved_fpr": 0.05,
+        "recall": 0.38782,
+        "precision": 0.16749,
+        "tp": 1293,
+        "fp": 6427
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 132,
+        "true_positives": 121,
+        "recall": 0.03629,
+        "precision": 0.91667
+      },
+      "0.01": {
+        "alerts": 1319,
+        "true_positives": 521,
+        "recall": 0.15627,
+        "precision": 0.395
+      },
+      "0.05": {
+        "alerts": 6594,
+        "true_positives": 1268,
+        "recall": 0.38032,
+        "precision": 0.1923
+      }
+    },
+    "calibration": {
+      "brier": 0.157325,
+      "ece": 0.343034,
+      "note": "scores mapped by the validation-benign empirical CDF (monotone)"
+    }
+  }
+}

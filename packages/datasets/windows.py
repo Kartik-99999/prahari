@@ -42,8 +42,12 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from packages.datasets.contract import CanonicalDataset, FieldRole, SplitManifest
-from packages.datasets.fingerprint import sha256_json
+from packages.datasets.contract import (  # noqa: E402
+    CanonicalDataset,
+    FieldRole,
+    SplitManifest,
+)
+from packages.datasets.fingerprint import sha256_json  # noqa: E402
 
 #: bump if the window CONSTRUCTION convention changes (not the config)
 WINDOW_CONVENTION_VERSION = "1"
