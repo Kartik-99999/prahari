@@ -403,3 +403,40 @@ phase4-devdata:
 	  PRAHARI_SCENARIO_YAML=$(OT_YAML) $(PYTHON) -m services.ueba.features --events data/ot_dev$$s/events.jsonl --out data/ot_dev$$s/ueba_features.csv; \
 	  $(PYTHON) -m services.ueba.score --features data/ot_dev$$s/ueba_features.csv --out data/ot_dev$$s/ueba_scores.csv --no-write; \
 	done
+
+# --- SENTINEL Phase 5: cross-scenario fusion attribution ---------------------
+# Zero-parameter, torch-free. FROZEN: UEBA, graph construction, TAU, PR_ALPHA,
+# incident assembly/scoring and labels. ONLY the fusion operator varies, and the
+# runner asserts it (identical graph + anomaly + TAU hashes across arms).
+
+phase5-matrix:
+	$(PYTHON) scripts/phase5_experiment.py matrix $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+# Ranks operators on INDEPENDENT dev scenarios, freezes the winner, then
+# evaluates each frozen scenario exactly once.
+phase5-select:
+	$(PYTHON) scripts/phase5_experiment.py select
+
+phase5-controls:
+	$(PYTHON) scripts/phase5_experiment.py controls $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase5-analysis:
+	$(PYTHON) scripts/phase5_experiment.py analysis $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase5-relations:
+	$(PYTHON) scripts/phase5_experiment.py relations $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase5-report:
+	$(PYTHON) scripts/phase5_report.py
+
+# Regenerate the independent dev scenarios used for operator selection.
+phase5-devdata:
+	@for s in 4242 777 31337; do \
+	  mkdir -p data/s1_dev$$s data/s2_dev$$s; \
+	  $(PYTHON) -m packages.scenario.generator --seed $$s --out data/s1_dev$$s/events.jsonl --ground-truth data/s1_dev$$s/ground_truth.json; \
+	  $(PYTHON) -m services.ueba.features --events data/s1_dev$$s/events.jsonl --out data/s1_dev$$s/ueba_features.csv; \
+	  $(PYTHON) -m services.ueba.score --features data/s1_dev$$s/ueba_features.csv --out data/s1_dev$$s/ueba_scores.csv --no-write; \
+	  $(PYTHON) -m packages.scenario.scenario2 --seed $$s --out data/s2_dev$$s/events.jsonl --ground-truth data/s2_dev$$s/ground_truth.json; \
+	  PRAHARI_SCENARIO_YAML=$(SCEN2_YAML) $(PYTHON) -m services.ueba.features --events data/s2_dev$$s/events.jsonl --out data/s2_dev$$s/ueba_features.csv; \
+	  PRAHARI_SCENARIO_YAML=$(SCEN2_YAML) $(PYTHON) -m services.ueba.score --features data/s2_dev$$s/ueba_features.csv --out data/s2_dev$$s/ueba_scores.csv --no-write; \
+	done
