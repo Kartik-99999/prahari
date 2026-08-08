@@ -1,0 +1,151 @@
+{
+  "identity": {
+    "git_revision": "976916139cb27e3a6dc9c0edbb8939131ac674f0",
+    "scenario": "ot.frozen",
+    "arm": "B2",
+    "label": "B2_full|GCN",
+    "seed": 7,
+    "tag": "fusion",
+    "graph_sha256": "8da3818f24ce114efe5be3e7d2f53914b2fab34129c8de716a8cd42b4a384ff1",
+    "n_edges": 35065,
+    "n_nodes": 1330,
+    "graph_config": {
+      "pivots": [
+        "file",
+        "host",
+        "process",
+        "user"
+      ],
+      "with_plc": false,
+      "construction": "frozen services.graph.fuse.build_similarity_graph"
+    },
+    "fusion": "GCN"
+  },
+  "provenance": {
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "input_fingerprints": {
+      "events_sha256": "71977fa9d66f1735719fb398cf6198660f48ca30a4f9d0a762d66d1309906adc",
+      "scores_sha256": "7ecfabc28613403c1e5f51928c4624fc9507690e552728c6ae49ee76c05266b2",
+      "features_sha256": "17bf4e7eb42493094ec1c603244cfc95dd5afcb3eb1bac8f8e4c3e80f475322c",
+      "ground_truth_sha256": "1ea05b8d0ac9e9e29cba5a8b142800c27522e55551db67a5012c9b22a627b292",
+      "scenario_yaml_sha256": "87af6f8cfd245efa05363edfe6e23000f72f87a1d6d1ed094dc3de04bd53a0c3",
+      "feature_schema_sha256": "c861ffdddee6574476b7770d38c88fa73c50da72653a0e7f76b692b70ebadc75"
+    }
+  },
+  "metrics": {
+    "roc_auc": 0.9605128205128205,
+    "pr_auc": 0.3858416248482041,
+    "frozen_operating_point": {
+      "tau": 0.9,
+      "threshold": 0.9,
+      "actual_fpr": 0.08385,
+      "alerts": 134,
+      "recall": 0.83333,
+      "precision": 0.18657,
+      "tp": 25,
+      "fp": 109
+    },
+    "fair_operating_points": {
+      "0.001": {
+        "requested_fpr": 0.001,
+        "threshold": 0.998047,
+        "actual_fpr": 0.00154,
+        "alerts": 3,
+        "recall": 0.03333,
+        "precision": 0.33333,
+        "tp": 1,
+        "fp": 2
+      },
+      "0.01": {
+        "requested_fpr": 0.01,
+        "threshold": 0.98497,
+        "actual_fpr": 0.01,
+        "alerts": 20,
+        "recall": 0.23333,
+        "precision": 0.35,
+        "tp": 7,
+        "fp": 13
+      },
+      "0.05": {
+        "requested_fpr": 0.05,
+        "threshold": 0.932368,
+        "actual_fpr": 0.05,
+        "alerts": 90,
+        "recall": 0.83333,
+        "precision": 0.27778,
+        "tp": 25,
+        "fp": 65
+      }
+    },
+    "equal_alert_budget": {
+      "0.001": {
+        "alerts": 1,
+        "true_positives": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "0.01": {
+        "alerts": 13,
+        "true_positives": 4,
+        "recall": 0.13333,
+        "precision": 0.30769
+      },
+      "0.05": {
+        "alerts": 66,
+        "true_positives": 23,
+        "recall": 0.76667,
+        "precision": 0.34848
+      }
+    },
+    "fixed_precision": {
+      "0.5": {
+        "alerts": 44,
+        "recall": 0.73333,
+        "precision": 0.5
+      },
+      "0.75": {
+        "alerts": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "note": "target precision never reached"
+      }
+    },
+    "calibration": {
+      "brier": 0.313386,
+      "ece": 0.47782
+    },
+    "downstream_frozen": {
+      "n_incidents": 4,
+      "n_malicious": 30,
+      "top_rank": 1,
+      "top_recall_n": 25,
+      "top_recall": 0.8333333333333334,
+      "top_precision": 0.3787878787878788,
+      "top_size": 66,
+      "rank1_recall_n": 25,
+      "union_recall": 0.8333333333333334,
+      "fragmentation": 1,
+      "weak_signals": 12,
+      "weak_recovered": 10,
+      "weak_below": 0.75,
+      "fused_tau": 0.9
+    }
+  },
+  "efficiency": {
+    "trainable_parameters": 3793,
+    "model_size_bytes": 15172,
+    "train_seconds": 1.212,
+    "inference_seconds": 0.0017,
+    "nodes_per_second": 771126.3,
+    "peak_rss_mb": 564.0,
+    "epochs": 300
+  }
+}

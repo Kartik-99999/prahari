@@ -1,0 +1,234 @@
+{
+  "frozen:R01_all": {
+    "n_nodes": 1330,
+    "n_edges": 35065,
+    "edge_types": {
+      "host+user": 34678,
+      "host": 285,
+      "user": 102
+    },
+    "relation_entropy_bits": 0.0968,
+    "degree_mean": 52.73,
+    "degree_median": 56,
+    "degree_max": 81,
+    "isolated_nodes": 0,
+    "n_components": 5,
+    "largest_component": 336,
+    "malicious_degree_mean": 36.4,
+    "benign_degree_mean": 53.11,
+    "malicious_neighbour_malicious_frac": 0.335,
+    "benign_neighbour_malicious_frac": 0.0179
+  },
+  "frozen:R02_no_host": {
+    "n_nodes": 1330,
+    "n_edges": 34780,
+    "edge_types": {
+      "user": 34780
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 52.3,
+    "degree_median": 56,
+    "degree_max": 71,
+    "isolated_nodes": 0,
+    "n_components": 6,
+    "largest_component": 336,
+    "malicious_degree_mean": 26.9,
+    "benign_degree_mean": 52.89,
+    "malicious_neighbour_malicious_frac": 0.3846,
+    "benign_neighbour_malicious_frac": 0.0135
+  },
+  "frozen:R03_user_only": {
+    "n_nodes": 1330,
+    "n_edges": 34780,
+    "edge_types": {
+      "user": 34780
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 52.3,
+    "degree_median": 56,
+    "degree_max": 71,
+    "isolated_nodes": 0,
+    "n_components": 6,
+    "largest_component": 336,
+    "malicious_degree_mean": 26.9,
+    "benign_degree_mean": 52.89,
+    "malicious_neighbour_malicious_frac": 0.3846,
+    "benign_neighbour_malicious_frac": 0.0135
+  },
+  "frozen:R07_host_only": {
+    "n_nodes": 1330,
+    "n_edges": 34963,
+    "edge_types": {
+      "host": 34963
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 52.58,
+    "degree_median": 56,
+    "degree_max": 81,
+    "isolated_nodes": 0,
+    "n_components": 5,
+    "largest_component": 336,
+    "malicious_degree_mean": 31.8,
+    "benign_degree_mean": 53.06,
+    "malicious_neighbour_malicious_frac": 0.2935,
+    "benign_neighbour_malicious_frac": 0.0169
+  },
+  "frozen:R08_user_process": {
+    "n_nodes": 1330,
+    "n_edges": 34780,
+    "edge_types": {
+      "user": 34780
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 52.3,
+    "degree_median": 56,
+    "degree_max": 71,
+    "isolated_nodes": 0,
+    "n_components": 6,
+    "largest_component": 336,
+    "malicious_degree_mean": 26.9,
+    "benign_degree_mean": 52.89,
+    "malicious_neighbour_malicious_frac": 0.3846,
+    "benign_neighbour_malicious_frac": 0.0135
+  },
+  "frozen:R09_user_file": {
+    "n_nodes": 1330,
+    "n_edges": 34780,
+    "edge_types": {
+      "user": 34780
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 52.3,
+    "degree_median": 56,
+    "degree_max": 71,
+    "isolated_nodes": 0,
+    "n_components": 6,
+    "largest_component": 336,
+    "malicious_degree_mean": 26.9,
+    "benign_degree_mean": 52.89,
+    "malicious_neighbour_malicious_frac": 0.3846,
+    "benign_neighbour_malicious_frac": 0.0135
+  },
+  "frozen:R10_host_user": {
+    "n_nodes": 1330,
+    "n_edges": 35065,
+    "edge_types": {
+      "host+user": 34678,
+      "host": 285,
+      "user": 102
+    },
+    "relation_entropy_bits": 0.0968,
+    "degree_mean": 52.73,
+    "degree_median": 56,
+    "degree_max": 81,
+    "isolated_nodes": 0,
+    "n_components": 5,
+    "largest_component": 336,
+    "malicious_degree_mean": 36.4,
+    "benign_degree_mean": 53.11,
+    "malicious_neighbour_malicious_frac": 0.335,
+    "benign_neighbour_malicious_frac": 0.0179
+  },
+  "frozen:R11_plc_only": {
+    "n_nodes": 1330,
+    "n_edges": 37671,
+    "edge_types": {
+      "plc": 37671
+    },
+    "relation_entropy_bits": -0.0,
+    "degree_mean": 56.65,
+    "degree_median": 66,
+    "degree_max": 89,
+    "isolated_nodes": 215,
+    "n_components": 218,
+    "largest_component": 392,
+    "malicious_degree_mean": 37.03,
+    "benign_degree_mean": 57.1,
+    "malicious_neighbour_malicious_frac": 0.0012,
+    "benign_neighbour_malicious_frac": 0.0119
+  },
+  "frozen:R12_user_plc": {
+    "n_nodes": 1330,
+    "n_edges": 63493,
+    "edge_types": {
+      "plc": 28713,
+      "user": 25822,
+      "plc+user": 8958
+    },
+    "relation_entropy_bits": 1.4442,
+    "degree_mean": 95.48,
+    "degree_median": 106,
+    "degree_max": 134,
+    "isolated_nodes": 0,
+    "n_components": 1,
+    "largest_component": 1330,
+    "malicious_degree_mean": 63.07,
+    "benign_degree_mean": 96.23,
+    "malicious_neighbour_malicious_frac": 0.2386,
+    "benign_neighbour_malicious_frac": 0.0204
+  },
+  "frozen:R13_all_plus_plc": {
+    "n_nodes": 1330,
+    "n_edges": 63711,
+    "edge_types": {
+      "plc": 28646,
+      "host+user": 25728,
+      "host+plc+user": 8950,
+      "host": 218,
+      "user": 94,
+      "host+plc": 67,
+      "plc+user": 8
+    },
+    "relation_entropy_bits": 1.4985,
+    "degree_mean": 95.81,
+    "degree_median": 106,
+    "degree_max": 144,
+    "isolated_nodes": 0,
+    "n_components": 1,
+    "largest_component": 1330,
+    "malicious_degree_mean": 70.33,
+    "benign_degree_mean": 96.39,
+    "malicious_neighbour_malicious_frac": 0.2179,
+    "benign_neighbour_malicious_frac": 0.0219
+  },
+  "frozen:R14_no_host_plus_plc": {
+    "n_nodes": 1330,
+    "n_edges": 63493,
+    "edge_types": {
+      "plc": 28713,
+      "user": 25822,
+      "plc+user": 8958
+    },
+    "relation_entropy_bits": 1.4442,
+    "degree_mean": 95.48,
+    "degree_median": 106,
+    "degree_max": 134,
+    "isolated_nodes": 0,
+    "n_components": 1,
+    "largest_component": 1330,
+    "malicious_degree_mean": 63.07,
+    "benign_degree_mean": 96.23,
+    "malicious_neighbour_malicious_frac": 0.2386,
+    "benign_neighbour_malicious_frac": 0.0204
+  },
+  "frozen:R15_host_plc": {
+    "n_nodes": 1330,
+    "n_edges": 63617,
+    "edge_types": {
+      "plc": 28654,
+      "host": 25946,
+      "host+plc": 9017
+    },
+    "relation_entropy_bits": 1.4455,
+    "degree_mean": 95.66,
+    "degree_median": 106,
+    "degree_max": 134,
+    "isolated_nodes": 0,
+    "n_components": 1,
+    "largest_component": 1330,
+    "malicious_degree_mean": 66.2,
+    "benign_degree_mean": 96.34,
+    "malicious_neighbour_malicious_frac": 0.1932,
+    "benign_neighbour_malicious_frac": 0.0209
+  }
+}

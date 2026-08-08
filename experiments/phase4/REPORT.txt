@@ -1,0 +1,375 @@
+
+==============================================================================================================
+  TABLE 1 — RELATION ATTRIBUTION (deterministic non-ML fusion on each pivot subset)
+  relation subset         fusion                 edges     ROC   PR-AUC    R@1%    P@1%   incident  inc prec
+  ----------------------------------------------------------------------------------------------------------
+  R01_all                 F1_neighbour_mean      35065  0.9261   0.3083   0.433   0.500      22/30     0.846
+  R01_all                 F5_anomaly_lift        35065  0.8029   0.0531   0.000   0.000       4/30     0.800
+  R02_no_host             F1_neighbour_mean      34780  0.9349   0.3700   0.500   0.536      23/30     0.852
+  R02_no_host             F5_anomaly_lift        34780  0.8681   0.0899   0.000   0.000      15/30     0.882
+  R03_user_only           F1_neighbour_mean      34780  0.9349   0.3700   0.500   0.536      23/30     0.852
+  R03_user_only           F5_anomaly_lift        34780  0.8681   0.0899   0.000   0.000      15/30     0.882
+  R07_host_only           F1_neighbour_mean      34963  0.9139   0.2482   0.333   0.435      20/30     0.833
+  R07_host_only           F5_anomaly_lift        34963  0.7796   0.0480   0.000   0.000       4/30     0.800
+  R08_user_process        F1_neighbour_mean      34780  0.9349   0.3700   0.500   0.536      23/30     0.852
+  R08_user_process        F5_anomaly_lift        34780  0.8681   0.0899   0.000   0.000      15/30     0.882
+  R09_user_file           F1_neighbour_mean      34780  0.9349   0.3700   0.500   0.536      23/30     0.852
+  R09_user_file           F5_anomaly_lift        34780  0.8681   0.0899   0.000   0.000      15/30     0.882
+  R10_host_user           F1_neighbour_mean      35065  0.9261   0.3083   0.433   0.500      22/30     0.846
+  R10_host_user           F5_anomaly_lift        35065  0.8029   0.0531   0.000   0.000       4/30     0.800
+  R11_plc_only            F1_neighbour_mean      37671  0.9112   0.2949   0.200   0.316      24/30     0.600
+  R11_plc_only            F5_anomaly_lift        37671  0.8311   0.2212   0.200   0.316      11/30     0.314
+  R12_user_plc            F1_neighbour_mean      63493  0.9422   0.3179   0.300   0.409      24/30     0.800
+  R12_user_plc            F5_anomaly_lift        63493  0.8917   0.1052   0.067   0.133      13/30     0.351
+  R13_all_plus_plc        F1_neighbour_mean      63711  0.9319   0.2743   0.300   0.409      24/30     0.800
+  R13_all_plus_plc        F5_anomaly_lift        63711  0.8784   0.0928   0.000   0.000      14/30     0.424
+  R14_no_host_plus_plc    F1_neighbour_mean      63493  0.9422   0.3179   0.300   0.409      24/30     0.800
+  R14_no_host_plus_plc    F5_anomaly_lift        63493  0.8917   0.1052   0.067   0.133      13/30     0.351
+  R15_host_plc            F1_neighbour_mean      63617  0.9259   0.2383   0.233   0.350      23/30     0.793
+  R15_host_plc            F5_anomaly_lift        63617  0.8531   0.0772   0.000   0.000      10/30     0.294
+
+
+==============================================================================================================
+  TABLE 2 — HOST DOMINANCE: full vs pruned topology
+  graph                    edges   host%  deg mean  deg max  comps  entropy  mal-nbr  ben-nbr  enrich
+  ---------------------------------------------------------------------------------------------------
+  R01_all                  35065   99.7%      52.7       81      5    0.097   0.3350   0.0179    18.7x
+  R02_no_host              34780    0.0%      52.3       71      6   -0.000   0.3846   0.0135    28.5x
+  R03_user_only            34780    0.0%      52.3       71      6   -0.000   0.3846   0.0135    28.5x
+  R07_host_only            34963  100.0%      52.6       81      5   -0.000   0.2935   0.0169    17.4x
+  R08_user_process         34780    0.0%      52.3       71      6   -0.000   0.3846   0.0135    28.5x
+  R09_user_file            34780    0.0%      52.3       71      6   -0.000   0.3846   0.0135    28.5x
+  R10_host_user            35065   99.7%      52.7       81      5    0.097   0.3350   0.0179    18.7x
+  R11_plc_only             37671    0.0%      56.6       89    218   -0.000   0.0012   0.0119     0.1x
+  R12_user_plc             63493    0.0%      95.5      134      1    1.444   0.2386   0.0204    11.7x
+  R13_all_plus_plc         63711   54.9%      95.8      144      1    1.498   0.2179   0.0219     9.9x
+  R14_no_host_plus_plc     63493    0.0%      95.5      134      1    1.444   0.2386   0.0204    11.7x
+  R15_host_plc             63617   55.0%      95.7      134      1    1.446   0.1932   0.0209     9.2x
+
+
+==============================================================================================================
+  TABLE 3 — GCN vs NON-ML GRAPH FUSION (same graph, same inputs)
+  graph           fusion                             ROC          PR-AUC   incident        inc prec  params
+  ----------------------------------------------------------------------------------------------------------
+  B0_prahari_fusion-                               0.8029          0.0531     4.0/30           0.800       0
+  B2_full         F1_neighbour_mean               0.9261          0.3083    22.0/30           0.846       0
+  B2_full         F2_neighbour_max                0.9418          0.4009    23.0/30           0.511       0
+  B2_full         F3_degree_norm_mass             0.9333          0.6080    20.0/30           0.444       0
+  B2_full         F4_khop2_mass                   0.9211          0.3321    22.0/30           0.846       0
+  B2_full         F5_anomaly_lift                 0.8029          0.0531     4.0/30           0.800       0
+  B2_full         F6_personalized_pr              0.8476          0.1410    12.0/30           1.000       0
+  B2_full         GCN                      0.9603±0.0007   0.3815±0.0023    25.0/30     0.391±0.010    3793
+  B3_host_pruned  F1_neighbour_mean               0.9349          0.3700    23.0/30           0.852       0
+  B3_host_pruned  F2_neighbour_max                0.9457          0.4035    23.0/30           0.605       0
+  B3_host_pruned  F3_degree_norm_mass             0.9826          0.7795    27.0/30           0.540       0
+  B3_host_pruned  F4_khop2_mass                   0.9279          0.3784    23.0/30           0.852       0
+  B3_host_pruned  F5_anomaly_lift                 0.8681          0.0899    15.0/30           0.882       0
+  B3_host_pruned  F6_personalized_pr              0.8993          0.3309    20.0/30           0.870       0
+  B3_host_pruned  GCN                      0.9593±0.0008   0.3694±0.0042    25.0/30     0.381±0.010    3793
+  B4_user_only    F1_neighbour_mean               0.9349          0.3700    23.0/30           0.852       0
+  B4_user_only    F2_neighbour_max                0.9457          0.4035    23.0/30           0.605       0
+  B4_user_only    F3_degree_norm_mass             0.9826          0.7795    27.0/30           0.540       0
+  B4_user_only    F4_khop2_mass                   0.9279          0.3784    23.0/30           0.852       0
+  B4_user_only    F5_anomaly_lift                 0.8681          0.0899    15.0/30           0.882       0
+  B4_user_only    F6_personalized_pr              0.8993          0.3309    20.0/30           0.870       0
+  B4_user_only    GCN                      0.9593±0.0008   0.3694±0.0042    25.0/30     0.381±0.010    3793
+  B5_non_host     F1_neighbour_mean               0.9349          0.3700    23.0/30           0.852       0
+  B5_non_host     F2_neighbour_max                0.9457          0.4035    23.0/30           0.605       0
+  B5_non_host     F3_degree_norm_mass             0.9826          0.7795    27.0/30           0.540       0
+  B5_non_host     F4_khop2_mass                   0.9279          0.3784    23.0/30           0.852       0
+  B5_non_host     F5_anomaly_lift                 0.8681          0.0899    15.0/30           0.882       0
+  B5_non_host     F6_personalized_pr              0.8993          0.3309    20.0/30           0.870       0
+  B5_non_host     GCN                      0.9593±0.0008   0.3694±0.0042    25.0/30     0.381±0.010    3793
+  B6_user_plc     F1_neighbour_mean               0.9422          0.3179    24.0/30           0.800       0
+  B6_user_plc     F2_neighbour_max                0.9146          0.3320    23.0/30           0.548       0
+  B6_user_plc     F3_degree_norm_mass             0.9257          0.4822    19.0/30           0.679       0
+  B6_user_plc     F4_khop2_mass                   0.9340          0.3393    24.0/30           0.774       0
+  B6_user_plc     F5_anomaly_lift                 0.8917          0.1052    13.0/30           0.351       0
+  B6_user_plc     F6_personalized_pr              0.7187          0.4034    14.0/30           0.737       0
+  B6_user_plc     GCN                      0.9715±0.0013   0.4006±0.0014    28.0/30     0.443±0.005    3793
+  B_ueba_only     -                               0.8951          0.3468    22.0/30           0.595       0
+
+
+==============================================================================================================
+  TABLE 4 — REAL vs RANDOM vs DEGREE-PRESERVING vs RELATION-PRESERVING
+  graph         topology                             ROC          PR-AUC   incident        inc prec
+  -------------------------------------------------------------------------------------------------
+  full          degree_preserving          0.8910±0.0040   0.3461±0.0443    21.0/30     0.609±0.031
+  full          random                     0.8916±0.0047   0.3453±0.0403    21.4/30     0.616±0.026
+  full          real                              0.9261          0.3083    22.0/30           0.846
+  full          relation_preserving        0.8933±0.0063   0.3561±0.0242    21.4/30     0.626±0.018
+  user_only     degree_preserving          0.8867±0.0085   0.3292±0.0230    20.6/30     0.588±0.048
+  user_only     random                     0.8925±0.0053   0.3374±0.0314    21.4/30     0.617±0.040
+  user_only     real                              0.9349          0.3700    23.0/30           0.852
+  user_only     relation_preserving        0.8913±0.0051   0.3506±0.0335    21.2/30     0.601±0.040
+
+
+==============================================================================================================
+  TABLE 5 — SPARSIFICATION CURVE (deterministic deletion rules)
+  rule                 keep    edges      ROC   PR-AUC    R@1%    P@1%   incident  inc prec
+  ------------------------------------------------------------------------------------------
+  host_first           100%    35065   0.9261   0.3083   0.433   0.500      22/30     0.846
+  host_first            75%    26299   0.9251   0.3088   0.400   0.480      22/30     0.846
+  host_first            50%    17532   0.9283   0.3182   0.400   0.480      23/30     0.821
+  host_first            25%     8766   0.9351   0.3688   0.500   0.536      23/30     0.852
+  host_first            10%     3506   0.9253   0.2954   0.333   0.435      23/30     0.719
+  host_first             5%     1753   0.9270   0.2327   0.233   0.350      23/30     0.767
+  lowest_weight        100%    35065   0.9261   0.3083   0.433   0.500      22/30     0.846
+  lowest_weight         75%    26299   0.9248   0.3065   0.400   0.480      22/30     0.846
+  lowest_weight         50%    17532   0.9281   0.3176   0.400   0.480      23/30     0.821
+  lowest_weight         25%     8766   0.9363   0.4322   0.500   0.536      23/30     0.852
+  lowest_weight         10%     3506   0.9211   0.3660   0.400   0.480      22/30     0.710
+  lowest_weight          5%     1753   0.9222   0.2808   0.400   0.480      22/30     0.759
+  random               100%    35065   0.9261   0.3083   0.433   0.500      22/30     0.846
+  random                75%    26299   0.9230   0.2967   0.433   0.500      22/30     0.880
+  random                50%    17532   0.9167   0.2853   0.433   0.500      21/30     0.840
+  random                25%     8766   0.9165   0.3008   0.333   0.435      21/30     0.778
+  random                10%     3506   0.9158   0.3129   0.300   0.409      21/30     0.656
+  random                 5%     1753   0.8944   0.2555   0.333   0.435      19/30     0.487
+
+
+==============================================================================================================
+  TABLE 6 — OPERATIONAL PRECISION/RECALL (FROZEN downstream, TAU unchanged)
+  arm                                 malicious  incident sz  false pos  inc prec  weak rec  alerts
+  --------------------------------------------------------------------------------------------------
+  B0_prahari_fusion                      4.0/30            5          10.800±0.000       1.0     134
+  B2_full|F1_neighbour_mean             22.0/30           26          4     0.846       4.0     134
+  B2_full|F2_neighbour_max              23.0/30           45         22     0.511       5.0     134
+  B2_full|F3_degree_norm_mass           20.0/30           45         25     0.444       9.0     134
+  B2_full|F4_khop2_mass                 22.0/30           26          4     0.846       4.0     134
+  B2_full|F5_anomaly_lift                4.0/30            5          1     0.800       1.0     134
+  B2_full|F6_personalized_pr            12.0/30           12          0     1.000       4.0     134
+  B2_full|GCN                           25.0/30           64         390.391±0.010      10.0     134
+  B3_host_pruned|F1_neighbour_mean      23.0/30           27          4     0.852       5.0     134
+  B3_host_pruned|F2_neighbour_max       23.0/30           38         15     0.605       5.0     134
+  B3_host_pruned|F3_degree_norm_mass    27.0/30           50         23     0.540       9.0     134
+  B3_host_pruned|F4_khop2_mass          23.0/30           27          4     0.852       5.0     134
+  B3_host_pruned|F5_anomaly_lift        15.0/30           17          2     0.882       3.0     134
+  B3_host_pruned|F6_personalized_pr     20.0/30           23          3     0.870       5.0     134
+  B3_host_pruned|GCN                    25.0/30           66         410.381±0.010      10.0     134
+  B4_user_only|F1_neighbour_mean        23.0/30           27          4     0.852       5.0     134
+  B4_user_only|F2_neighbour_max         23.0/30           38         15     0.605       5.0     134
+  B4_user_only|F3_degree_norm_mass      27.0/30           50         23     0.540       9.0     134
+  B4_user_only|F4_khop2_mass            23.0/30           27          4     0.852       5.0     134
+  B4_user_only|F5_anomaly_lift          15.0/30           17          2     0.882       3.0     134
+  B4_user_only|F6_personalized_pr       20.0/30           23          3     0.870       5.0     134
+  B4_user_only|GCN                      25.0/30           66         410.381±0.010      10.0     134
+  B5_non_host|F1_neighbour_mean         23.0/30           27          4     0.852       5.0     134
+  B5_non_host|F2_neighbour_max          23.0/30           38         15     0.605       5.0     134
+  B5_non_host|F3_degree_norm_mass       27.0/30           50         23     0.540       9.0     134
+  B5_non_host|F4_khop2_mass             23.0/30           27          4     0.852       5.0     134
+  B5_non_host|F5_anomaly_lift           15.0/30           17          2     0.882       3.0     134
+  B5_non_host|F6_personalized_pr        20.0/30           23          3     0.870       5.0     134
+  B5_non_host|GCN                       25.0/30           66         410.381±0.010      10.0     134
+  B6_user_plc|F1_neighbour_mean         24.0/30           30          6     0.800       6.0     134
+  B6_user_plc|F2_neighbour_max          23.0/30           42         19     0.548       5.0     134
+  B6_user_plc|F3_degree_norm_mass       19.0/30           28          9     0.679       7.0     134
+  B6_user_plc|F4_khop2_mass             24.0/30           31          7     0.774       6.0     134
+  B6_user_plc|F5_anomaly_lift           13.0/30           37         24     0.351       5.0     134
+  B6_user_plc|F6_personalized_pr        14.0/30           19          5     0.737       0.0     134
+  B6_user_plc|GCN                       28.0/30           63         350.443±0.005      10.0     134
+  B_ueba_only                           22.0/30           37         15     0.595       4.0     134
+  SELECTED|C3_userplc|F1                24.0/30           30          6     0.800       6.0     134
+
+
+==============================================================================================================
+  TABLE 7 — CALIBRATION (requested vs ACTUAL FPR, threshold, alerts)
+  arm                                 req   actual  threshold  alerts   recall    prec     ECE
+  --------------------------------------------------------------------------------------------
+  B0_prahari_fusion                 0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B0_prahari_fusion                 0.010   0.0100     0.9902      13    0.000   0.000   0.478
+  B0_prahari_fusion                 0.050   0.0500     0.9489      68    0.100   0.044   0.478
+  B2_full|F1_neighbour_mean         0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B2_full|F1_neighbour_mean         0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B2_full|F1_neighbour_mean         0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B2_full|F2_neighbour_max          0.001   0.0015     0.9987       2    0.000   0.000   0.478
+  B2_full|F2_neighbour_max          0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B2_full|F2_neighbour_max          0.050   0.0508     0.9368      86    0.667   0.233   0.478
+  B2_full|F3_degree_norm_mass       0.001   0.0015     0.9900      14    0.400   0.857   0.478
+  B2_full|F3_degree_norm_mass       0.010   0.0100     0.9759      32    0.633   0.594   0.478
+  B2_full|F3_degree_norm_mass       0.050   0.0500     0.9361      85    0.667   0.235   0.478
+  B2_full|F4_khop2_mass             0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B2_full|F4_khop2_mass             0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B2_full|F4_khop2_mass             0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B2_full|F5_anomaly_lift           0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B2_full|F5_anomaly_lift           0.010   0.0100     0.9902      13    0.000   0.000   0.478
+  B2_full|F5_anomaly_lift           0.050   0.0500     0.9489      68    0.100   0.044   0.478
+  B2_full|F6_personalized_pr        0.001   0.0015     0.9975       4    0.067   0.500   0.478
+  B2_full|F6_personalized_pr        0.010   0.0100     0.9887      15    0.067   0.133   0.478
+  B2_full|F6_personalized_pr        0.050   0.0500     0.9467      71    0.200   0.085   0.478
+  B2_full|GCN                       0.001   0.0015     0.9986       2    0.000   0.000   0.478
+  B2_full|GCN                       0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B2_full|GCN                       0.050   0.0500     0.9324      90    0.833   0.278   0.478
+  B3_host_pruned|F1_neighbour_mea   0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B3_host_pruned|F1_neighbour_mea   0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B3_host_pruned|F1_neighbour_mea   0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B3_host_pruned|F2_neighbour_max   0.001   0.0015     0.9987       2    0.000   0.000   0.478
+  B3_host_pruned|F2_neighbour_max   0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B3_host_pruned|F2_neighbour_max   0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B3_host_pruned|F3_degree_norm_m   0.001   0.0015     0.9855      20    0.600   0.900   0.478
+  B3_host_pruned|F3_degree_norm_m   0.010   0.0100     0.9737      35    0.733   0.629   0.478
+  B3_host_pruned|F3_degree_norm_m   0.050   0.0500     0.9331      89    0.800   0.270   0.478
+  B3_host_pruned|F4_khop2_mass      0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B3_host_pruned|F4_khop2_mass      0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B3_host_pruned|F4_khop2_mass      0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B3_host_pruned|F5_anomaly_lift    0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B3_host_pruned|F5_anomaly_lift    0.010   0.0100     0.9902      13    0.000   0.000   0.478
+  B3_host_pruned|F5_anomaly_lift    0.050   0.0500     0.9459      72    0.233   0.097   0.478
+  B3_host_pruned|F6_personalized_   0.001   0.0015     0.9945       8    0.200   0.750   0.478
+  B3_host_pruned|F6_personalized_   0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B3_host_pruned|F6_personalized_   0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B3_host_pruned|GCN                0.001   0.0015     0.9980       3    0.033   0.333   0.478
+  B3_host_pruned|GCN                0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B3_host_pruned|GCN                0.050   0.0500     0.9324      90    0.833   0.278   0.478
+  B4_user_only|F1_neighbour_mean    0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B4_user_only|F1_neighbour_mean    0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B4_user_only|F1_neighbour_mean    0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B4_user_only|F2_neighbour_max     0.001   0.0015     0.9987       2    0.000   0.000   0.478
+  B4_user_only|F2_neighbour_max     0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B4_user_only|F2_neighbour_max     0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B4_user_only|F3_degree_norm_mas   0.001   0.0015     0.9855      20    0.600   0.900   0.478
+  B4_user_only|F3_degree_norm_mas   0.010   0.0100     0.9737      35    0.733   0.629   0.478
+  B4_user_only|F3_degree_norm_mas   0.050   0.0500     0.9331      89    0.800   0.270   0.478
+  B4_user_only|F4_khop2_mass        0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B4_user_only|F4_khop2_mass        0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B4_user_only|F4_khop2_mass        0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B4_user_only|F5_anomaly_lift      0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B4_user_only|F5_anomaly_lift      0.010   0.0100     0.9902      13    0.000   0.000   0.478
+  B4_user_only|F5_anomaly_lift      0.050   0.0500     0.9459      72    0.233   0.097   0.478
+  B4_user_only|F6_personalized_pr   0.001   0.0015     0.9945       8    0.200   0.750   0.478
+  B4_user_only|F6_personalized_pr   0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B4_user_only|F6_personalized_pr   0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B4_user_only|GCN                  0.001   0.0015     0.9980       3    0.033   0.333   0.478
+  B4_user_only|GCN                  0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B4_user_only|GCN                  0.050   0.0500     0.9324      90    0.833   0.278   0.478
+  B5_non_host|F1_neighbour_mean     0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B5_non_host|F1_neighbour_mean     0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B5_non_host|F1_neighbour_mean     0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B5_non_host|F2_neighbour_max      0.001   0.0015     0.9987       2    0.000   0.000   0.478
+  B5_non_host|F2_neighbour_max      0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B5_non_host|F2_neighbour_max      0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B5_non_host|F3_degree_norm_mass   0.001   0.0015     0.9855      20    0.600   0.900   0.478
+  B5_non_host|F3_degree_norm_mass   0.010   0.0100     0.9737      35    0.733   0.629   0.478
+  B5_non_host|F3_degree_norm_mass   0.050   0.0500     0.9331      89    0.800   0.270   0.478
+  B5_non_host|F4_khop2_mass         0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B5_non_host|F4_khop2_mass         0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B5_non_host|F4_khop2_mass         0.050   0.0500     0.9354      86    0.700   0.244   0.478
+  B5_non_host|F5_anomaly_lift       0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B5_non_host|F5_anomaly_lift       0.010   0.0100     0.9902      13    0.000   0.000   0.478
+  B5_non_host|F5_anomaly_lift       0.050   0.0500     0.9459      72    0.233   0.097   0.478
+  B5_non_host|F6_personalized_pr    0.001   0.0015     0.9945       8    0.200   0.750   0.478
+  B5_non_host|F6_personalized_pr    0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B5_non_host|F6_personalized_pr    0.050   0.0500     0.9369      84    0.633   0.226   0.478
+  B5_non_host|GCN                   0.001   0.0015     0.9980       3    0.033   0.333   0.478
+  B5_non_host|GCN                   0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B5_non_host|GCN                   0.050   0.0500     0.9324      90    0.833   0.278   0.478
+  B6_user_plc|F1_neighbour_mean     0.001   0.0015     0.9988       2    0.000   0.000   0.478
+  B6_user_plc|F1_neighbour_mean     0.010   0.0100     0.9835      22    0.300   0.409   0.478
+  B6_user_plc|F1_neighbour_mean     0.050   0.0500     0.9346      87    0.733   0.253   0.478
+  B6_user_plc|F2_neighbour_max      0.001   0.0015     0.9988       2    0.000   0.000   0.478
+  B6_user_plc|F2_neighbour_max      0.010   0.0100     0.9801      26    0.433   0.500   0.478
+  B6_user_plc|F2_neighbour_max      0.050   0.0508     0.9365      86    0.667   0.233   0.478
+  B6_user_plc|F3_degree_norm_mass   0.001   0.0015     0.9913      12    0.333   0.833   0.478
+  B6_user_plc|F3_degree_norm_mass   0.010   0.0100     0.9812      25    0.400   0.480   0.478
+  B6_user_plc|F3_degree_norm_mass   0.050   0.0500     0.9376      83    0.600   0.217   0.478
+  B6_user_plc|F4_khop2_mass         0.001   0.0015     0.9988       2    0.000   0.000   0.478
+  B6_user_plc|F4_khop2_mass         0.010   0.0100     0.9812      25    0.400   0.480   0.478
+  B6_user_plc|F4_khop2_mass         0.050   0.0500     0.9339      88    0.767   0.261   0.478
+  B6_user_plc|F5_anomaly_lift       0.001   0.0015     0.9990       2    0.000   0.000   0.478
+  B6_user_plc|F5_anomaly_lift       0.010   0.0100     0.9887      15    0.067   0.133   0.478
+  B6_user_plc|F5_anomaly_lift       0.050   0.0500     0.9452      73    0.267   0.110   0.478
+  B6_user_plc|F6_personalized_pr    0.001   0.0015     0.9905      13    0.367   0.846   0.478
+  B6_user_plc|F6_personalized_pr    0.010   0.0100     0.9805      26    0.433   0.500   0.478
+  B6_user_plc|F6_personalized_pr    0.050   0.0500     0.9414      78    0.433   0.167   0.478
+  B6_user_plc|GCN                   0.001   0.0015     0.9980       3    0.033   0.333   0.478
+  B6_user_plc|GCN                   0.010   0.0100     0.9850      20    0.233   0.350   0.478
+  B6_user_plc|GCN                   0.050   0.0500     0.9309      92    0.900   0.293   0.478
+  B_ueba_only                       0.001   0.0015     0.9985       3    0.033   0.333   0.478
+  B_ueba_only                       0.010   0.0100     0.9790      28    0.500   0.536   0.478
+  B_ueba_only                       0.050   0.0500     0.9361      85    0.667   0.235   0.478
+  SELECTED|C3_userplc|F1            0.001   0.0015     0.9988       2    0.000   0.000   0.478
+  SELECTED|C3_userplc|F1            0.010   0.0100     0.9835      22    0.300   0.409   0.478
+  SELECTED|C3_userplc|F1            0.050   0.0500     0.9346      87    0.733   0.253   0.478
+
+
+==============================================================================================================
+  TABLE 8 — EFFICIENCY
+  arm                                   edges   params   train s   infer s   det?
+  --------------------------------------------------------------------------------
+  B0_prahari_fusion                     35065        0     0.000    0.0000    yes
+  B2_full|F1_neighbour_mean             35065        0     0.000    0.0000    yes
+  B2_full|F2_neighbour_max              35065        0     0.000    0.0000    yes
+  B2_full|F3_degree_norm_mass           35065        0     0.000    0.0000    yes
+  B2_full|F4_khop2_mass                 35065        0     0.000    0.0000    yes
+  B2_full|F5_anomaly_lift               35065        0     0.000    0.0000    yes
+  B2_full|F6_personalized_pr            35065        0     0.000    0.0000    yes
+  B2_full|GCN                           35065     3793     1.232    0.0018     no
+  B3_host_pruned|F1_neighbour_mean      34780        0     0.000    0.0000    yes
+  B3_host_pruned|F2_neighbour_max       34780        0     0.000    0.0000    yes
+  B3_host_pruned|F3_degree_norm_mas     34780        0     0.000    0.0000    yes
+  B3_host_pruned|F4_khop2_mass          34780        0     0.000    0.0000    yes
+  B3_host_pruned|F5_anomaly_lift        34780        0     0.000    0.0000    yes
+  B3_host_pruned|F6_personalized_pr     34780        0     0.000    0.0000    yes
+  B3_host_pruned|GCN                    34780     3793     1.211    0.0018     no
+  B4_user_only|F1_neighbour_mean        34780        0     0.000    0.0000    yes
+  B4_user_only|F2_neighbour_max         34780        0     0.000    0.0000    yes
+  B4_user_only|F3_degree_norm_mass      34780        0     0.000    0.0000    yes
+  B4_user_only|F4_khop2_mass            34780        0     0.000    0.0000    yes
+  B4_user_only|F5_anomaly_lift          34780        0     0.000    0.0000    yes
+  B4_user_only|F6_personalized_pr       34780        0     0.000    0.0000    yes
+  B4_user_only|GCN                      34780     3793     1.227    0.0019     no
+  B5_non_host|F1_neighbour_mean         34780        0     0.000    0.0000    yes
+  B5_non_host|F2_neighbour_max          34780        0     0.000    0.0000    yes
+  B5_non_host|F3_degree_norm_mass       34780        0     0.000    0.0000    yes
+  B5_non_host|F4_khop2_mass             34780        0     0.000    0.0000    yes
+  B5_non_host|F5_anomaly_lift           34780        0     0.000    0.0000    yes
+  B5_non_host|F6_personalized_pr        34780        0     0.000    0.0000    yes
+  B5_non_host|GCN                       34780     3793     1.224    0.0017     no
+  B6_user_plc|F1_neighbour_mean         63493        0     0.000    0.0000    yes
+  B6_user_plc|F2_neighbour_max          63493        0     0.000    0.0000    yes
+  B6_user_plc|F3_degree_norm_mass       63493        0     0.000    0.0000    yes
+  B6_user_plc|F4_khop2_mass             63493        0     0.000    0.0000    yes
+  B6_user_plc|F5_anomaly_lift           63493        0     0.000    0.0000    yes
+  B6_user_plc|F6_personalized_pr        63493        0     0.000    0.0000    yes
+  B6_user_plc|GCN                       63493     3793     2.003    0.0030     no
+  B_ueba_only                               0        0     0.000    0.0000    yes
+  full|gcn_features_only                35065     3793     0.095    0.0002     no
+  full|gcn_real_2hop                    35065     3793     1.228    0.0018     no
+  full|gcn_self_loop_only               35065     3793     0.181    0.0003     no
+  full|nonml_1hop                       35065        0     0.000    0.0000    yes
+  full|nonml_2hop                       35065        0     0.000    0.0000    yes
+  full|nonml_3hop                       35065        0     0.000    0.0000    yes
+  user_only|gcn_features_only           34780     3793     0.094    0.0001     no
+  user_only|gcn_real_2hop               34780     3793     1.211    0.0018     no
+  user_only|gcn_self_loop_only          34780     3793     0.179    0.0003     no
+  user_only|nonml_1hop                  34780        0     0.000    0.0000    yes
+  user_only|nonml_2hop                  34780        0     0.000    0.0000    yes
+  user_only|nonml_3hop                  34780        0     0.000    0.0000    yes
+
+
+==============================================================================================================
+  TABLE 9 — OT MOTIF ANALYSIS (descriptive; never a classifier)
+
+  scenario ot.frozen — 30 malicious of 1330 events
+    user -> host:
+      ('eng.1', 'SCADA01')                                   mal=6    ben=0     share=1.000
+      ('eng.1', 'EWS01')                                     mal=24   ben=82    share=0.226
+      ('hist.svc', 'HIST01')                                 mal=0    ben=294   share=0.000
+      ('op.1', 'HMI01')                                      mal=0    ben=336   share=0.000
+      ('op.2', 'HMI02')                                      mal=0    ben=336   share=0.000
+      ('scada.svc', 'SCADA01')                               mal=0    ben=252   share=0.000
+    user -> host -> PLC:
+      ('eng.1', 'SCADA01', '172.16.20.101')                  mal=2    ben=0     share=1.000
+      ('eng.1', 'SCADA01', '172.16.20.102')                  mal=2    ben=0     share=1.000
+      ('eng.1', 'EWS01', '172.16.20.102')                    mal=4    ben=2     share=0.667
+      ('eng.1', 'EWS01', '172.16.20.103')                    mal=4    ben=2     share=0.667
+      ('eng.1', 'EWS01', '172.16.20.101')                    mal=4    ben=3     share=0.571
+      ('hist.svc', 'HIST01', '172.16.20.101')                mal=0    ben=85    share=0.000
+    host -> PLC (write?):
+      ('EWS01', '172.16.20.101', True)                       mal=4    ben=0     share=1.000
+      ('EWS01', '172.16.20.102', True)                       mal=4    ben=0     share=1.000
+      ('EWS01', '172.16.20.103', True)                       mal=4    ben=0     share=1.000
+      ('SCADA01', '172.16.20.101', True)                     mal=2    ben=0     share=1.000
+      ('SCADA01', '172.16.20.102', True)                     mal=2    ben=0     share=1.000
+      ('EWS01', '172.16.20.101', False)                      mal=0    ben=3     share=0.000
+

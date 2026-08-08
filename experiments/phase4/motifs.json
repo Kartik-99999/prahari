@@ -1,0 +1,296 @@
+{
+  "frozen": {
+    "user_host": [
+      {
+        "motif": "('eng.1', 'SCADA01')",
+        "malicious": 6,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 6
+      },
+      {
+        "motif": "('eng.1', 'EWS01')",
+        "malicious": 24,
+        "benign": 82,
+        "malicious_share": 0.2264,
+        "support": 106
+      },
+      {
+        "motif": "('hist.svc', 'HIST01')",
+        "malicious": 0,
+        "benign": 294,
+        "malicious_share": 0.0,
+        "support": 294
+      },
+      {
+        "motif": "('op.1', 'HMI01')",
+        "malicious": 0,
+        "benign": 336,
+        "malicious_share": 0.0,
+        "support": 336
+      },
+      {
+        "motif": "('op.2', 'HMI02')",
+        "malicious": 0,
+        "benign": 336,
+        "malicious_share": 0.0,
+        "support": 336
+      },
+      {
+        "motif": "('scada.svc', 'SCADA01')",
+        "malicious": 0,
+        "benign": 252,
+        "malicious_share": 0.0,
+        "support": 252
+      }
+    ],
+    "user_host_plc": [
+      {
+        "motif": "('eng.1', 'SCADA01', '172.16.20.101')",
+        "malicious": 2,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 2
+      },
+      {
+        "motif": "('eng.1', 'SCADA01', '172.16.20.102')",
+        "malicious": 2,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 2
+      },
+      {
+        "motif": "('eng.1', 'EWS01', '172.16.20.102')",
+        "malicious": 4,
+        "benign": 2,
+        "malicious_share": 0.6667,
+        "support": 6
+      },
+      {
+        "motif": "('eng.1', 'EWS01', '172.16.20.103')",
+        "malicious": 4,
+        "benign": 2,
+        "malicious_share": 0.6667,
+        "support": 6
+      },
+      {
+        "motif": "('eng.1', 'EWS01', '172.16.20.101')",
+        "malicious": 4,
+        "benign": 3,
+        "malicious_share": 0.5714,
+        "support": 7
+      },
+      {
+        "motif": "('hist.svc', 'HIST01', '172.16.20.101')",
+        "malicious": 0,
+        "benign": 85,
+        "malicious_share": 0.0,
+        "support": 85
+      },
+      {
+        "motif": "('hist.svc', 'HIST01', '172.16.20.102')",
+        "malicious": 0,
+        "benign": 90,
+        "malicious_share": 0.0,
+        "support": 90
+      },
+      {
+        "motif": "('hist.svc', 'HIST01', '172.16.20.103')",
+        "malicious": 0,
+        "benign": 119,
+        "malicious_share": 0.0,
+        "support": 119
+      },
+      {
+        "motif": "('op.1', 'HMI01', '172.16.20.101')",
+        "malicious": 0,
+        "benign": 101,
+        "malicious_share": 0.0,
+        "support": 101
+      },
+      {
+        "motif": "('op.1', 'HMI01', '172.16.20.102')",
+        "malicious": 0,
+        "benign": 73,
+        "malicious_share": 0.0,
+        "support": 73
+      },
+      {
+        "motif": "('op.1', 'HMI01', '172.16.20.103')",
+        "malicious": 0,
+        "benign": 99,
+        "malicious_share": 0.0,
+        "support": 99
+      },
+      {
+        "motif": "('op.2', 'HMI02', '172.16.20.101')",
+        "malicious": 0,
+        "benign": 104,
+        "malicious_share": 0.0,
+        "support": 104
+      }
+    ],
+    "user_activity": [
+      {
+        "motif": "('eng.1', 'auth')",
+        "malicious": 6,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 6
+      },
+      {
+        "motif": "('eng.1', 'file')",
+        "malicious": 4,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 4
+      },
+      {
+        "motif": "('eng.1', 'network')",
+        "malicious": 16,
+        "benign": 7,
+        "malicious_share": 0.6957,
+        "support": 23
+      },
+      {
+        "motif": "('eng.1', 'process')",
+        "malicious": 4,
+        "benign": 75,
+        "malicious_share": 0.0506,
+        "support": 79
+      },
+      {
+        "motif": "('hist.svc', 'network')",
+        "malicious": 0,
+        "benign": 294,
+        "malicious_share": 0.0,
+        "support": 294
+      },
+      {
+        "motif": "('op.1', 'auth')",
+        "malicious": 0,
+        "benign": 63,
+        "malicious_share": 0.0,
+        "support": 63
+      },
+      {
+        "motif": "('op.1', 'network')",
+        "malicious": 0,
+        "benign": 273,
+        "malicious_share": 0.0,
+        "support": 273
+      },
+      {
+        "motif": "('op.2', 'auth')",
+        "malicious": 0,
+        "benign": 63,
+        "malicious_share": 0.0,
+        "support": 63
+      },
+      {
+        "motif": "('op.2', 'network')",
+        "malicious": 0,
+        "benign": 273,
+        "malicious_share": 0.0,
+        "support": 273
+      },
+      {
+        "motif": "('scada.svc', 'network')",
+        "malicious": 0,
+        "benign": 252,
+        "malicious_share": 0.0,
+        "support": 252
+      }
+    ],
+    "host_plc_write": [
+      {
+        "motif": "('EWS01', '172.16.20.101', True)",
+        "malicious": 4,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 4
+      },
+      {
+        "motif": "('EWS01', '172.16.20.102', True)",
+        "malicious": 4,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 4
+      },
+      {
+        "motif": "('EWS01', '172.16.20.103', True)",
+        "malicious": 4,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 4
+      },
+      {
+        "motif": "('SCADA01', '172.16.20.101', True)",
+        "malicious": 2,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 2
+      },
+      {
+        "motif": "('SCADA01', '172.16.20.102', True)",
+        "malicious": 2,
+        "benign": 0,
+        "malicious_share": 1.0,
+        "support": 2
+      },
+      {
+        "motif": "('EWS01', '172.16.20.101', False)",
+        "malicious": 0,
+        "benign": 3,
+        "malicious_share": 0.0,
+        "support": 3
+      },
+      {
+        "motif": "('EWS01', '172.16.20.102', False)",
+        "malicious": 0,
+        "benign": 2,
+        "malicious_share": 0.0,
+        "support": 2
+      },
+      {
+        "motif": "('EWS01', '172.16.20.103', False)",
+        "malicious": 0,
+        "benign": 2,
+        "malicious_share": 0.0,
+        "support": 2
+      },
+      {
+        "motif": "('HIST01', '172.16.20.101', False)",
+        "malicious": 0,
+        "benign": 85,
+        "malicious_share": 0.0,
+        "support": 85
+      },
+      {
+        "motif": "('HIST01', '172.16.20.102', False)",
+        "malicious": 0,
+        "benign": 90,
+        "malicious_share": 0.0,
+        "support": 90
+      },
+      {
+        "motif": "('HIST01', '172.16.20.103', False)",
+        "malicious": 0,
+        "benign": 119,
+        "malicious_share": 0.0,
+        "support": 119
+      },
+      {
+        "motif": "('HMI01', '172.16.20.101', False)",
+        "malicious": 0,
+        "benign": 74,
+        "malicious_share": 0.0,
+        "support": 74
+      }
+    ],
+    "totals": {
+      "events": 1330,
+      "malicious": 30
+    }
+  }
+}
