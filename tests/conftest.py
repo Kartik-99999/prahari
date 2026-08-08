@@ -142,3 +142,96 @@ def toy_adapter(toy_csv: Path) -> ToyAdapter:
 @pytest.fixture(scope="session")
 def repo_root() -> Path:
     return _REPO_ROOT
+
+
+def write_toy_temporal_csv(path: Path, n_per_group: int = 300, groups: int = 3,
+                           seed: int = 11, shift: float = 0.0) -> Path:
+    """A tiny multi-capture time series with real 1-second timestamps."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for g in range(groups):
+        t0 = pd.Timestamp("2020-01-01 00:00:00") + pd.Timedelta(days=g)
+        base = np.sin(np.linspace(0, 12, n_per_group)) + shift
+        y = (rng.random(n_per_group) < 0.1).astype(int)
+        rows.append(
+            pd.DataFrame(
+                {
+                    "time": [t0 + pd.Timedelta(seconds=i) for i in range(n_per_group)],
+                    "s_a": base + rng.normal(0, 0.05, n_per_group) + y * 1.5,
+                    "s_b": rng.normal(0, 1.0, n_per_group),
+                    "s_const": np.zeros(n_per_group),
+                    "attack": y,
+                    "capture": f"cap{g}",
+                }
+            )
+        )
+    df = pd.concat(rows, ignore_index=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+    return path
+
+
+class ToyTemporalAdapter(DatasetAdapter):
+    """Temporal fixture: timestamps + capture groups + labels."""
+
+    ADAPTER_VERSION = "1.0.0"
+    DATASET_ID = "toy.temporal"
+    DOMAIN = "synthetic_test"
+
+    def __init__(self, csv: Path):
+        self.csv = Path(csv)
+
+    @property
+    def identity(self) -> DatasetIdentity:
+        return DatasetIdentity(
+            dataset_id=self.DATASET_ID, version="1", domain=self.DOMAIN,
+            description="synthetic temporal fixture",
+            adapter_version=self.ADAPTER_VERSION,
+        )
+
+    @property
+    def source(self) -> DatasetSource:
+        return DatasetSource(name="toy-temporal", official_reference="n/a",
+                             licence="n/a", redistributable=True)
+
+    def raw_artifacts(self) -> list[RawArtifact]:
+        return [RawArtifact(logical_name="toy_temporal.csv", path=self.csv)]
+
+    def canonicalize(self) -> CanonicalDataset:
+        df = pd.read_csv(self.csv, parse_dates=["time"])
+        feats = ["s_a", "s_b", "s_const"]
+        out = pd.DataFrame()
+        out["event_id"] = [f"{c}#{i}" for c, i in
+                           zip(df["capture"], df.groupby("capture").cumcount())]
+        out["timestamp"] = df["time"]
+        out["source_file"] = df["capture"].astype(str)
+        for c in feats:
+            out[c] = df[c].astype(float)
+        out["label"] = df["attack"].astype(int)
+
+        fields = [
+            FieldSpec("event_id", FieldRole.EVENT_ID, "str"),
+            FieldSpec("timestamp", FieldRole.TIMESTAMP, "datetime64[ns]"),
+            FieldSpec("source_file", FieldRole.METADATA, "str"),
+        ]
+        fields += [FieldSpec(c, FieldRole.FEATURE_NUMERIC, "float") for c in feats]
+        fields.append(FieldSpec("label", FieldRole.LABEL, "int"))
+        return CanonicalDataset(
+            identity=self.identity, source=self.source,
+            schema=CanonicalSchema(fields=fields), frame=out, notes={},
+        )
+
+    def default_split(self, ds):
+        from packages.datasets.splits import temporal_group_cutoff
+
+        return temporal_group_cutoff(
+            ds.frame["event_id"], ds.frame["timestamp"], ds.frame["source_file"],
+            dataset_id=self.DATASET_ID,
+            assignment={"cap0": "train", "cap1": "val", "cap2": "test"},
+        )
+
+
+@pytest.fixture
+def toy_temporal(tmp_path: Path):
+    csv = write_toy_temporal_csv(tmp_path / "tt.csv")
+    return ToyTemporalAdapter(csv)
