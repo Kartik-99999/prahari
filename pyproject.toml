@@ -25,6 +25,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Phase-2 research extra. DELIBERATELY OPTIONAL: torch is ~200 MB and PRAHARÍ's
+# differentiator is zero-egress deployment on end-of-life hardware, so it must
+# never become a runtime dependency. Nothing in services/ may import it, and a
+# test enforces that.
+research = [
+    "torch>=2.2",
+]
 dev = [
     "pytest>=8.2.0",
     "ruff>=0.4.0",

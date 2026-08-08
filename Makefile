@@ -315,3 +315,29 @@ benchmark-cicids2017:
 # SENTINEL test suite (dataset contract, hashing, splits, leakage, drift gates).
 test:
 	$(PYTHON) -m pytest tests/ -q
+
+# --- SENTINEL Phase 2: temporal representation learning ---------------------
+# Research only. Requires the optional torch extra:  pip install -e '.[research]'
+# Nothing in services/ imports these; torch is NOT a PRAHARI runtime dependency.
+
+# Quick end-to-end check of the Phase-2 pipeline (1 seed, 2 epochs).
+phase2-smoke:
+	$(PYTHON) scripts/phase2_experiment.py smoke
+
+# The ladder (A1 classical, A2a MLP control, A2a' lag-1, A2b GRU, A2c LSTM,
+# A2d Transformer) on HAI 21.03 under the strictly chronological temporal split.
+phase2-run:
+	$(PYTHON) scripts/phase2_experiment.py run --seeds $(if $(SEEDS),$(SEEDS),42,1,7,13,2024) --epochs $(if $(EPOCHS),$(EPOCHS),8) --train-stride 2 --tag main
+
+# Temporal-necessity ablation: identical values, order destroyed inside each
+# window. If scores do not degrade, the model was not using temporal order.
+phase2-shuffle:
+	$(PYTHON) scripts/phase2_experiment.py run --seeds $(if $(SEEDS),$(SEEDS),42,1,7,13,2024) --epochs $(if $(EPOCHS),$(EPOCHS),8) --train-stride 2 --tag shuffled --shuffle-context --models A2b_gru,A2c_lstm,A2d_transformer
+
+# Sequence-length sensitivity.
+phase2-seqlen:
+	$(PYTHON) scripts/phase2_experiment.py seqlen --lengths 8,32,64,128 --seeds 42,1,7
+
+# Aggregate seed distributions into the report tables.
+phase2-report:
+	$(PYTHON) scripts/phase2_report.py
