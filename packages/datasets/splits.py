@@ -222,3 +222,170 @@ def validate_split(split: SplitManifest, all_ids: set[str] | None = None) -> lis
         if not split.assignments.get(name):
             problems.append(f"split '{name}' is empty")
     return problems
+
+
+def temporal_cutoff(
+    ids: pd.Series,
+    timestamps: pd.Series,
+    *,
+    dataset_id: str,
+    train_end: str,
+    val_end: str,
+    groups: pd.Series | None = None,
+    include_groups: set[str] | None = None,
+    note: str = "",
+) -> SplitManifest:
+    """Strictly chronological split at EXPLICIT wall-clock cutoffs.
+
+    `splits.temporal` divides by row FRACTION after a global sort, which is
+    wrong for a dataset whose captures overlap in wall-clock time: sorting
+    interleaves rows from different captures and a fraction-based cut lands
+    mid-capture. HAI 21.03 is exactly that case — its files are NOT in
+    chronological order and `train1` (Jul 11 00:00 - Jul 13 12:00) overlaps
+    `test3` (Jul 13 00:00 - Jul 14 06:00) by twelve hours.
+
+    Declaring the cutoffs explicitly makes the protocol auditable:
+
+        train : ts <  train_end
+        val   : train_end <= ts < val_end
+        test  : ts >= val_end
+
+    `include_groups` optionally restricts which captures participate at all,
+    so periods that PRECEDE the training window can be excluded rather than
+    silently leaking backwards in time.
+    """
+    df = pd.DataFrame(
+        {
+            "id": ids.reset_index(drop=True).astype(str),
+            "ts": pd.to_datetime(timestamps.reset_index(drop=True), errors="coerce"),
+        }
+    )
+    if groups is not None:
+        df["grp"] = groups.reset_index(drop=True).astype(str)
+        if include_groups is not None:
+            df = df[df["grp"].isin(set(include_groups))]
+    if df["ts"].isna().any():
+        raise ValueError(f"{dataset_id}: unparseable timestamps in a temporal split")
+
+    t_end = pd.Timestamp(train_end)
+    v_end = pd.Timestamp(val_end)
+    if not (t_end < v_end):
+        raise ValueError("train_end must precede val_end")
+
+    out = {
+        "train": df.loc[df["ts"] < t_end, "id"].tolist(),
+        "val": df.loc[(df["ts"] >= t_end) & (df["ts"] < v_end), "id"].tolist(),
+        "test": df.loc[df["ts"] >= v_end, "id"].tolist(),
+    }
+    bounds = {}
+    for k in SPLITS:
+        sel = df[df["id"].isin(set(out[k]))]
+        bounds[k] = {
+            "first": str(sel["ts"].min()) if len(sel) else None,
+            "last": str(sel["ts"].max()) if len(sel) else None,
+            "n": int(len(sel)),
+        }
+    return _finalise(
+        dataset_id,
+        "temporal_cutoff",
+        None,
+        {
+            "train_end": str(t_end),
+            "val_end": str(v_end),
+            "include_groups": sorted(include_groups) if include_groups else None,
+            "time_bounds": bounds,
+            "note": note,
+        },
+        out,
+    )
+
+
+def temporal_group_cutoff(
+    ids: pd.Series,
+    timestamps: pd.Series,
+    groups: pd.Series,
+    *,
+    dataset_id: str,
+    assignment: dict[str, str],
+    truncate_at: str | None = None,
+    truncate_groups: set[str] | None = None,
+    note: str = "",
+) -> SplitManifest:
+    """Capture-aware chronological split, with explicit overlap removal.
+
+    `temporal_cutoff` is correct when captures do not overlap. HAI's do:
+    `train1` runs to Jul 13 12:00 while `test3` starts Jul 13 00:00, so ANY
+    single wall-clock cutoff straddles one of them. A straddling cutoff pushes
+    43 201 rows of the TRAINING capture into validation — not row-level
+    leakage (they are strictly later than the training rows), but they come
+    from the same continuous recording, which would make a validation-derived
+    threshold optimistic.
+
+    So captures are assigned explicitly, and the training capture is truncated
+    at the first later capture's start. Rows in `truncate_groups` at or after
+    `truncate_at` are DROPPED rather than reassigned — dropping is honest,
+    reassigning would hide the overlap.
+
+    Groups absent from `assignment` are excluded entirely, which is how a
+    capture that PRECEDES the training window is kept from leaking backwards.
+    """
+    df = pd.DataFrame(
+        {
+            "id": ids.reset_index(drop=True).astype(str),
+            "ts": pd.to_datetime(timestamps.reset_index(drop=True), errors="coerce"),
+            "grp": groups.reset_index(drop=True).astype(str),
+        }
+    )
+    if df["ts"].isna().any():
+        raise ValueError(f"{dataset_id}: unparseable timestamps in a temporal split")
+
+    unknown = set(assignment.values()) - set(SPLITS)
+    if unknown:
+        raise ValueError(f"assignment targets unknown split(s): {sorted(unknown)}")
+
+    df = df[df["grp"].isin(set(assignment))]
+    n_before = len(df)
+    dropped = 0
+    if truncate_at is not None and truncate_groups:
+        cut = pd.Timestamp(truncate_at)
+        mask = df["grp"].isin(set(truncate_groups)) & (df["ts"] >= cut)
+        dropped = int(mask.sum())
+        df = df[~mask]
+
+    df["split"] = df["grp"].map(assignment)
+    out = {k: df.loc[df["split"] == k, "id"].tolist() for k in SPLITS}
+
+    bounds = {}
+    for k in SPLITS:
+        sel = df[df["split"] == k]
+        bounds[k] = {
+            "first": str(sel["ts"].min()) if len(sel) else None,
+            "last": str(sel["ts"].max()) if len(sel) else None,
+            "n": int(len(sel)),
+            "groups": sorted(sel["grp"].unique().tolist()),
+        }
+
+    # chronology guard: every partition must strictly follow the previous one
+    order = [b for b in (bounds["train"], bounds["val"], bounds["test"]) if b["n"]]
+    for a, b in zip(order, order[1:]):
+        if a["last"] is not None and b["first"] is not None and a["last"] >= b["first"]:
+            raise ValueError(
+                f"{dataset_id}: partitions are not strictly chronological "
+                f"({a['last']} >= {b['first']}) — a capture straddles a boundary"
+            )
+
+    return _finalise(
+        dataset_id,
+        "temporal_group_cutoff",
+        None,
+        {
+            "assignment": dict(sorted(assignment.items())),
+            "truncate_at": str(truncate_at) if truncate_at else None,
+            "truncate_groups": sorted(truncate_groups) if truncate_groups else None,
+            "rows_dropped_for_overlap": dropped,
+            "rows_considered": n_before,
+            "time_bounds": bounds,
+            "note": note,
+        },
+        out,
+    )
