@@ -1,0 +1,171 @@
+
+============================================================================================================
+  TABLE 1 — EVENT DETECTION (fusion stage is the only difference)
+  scen pipeline                 |E|      ROC   PR-AUC    R@1%    P@1%  recall@TAU  prec@TAU
+  ------------------------------------------------------------------------------------------
+  ot   A_no_fusion              134   0.8951   0.3468   0.500   0.536       0.733     0.164
+  ot   B_fusion_before          134   0.8974   0.3213   0.333   0.435       0.633     0.142
+  ot   C_fusion_rank_only       134   0.8951   0.3468   0.500   0.536       0.733     0.164
+  ot   X_incumbent_lift         134   0.8029   0.0531   0.000   0.000       0.133     0.030
+  s1   A_no_fusion              213   0.9988   0.8676   1.000   0.371       1.000     0.061
+  s1   B_fusion_before          213   0.9897   0.4403   0.769   0.312       1.000     0.061
+  s1   C_fusion_rank_only       213   0.9988   0.8676   1.000   0.371       1.000     0.061
+  s1   X_incumbent_lift         213   0.9509   0.2389   0.308   0.154       1.000     0.061
+  s2   A_no_fusion              677   0.9987   0.7395   1.000   0.398       1.000     0.066
+  s2   B_fusion_before          677   0.9970   0.6385   0.956   0.387       1.000     0.066
+  s2   C_fusion_rank_only       677   0.9987   0.7395   1.000   0.398       1.000     0.066
+  s2   X_incumbent_lift         677   0.9150   0.1005   0.133   0.081       0.689     0.046
+
+
+============================================================================================================
+  TABLE 2 — SAME-EVENT-SET ASSEMBLY (Pipeline D: identical E for every arm)
+  scen arm                  |E|  incidents  coverage  top purity  largest    assembly signature
+  -----------------------------------------------------------------------------------------------
+  ot   D_fusion             134          4     0.733       0.595       84  750d720c65a8aa759540
+  ot   D_incumbent          134          4     0.733       0.595       84  750d720c65a8aa759540
+  ot   D_no_fusion          134          4     0.733       0.595       84  750d720c65a8aa759540
+  s1   D_fusion             213          4     1.000       0.255      104  b7e9886ffc64498f6819
+  s1   D_incumbent          213          4     1.000       0.255      104  b7e9886ffc64498f6819
+  s1   D_no_fusion          213          4     1.000       0.255      104  b7e9886ffc64498f6819
+  s2   D_fusion             677          8     1.000       0.200      225  7b51d21cdd4435c4b55d
+  s2   D_incumbent          677          8     1.000       0.200      225  7b51d21cdd4435c4b55d
+  s2   D_no_fusion          677          8     1.000       0.200      225  7b51d21cdd4435c4b55d
+
+  Identical signatures within a scenario => assembly is a pure function of
+  the event set. Fusion has NO assembly channel.
+
+
+============================================================================================================
+  TABLE 3 — RANKING-ONLY (identical event set AND grouping; order differs)
+  scen ranking                 incidents   ev@50%   ev@90%   ev@100%  inc@90%
+  ------------------------------------------------------------------------------
+  ot   R_by_anomaly                    4       40      n/r       n/r      n/r
+  ot   R_by_fusion                     4      124      n/r       n/r      n/r
+  ot   R_by_incumbent                  4      121      n/r       n/r      n/r
+  ot   R_incident_score                4       37      n/r       n/r      n/r
+  s1   R_by_anomaly                    4       51       51        51        1
+  s1   R_by_fusion                     4       68       68        68        2
+  s1   R_by_incumbent                  4       68       68        68        2
+  s1   R_incident_score                4       51       51        51        1
+  s2   R_by_anomaly                    8      252      252       252        2
+  s2   R_by_fusion                     8      252      252       252        2
+  s2   R_by_incumbent                  8      337      337       337        4
+  s2   R_incident_score                8      225      225       225        1
+
+
+============================================================================================================
+  TABLE 4 — INCIDENT PURITY (malicious / total, per incident)
+  scen pipeline                   top    mean  median   worst  weighted  benign swept  largest
+  --------------------------------------------------------------------------------------------
+  ot   A_no_fusion              0.595   0.149   0.000   0.000     0.164           112       84
+  ot   B_fusion_before          0.864   0.288   0.000   0.000     0.143           114      108
+  ot   C_fusion_rank_only       0.595   0.149   0.000   0.000     0.164           112       84
+  ot   X_incumbent_lift         0.800   0.400   0.400   0.000     0.030           128      127
+  s1   A_no_fusion              0.255   0.064   0.000   0.000     0.061           200      104
+  s1   B_fusion_before          0.224   0.056   0.000   0.000     0.061           200       87
+  s1   C_fusion_rank_only       0.255   0.064   0.000   0.000     0.061           200      104
+  s1   X_incumbent_lift         0.217   0.054   0.000   0.000     0.061           200       85
+  s2   A_no_fusion              0.200   0.025   0.000   0.000     0.066           632      225
+  s2   B_fusion_before          0.227   0.028   0.000   0.000     0.066           632      198
+  s2   C_fusion_rank_only       0.200   0.025   0.000   0.000     0.066           632      225
+  s2   X_incumbent_lift         0.215   0.027   0.000   0.000     0.046           646      144
+
+
+============================================================================================================
+  TABLE 5 — FRAGMENTATION (one ground-truth campaign per scenario)
+  scen pipeline                over-frag  benign swept  campaign in largest  split ratio  clean incidents
+  --------------------------------------------------------------------------------------------------------
+  ot   A_no_fusion                     1            15                   22        0.733                3
+  ot   B_fusion_before                 1             3                   19        0.633                2
+  ot   C_fusion_rank_only              1            15                   22        0.733                3
+  ot   X_incumbent_lift                1             1                    4        0.133                1
+  s1   A_no_fusion                     1            38                   13        1.000                3
+  s1   B_fusion_before                 1            45                   13        1.000                3
+  s1   C_fusion_rank_only              1            38                   13        1.000                3
+  s1   X_incumbent_lift                1            47                   13        1.000                3
+  s2   A_no_fusion                     1           180                   45        1.000                7
+  s2   B_fusion_before                 1           153                   45        1.000                7
+  s2   C_fusion_rank_only              1           180                   45        1.000                7
+  s2   X_incumbent_lift                1           113                   31        0.689                7
+
+  over-fragmentation = predicted incidents carrying part of the campaign
+  (ideal 1). It is 1 everywhere: there is no fragmentation to repair.
+
+
+============================================================================================================
+  TABLE 6 — ANALYST WORKLOAD at fixed malicious coverage
+  scen pipeline                coverage           50%           90%          100%
+  --------------------------------------------------------------------------------
+  ot   A_no_fusion                0.733     37ev/1inc   not reached   not reached
+  ot   B_fusion_before            0.633     22ev/1inc   not reached   not reached
+  ot   X_incumbent_lift           0.133   not reached   not reached   not reached
+  s1   A_no_fusion                1.000     51ev/1inc     51ev/1inc     51ev/1inc
+  s1   B_fusion_before            1.000     58ev/1inc     58ev/1inc     58ev/1inc
+  s1   X_incumbent_lift           1.000     60ev/1inc     60ev/1inc     60ev/1inc
+  s2   A_no_fusion                1.000    225ev/1inc    225ev/1inc    225ev/1inc
+  s2   B_fusion_before            1.000    198ev/1inc    198ev/1inc    198ev/1inc
+  s2   X_incumbent_lift           0.689    144ev/1inc   not reached   not reached
+
+
+============================================================================================================
+  TABLE 7 — CALIBRATION (requested vs actual FPR, threshold, event count)
+  scen pipeline                  req   actual  threshold  events   recall    prec
+  --------------------------------------------------------------------------------
+  ot   A_no_fusion             0.001   0.0015     0.9985       3    0.033   0.333
+  ot   A_no_fusion             0.010   0.0100     0.9790      28    0.500   0.536
+  ot   A_no_fusion             0.050   0.0500     0.9361      85    0.667   0.235
+  ot   B_fusion_before         0.001   0.0015     0.9968       5    0.100   0.600
+  ot   B_fusion_before         0.010   0.0100     0.9827      23    0.333   0.435
+  ot   B_fusion_before         0.050   0.0500     0.9399      80    0.500   0.188
+  ot   C_fusion_rank_only      0.001   0.0015     0.9985       3    0.033   0.333
+  ot   C_fusion_rank_only      0.010   0.0100     0.9790      28    0.500   0.536
+  ot   C_fusion_rank_only      0.050   0.0500     0.9361      85    0.667   0.235
+  ot   X_incumbent_lift        0.001   0.0015     0.9990       2    0.000   0.000
+  ot   X_incumbent_lift        0.010   0.0100     0.9902      13    0.000   0.000
+  ot   X_incumbent_lift        0.050   0.0500     0.9489      68    0.100   0.044
+  s1   A_no_fusion             0.001   0.0014     0.9956      11    0.615   0.727
+  s1   A_no_fusion             0.010   0.0104     0.9840      35    1.000   0.371
+  s1   A_no_fusion             0.050   0.0501     0.9442     119    1.000   0.109
+  s1   B_fusion_before         0.001   0.0014     0.9985       4    0.077   0.250
+  s1   B_fusion_before         0.010   0.0104     0.9854      32    0.769   0.312
+  s1   B_fusion_before         0.050   0.0501     0.9447     118    0.923   0.102
+  s1   C_fusion_rank_only      0.001   0.0014     0.9956      11    0.615   0.727
+  s1   C_fusion_rank_only      0.010   0.0104     0.9840      35    1.000   0.371
+  s1   C_fusion_rank_only      0.050   0.0501     0.9442     119    1.000   0.109
+  s1   X_incumbent_lift        0.001   0.0014     0.9976       6    0.231   0.500
+  s1   X_incumbent_lift        0.010   0.0104     0.9882      26    0.308   0.154
+  s1   X_incumbent_lift        0.050   0.0501     0.9484     110    0.308   0.036
+  s2   A_no_fusion             0.001   0.0010     0.9949      35    0.622   0.800
+  s2   A_no_fusion             0.010   0.0101     0.9834     113    1.000   0.398
+  s2   A_no_fusion             0.050   0.0500     0.9437     381    1.000   0.118
+  s2   B_fusion_before         0.001   0.0010     0.9960      27    0.444   0.741
+  s2   B_fusion_before         0.010   0.0101     0.9837     111    0.956   0.387
+  s2   B_fusion_before         0.050   0.0500     0.9437     381    1.000   0.118
+  s2   C_fusion_rank_only      0.001   0.0010     0.9949      35    0.622   0.800
+  s2   C_fusion_rank_only      0.010   0.0101     0.9834     113    1.000   0.398
+  s2   C_fusion_rank_only      0.050   0.0500     0.9437     381    1.000   0.118
+  s2   X_incumbent_lift        0.001   0.0010     0.9986      10    0.067   0.300
+  s2   X_incumbent_lift        0.010   0.0101     0.9892      74    0.133   0.081
+  s2   X_incumbent_lift        0.050   0.0500     0.9478     353    0.378   0.048
+
+
+============================================================================================================
+  TABLE 8 — SCENARIO RECOMMENDATION
+  scen  metric                   A no-fusion    B fusion                     verdict
+  ------------------------------------------------------------------------------------
+  s1    coverage                       1.000       1.000                         tie
+  s1    top purity                     0.255       0.224               A (no fusion)
+  s1    largest incident             104.000      87.000                  B (fusion)
+  s1    over-fragmentation             1.000       1.000                         tie
+
+  s2    coverage                       1.000       1.000                         tie
+  s2    top purity                     0.200       0.227                  B (fusion)
+  s2    largest incident             225.000     198.000                  B (fusion)
+  s2    over-fragmentation             1.000       1.000                         tie
+
+  ot    coverage                       0.733       0.633               A (no fusion)
+  ot    top purity                     0.595       0.864                  B (fusion)
+  ot    largest incident              84.000     108.000               A (no fusion)
+  ot    over-fragmentation             1.000       1.000                         tie
+
+

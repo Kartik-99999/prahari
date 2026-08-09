@@ -1,0 +1,154 @@
+{
+  "identity": {
+    "git_revision": "5246a5fa668f7252739eebdb8771a7ce5d33f5ae",
+    "scenario": "s2",
+    "pipeline": "D",
+    "label": "D_no_fusion",
+    "tag": "assembly",
+    "operator_frozen": "F5b_symmetric_degree",
+    "event_set_sha256": "4bdb93ac77ed66aea4e7b4dc1b2fe93a57d760e6f151a19f168149a71b7a8f99",
+    "n_events_selected": 677,
+    "assembly_signature": "7b51d21cdd4435c4b55dab49cb6797c0c6de370082b0d559e34c101cfc8f2214"
+  },
+  "provenance": {
+    "fingerprints": {
+      "graph_sha256": "24703608729d9defaa132e0c1acfd4e63ea84cb4b33f81497991ae100b730975",
+      "anomaly_sha256": "9fb812a4647ea9abcd9ab2613f781e0feb8338277975c577e66e056b73eba8d1",
+      "events_sha256": "28be841d9a282bd6753d1a4088949c7645eb2d27ecc9d2f81ca9501d22b5fcdc",
+      "features_sha256": "f94eafbcbcb2e89850b9de3e5291e0790d7ec53014da3cb20314cb48b6ae9fa5",
+      "scores_sha256": "b5a65faf7a55ea66ae6f57b3c4e5a68641cb98f9e052e4a52d82e52a67e99285",
+      "gt_sha256": "e532ad4aa79451fd0cc7d5c213b84975f33874db7110f964be943a24c7fbdbea",
+      "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+      "tau": 0.9,
+      "n_events": 6762,
+      "n_edges": 393249
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "assembly": "frozen services.graph.incidents.assemble",
+    "tau": 0.9
+  },
+  "event_level": null,
+  "incident_quality": {
+    "n_incidents": 8,
+    "coverage": 1.0,
+    "malicious_recovered": 45,
+    "n_malicious": 45,
+    "events_in_incidents": 677,
+    "benign_in_incidents": 632,
+    "campaign_fragments": 1,
+    "false_incidents": 7,
+    "purity_mean": 0.025,
+    "purity_median": 0.0,
+    "purity_worst": 0.0,
+    "purity_weighted": 0.06647,
+    "purity_top": 0.2,
+    "largest_incident": 225,
+    "median_incident": 70.0,
+    "top_recall_n": 45,
+    "incident_f1": 0.33333,
+    "per_incident": [
+      {
+        "id": "INC-001",
+        "size": 225,
+        "malicious": 45,
+        "benign": 180,
+        "purity": 0.2,
+        "score": 35.05
+      },
+      {
+        "id": "INC-002",
+        "size": 108,
+        "malicious": 0,
+        "benign": 108,
+        "purity": 0.0,
+        "score": 10.551
+      },
+      {
+        "id": "INC-003",
+        "size": 107,
+        "malicious": 0,
+        "benign": 107,
+        "purity": 0.0,
+        "score": 10.074
+      },
+      {
+        "id": "INC-004",
+        "size": 89,
+        "malicious": 0,
+        "benign": 89,
+        "purity": 0.0,
+        "score": 9.146
+      },
+      {
+        "id": "INC-005",
+        "size": 51,
+        "malicious": 0,
+        "benign": 51,
+        "purity": 0.0,
+        "score": 7.642
+      },
+      {
+        "id": "INC-006",
+        "size": 34,
+        "malicious": 0,
+        "benign": 34,
+        "purity": 0.0,
+        "score": 6.236
+      },
+      {
+        "id": "INC-007",
+        "size": 36,
+        "malicious": 0,
+        "benign": 36,
+        "purity": 0.0,
+        "score": 6.121
+      },
+      {
+        "id": "INC-008",
+        "size": 27,
+        "malicious": 0,
+        "benign": 27,
+        "purity": 0.0,
+        "score": 4.312
+      }
+    ]
+  },
+  "fragmentation": {
+    "over_fragmentation": 1,
+    "under_fragmentation_benign_swept": 180,
+    "campaign_in_largest_fragment": 45,
+    "campaign_split_ratio": 1.0,
+    "clean_incidents": 7
+  },
+  "workload": {
+    "0.5": {
+      "target_coverage": 0.5,
+      "reached": true,
+      "events_reviewed": 225,
+      "incidents_reviewed": 1,
+      "coverage_achieved": 1.0
+    },
+    "0.9": {
+      "target_coverage": 0.9,
+      "reached": true,
+      "events_reviewed": 225,
+      "incidents_reviewed": 1,
+      "coverage_achieved": 1.0
+    },
+    "1": {
+      "target_coverage": 1.0,
+      "reached": true,
+      "events_reviewed": 225,
+      "incidents_reviewed": 1,
+      "coverage_achieved": 1.0
+    }
+  }
+}
