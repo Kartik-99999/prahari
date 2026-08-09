@@ -440,3 +440,24 @@ phase5-devdata:
 	  PRAHARI_SCENARIO_YAML=$(SCEN2_YAML) $(PYTHON) -m services.ueba.features --events data/s2_dev$$s/events.jsonl --out data/s2_dev$$s/ueba_features.csv; \
 	  PRAHARI_SCENARIO_YAML=$(SCEN2_YAML) $(PYTHON) -m services.ueba.score --features data/s2_dev$$s/ueba_features.csv --out data/s2_dev$$s/ueba_scores.csv --no-write; \
 	done
+
+# --- SENTINEL Phase 6: fusion vs no-fusion for incident assembly -------------
+# Attribution only — Phase 6 selects nothing and uses the operator Phase 5 froze.
+# FROZEN: UEBA, TAU, PR_ALPHA, graph, assembly implementation and scoring.
+
+phase6-pipelines:
+	$(PYTHON) scripts/phase6_experiment.py pipelines $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+# Pipeline D: one frozen event set fed to every arm, proving assembly is a pure
+# function of the event set and fusion has no assembly channel.
+phase6-assembly:
+	$(PYTHON) scripts/phase6_experiment.py assembly $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase6-ranking:
+	$(PYTHON) scripts/phase6_experiment.py ranking $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase6-workload:
+	$(PYTHON) scripts/phase6_experiment.py workload $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+phase6-report:
+	$(PYTHON) scripts/phase6_report.py
