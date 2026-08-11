@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all
 
 up:
 	docker compose up -d
@@ -461,3 +461,40 @@ phase6-workload:
 
 phase6-report:
 	$(PYTHON) scripts/phase6_report.py
+
+# --- SENTINEL Phase 7: weak-signal recovery + multi-campaign attribution -----
+# Measurement only. NO new AI: the operator is the one Phase 5 froze, and every
+# threshold, bucket edge, composition and masking policy is declared by
+# `phase7-declare` BEFORE any test evaluation.
+# FROZEN: UEBA, TAU, PR_ALPHA, graph construction, incident assembly, baseline_v1.
+
+# MUST run first — writes experiments/phase7/phase7_selection_manifest.json.
+phase7-declare:
+	$(PYTHON) scripts/phase7_experiment.py declare
+
+# EXPERIMENT 1 — does fusion recover events the raw detector scores too low?
+# Buckets are raw-UEBA percentiles, never "what fusion detects".
+phase7-weak:
+	$(PYTHON) scripts/phase7_experiment.py weak $(if $(SCENARIOS),--scenarios $(SCENARIOS),)
+
+# Build the declared multi-campaign streams from the EXISTING generators.
+# Events are copied verbatim; only a declared timestamp offset is applied.
+phase7-compose:
+	$(PYTHON) scripts/phase7_experiment.py compose
+
+# EXPERIMENT 2 — fusion vs no-fusion on two concurrent campaigns, with the
+# assembly-only regression and the random / degree-preserving topology controls.
+phase7-multi:
+	$(PYTHON) scripts/phase7_experiment.py multi
+
+phase7-mask:
+	$(PYTHON) scripts/phase7_experiment.py mask
+
+# WHY campaigns merged: reconstructs assembly's two merge stages.
+phase7-forensics:
+	$(PYTHON) scripts/phase7_experiment.py forensics
+
+phase7-report:
+	$(PYTHON) scripts/phase7_report.py
+
+phase7-all: phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report
