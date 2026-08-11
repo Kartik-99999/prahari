@@ -1,0 +1,183 @@
+{
+  "phase": 7,
+  "declared_at_revision": "2e21e512541ac06c6c2a3404ebd4abf6c6abad66",
+  "frozen_operator": "F5b_symmetric_degree",
+  "operator_source": "selected in Phase 5 on independent dev scenarios; Phase 7 selects nothing",
+  "weak_signal_buckets": [
+    {
+      "name": "top_1pct",
+      "lo": 0.99,
+      "hi": 1.01
+    },
+    {
+      "name": "1_5pct",
+      "lo": 0.95,
+      "hi": 0.99
+    },
+    {
+      "name": "5_10pct",
+      "lo": 0.9,
+      "hi": 0.95
+    },
+    {
+      "name": "10_25pct",
+      "lo": 0.75,
+      "hi": 0.9
+    },
+    {
+      "name": "25_50pct",
+      "lo": 0.5,
+      "hi": 0.75
+    },
+    {
+      "name": "50_75pct",
+      "lo": 0.25,
+      "hi": 0.5
+    },
+    {
+      "name": "75_90pct",
+      "lo": 0.1,
+      "hi": 0.25
+    },
+    {
+      "name": "90_99pct",
+      "lo": 0.01,
+      "hi": 0.1
+    },
+    {
+      "name": "bottom_1pct",
+      "lo": -0.01,
+      "hi": 0.01
+    }
+  ],
+  "weak_signal_definitions": {
+    "weak_below_p99": 0.99,
+    "very_weak_below_p95": 0.95,
+    "extremely_weak_below_p90": 0.9
+  },
+  "bucket_basis": "RAW UEBA anomaly percentile only \u2014 never the fused score",
+  "coverage_targets": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "mask_fractions": [
+    0.05,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "mask_seeds": [
+    42,
+    1,
+    7,
+    13,
+    2024
+  ],
+  "mask_mechanism": "uniform random over ALL events, label-independent",
+  "compositions": [
+    {
+      "composition_id": "MC1_separated_same_generator",
+      "description": "Two insider campaigns, temporally separated by 45 days",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_b",
+          "source": "s2",
+          "seed": 4242,
+          "role": "B",
+          "offset_days": 45.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same generator, different seeds -> both campaigns share the user data.analyst AND host WS05 (attack entities are module constants); the 45-day offset exceeds the 30-day campaign merge window, so assembly SHOULD keep them apart"
+    },
+    {
+      "composition_id": "MC2_overlapping_same_generator",
+      "description": "Two insider campaigns overlapping in time",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_b",
+          "source": "s2",
+          "seed": 4242,
+          "role": "B",
+          "offset_days": 0.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same entities, same window -> the hardest separation case; assembly is EXPECTED to merge them, which is the point"
+    },
+    {
+      "composition_id": "MC3_shared_host_not_user_overlapping",
+      "description": "APT + insider: shared host DB-EXAMS, NO shared user, overlapping",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s1_a",
+          "source": "s1",
+          "seed": 42,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "B",
+          "offset_days": 0.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "measured overlap: s1 users {admin.it, exam.clerk} hosts {DB-EXAMS, DC01, WS03}; s2 user {data.analyst} hosts {DB-EXAMS, FILESVR, WS05}. DB-EXAMS is a KEY_KIND merge entity, so this tests cross-campaign merging via a shared host"
+    },
+    {
+      "composition_id": "MC4_shared_host_not_user_separated",
+      "description": "APT + insider separated by 45 days (shared host only)",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s1_a",
+          "source": "s1",
+          "seed": 42,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "B",
+          "offset_days": 45.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same entity relationship as MC3 but outside the 30-day merge window, isolating TIME from ENTITY as the merge cause"
+    }
+  ],
+  "unavailable": {
+    "MULTI_CAMPAIGN_SHARED_USER_NOT_HOST": "No pair of available campaigns shares a user: the attack identities are module constants (scenario2.INSIDER='data.analyst', INSIDER_WS='WS05'; s1's APT uses admin.it/exam.clerk). Constructing it would require modifying the generator or rewriting actor.user in events \u2014 both forbidden. Measured overlap: shared hosts {DB-EXAMS}, shared users {}.",
+    "MULTI_CAMPAIGN_OT_UNAVAILABLE": "The OT generator emits one fixed campaign (a single compromised engineering account) and exposes no second campaign template. Composing two OT runs would duplicate the identical attack on the identical entities, which is a replay rather than two campaigns. Not fabricated."
+  },
+  "topology_controls": [
+    "real",
+    "random",
+    "degree_preserving"
+  ],
+  "no_test_label_selection": true
+}

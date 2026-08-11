@@ -1,0 +1,134 @@
+{
+  "MC1_separated_same_generator": {
+    "dir": "/Users/kartikbhardwaj/prahari/data/mc_MC1_separated_same_generator",
+    "spec": {
+      "composition_id": "MC1_separated_same_generator",
+      "description": "Two insider campaigns, temporally separated by 45 days",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_b",
+          "source": "s2",
+          "seed": 4242,
+          "role": "B",
+          "offset_days": 45.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same generator, different seeds -> both campaigns share the user data.analyst AND host WS05 (attack entities are module constants); the 45-day offset exceeds the 30-day campaign merge window, so assembly SHOULD keep them apart"
+    },
+    "events_sha256": "26367cd350f2369b823f0395d4764584d05175b1fdf80f0493d9d51d8969e41e",
+    "gt_sha256": "0567324058e30657a163f1fd8113a7053a1873d9e134dfc1e70ed9b247991475",
+    "totals": {
+      "total_events": 6807,
+      "malicious_count": 90,
+      "benign_count": 6717
+    }
+  },
+  "MC2_overlapping_same_generator": {
+    "dir": "/Users/kartikbhardwaj/prahari/data/mc_MC2_overlapping_same_generator",
+    "spec": {
+      "composition_id": "MC2_overlapping_same_generator",
+      "description": "Two insider campaigns overlapping in time",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_b",
+          "source": "s2",
+          "seed": 4242,
+          "role": "B",
+          "offset_days": 0.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same entities, same window -> the hardest separation case; assembly is EXPECTED to merge them, which is the point"
+    },
+    "events_sha256": "d624421a0788a6ff93e2fe475aca0566081c448950a7d00585aa6f754bac6f9d",
+    "gt_sha256": "3a8fed3d87a53b8cadc4f3489bc401e6ca79bb212fc5acf236a8facd30a45442",
+    "totals": {
+      "total_events": 6807,
+      "malicious_count": 90,
+      "benign_count": 6717
+    }
+  },
+  "MC3_shared_host_not_user_overlapping": {
+    "dir": "/Users/kartikbhardwaj/prahari/data/mc_MC3_shared_host_not_user_overlapping",
+    "spec": {
+      "composition_id": "MC3_shared_host_not_user_overlapping",
+      "description": "APT + insider: shared host DB-EXAMS, NO shared user, overlapping",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s1_a",
+          "source": "s1",
+          "seed": 42,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "B",
+          "offset_days": 0.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "measured overlap: s1 users {admin.it, exam.clerk} hosts {DB-EXAMS, DC01, WS03}; s2 user {data.analyst} hosts {DB-EXAMS, FILESVR, WS05}. DB-EXAMS is a KEY_KIND merge entity, so this tests cross-campaign merging via a shared host"
+    },
+    "events_sha256": "117f7b61f056e1644ba47ba4faa4ed9ad65ea59cb4c0f15b37b4aa72420052f9",
+    "gt_sha256": "8263d03dd6339746261d55e25d11fc431c6d5c892ff0f952ed23b48406921b0e",
+    "totals": {
+      "total_events": 6775,
+      "malicious_count": 58,
+      "benign_count": 6717
+    }
+  },
+  "MC4_shared_host_not_user_separated": {
+    "dir": "/Users/kartikbhardwaj/prahari/data/mc_MC4_shared_host_not_user_separated",
+    "spec": {
+      "composition_id": "MC4_shared_host_not_user_separated",
+      "description": "APT + insider separated by 45 days (shared host only)",
+      "background_from": "s2_a",
+      "campaigns": [
+        {
+          "name": "s1_a",
+          "source": "s1",
+          "seed": 42,
+          "role": "A",
+          "offset_days": 0.0
+        },
+        {
+          "name": "s2_a",
+          "source": "s2",
+          "seed": 77,
+          "role": "B",
+          "offset_days": 45.0
+        }
+      ],
+      "expected_ground_truth_incidents": 2,
+      "rationale": "same entity relationship as MC3 but outside the 30-day merge window, isolating TIME from ENTITY as the merge cause"
+    },
+    "events_sha256": "a18b4e1821bd2eb3c90cd5b69642b0fde0ecec3192039e1b84188eb499c2a151",
+    "gt_sha256": "849351b8efd25f5314602afa5f465d0935a83a0913342bb571429f43f650ffa3",
+    "totals": {
+      "total_events": 6775,
+      "malicious_count": 58,
+      "benign_count": 6717
+    }
+  }
+}

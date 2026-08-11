@@ -1,0 +1,471 @@
+{
+  "MC1_separated_same_generator": {
+    "campaign_true_span": {
+      "A": {
+        "lo": "2026-07-07 23:05:00",
+        "hi": "2026-07-26 01:30:00"
+      },
+      "B": {
+        "lo": "2026-08-21 23:05:00",
+        "hi": "2026-09-09 01:30:00"
+      }
+    },
+    "campaign_window_days": 30,
+    "key_kinds": [
+      "extip",
+      "host"
+    ],
+    "arms": {
+      "A_no_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 12,
+            "n_benign_only_components": 2,
+            "n_stage1_mixed_components": 0,
+            "stage1_mixed": false,
+            "paths": [
+              {
+                "between": [
+                  "A",
+                  "B"
+                ],
+                "path_length": 4,
+                "mechanism": "chained_via_campaign_components",
+                "bridge_components": 0,
+                "smallest_bridge_events": null,
+                "hops": [
+                  {
+                    "n_events": 23,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-17 02:05:00",
+                    "hi": "2026-07-17 16:42:28"
+                  },
+                  {
+                    "n_events": 54,
+                    "n_malicious": 15,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-21 23:05:00",
+                    "hi": "2026-07-26 01:30:00"
+                  },
+                  {
+                    "n_events": 7,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-08-24 00:05:00",
+                    "hi": "2026-08-24 00:35:00"
+                  },
+                  {
+                    "n_events": 7,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-08-27 01:05:00",
+                    "hi": "2026-08-27 01:35:00"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "n_stage1_mixed_components": 0,
+        "mechanisms": [
+          "chained_via_campaign_components"
+        ],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "the campaigns were joined through a chain of their own components; each hop satisfied the window, so the campaigns are effectively within merge range despite the nominal offset",
+        "n_stage1_components": 33
+      },
+      "B_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 12,
+            "n_benign_only_components": 2,
+            "n_stage1_mixed_components": 0,
+            "stage1_mixed": false,
+            "paths": [
+              {
+                "between": [
+                  "A",
+                  "B"
+                ],
+                "path_length": 4,
+                "mechanism": "chained_via_campaign_components",
+                "bridge_components": 0,
+                "smallest_bridge_events": null,
+                "hops": [
+                  {
+                    "n_events": 7,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-13 01:05:00",
+                    "hi": "2026-07-13 01:35:00"
+                  },
+                  {
+                    "n_events": 54,
+                    "n_malicious": 15,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-21 23:05:00",
+                    "hi": "2026-07-26 01:30:00"
+                  },
+                  {
+                    "n_events": 7,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-08-24 00:05:00",
+                    "hi": "2026-08-24 00:35:00"
+                  },
+                  {
+                    "n_events": 7,
+                    "n_malicious": 7,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-08-27 01:05:00",
+                    "hi": "2026-08-27 01:35:00"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "n_stage1_mixed_components": 0,
+        "mechanisms": [
+          "chained_via_campaign_components"
+        ],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "the campaigns were joined through a chain of their own components; each hop satisfied the window, so the campaigns are effectively within merge range despite the nominal offset",
+        "n_stage1_components": 27
+      }
+    }
+  },
+  "MC2_overlapping_same_generator": {
+    "campaign_true_span": {
+      "A": {
+        "lo": "2026-07-07 23:05:00",
+        "hi": "2026-07-26 01:30:00"
+      },
+      "B": {
+        "lo": "2026-07-07 23:05:00",
+        "hi": "2026-07-26 01:30:00"
+      }
+    },
+    "campaign_window_days": 30,
+    "key_kinds": [
+      "extip",
+      "host"
+    ],
+    "arms": {
+      "A_no_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 6,
+            "n_benign_only_components": 2,
+            "n_stage1_mixed_components": 4,
+            "stage1_mixed": true,
+            "paths": []
+          }
+        ],
+        "n_stage1_mixed_components": 4,
+        "mechanisms": [],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "at least one SIMILARITY COMPONENT already contained both campaigns, so the campaign window was never consulted \u2014 no amount of temporal separation could have split them",
+        "n_stage1_components": 27
+      },
+      "B_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 6,
+            "n_benign_only_components": 2,
+            "n_stage1_mixed_components": 4,
+            "stage1_mixed": true,
+            "paths": []
+          }
+        ],
+        "n_stage1_mixed_components": 4,
+        "mechanisms": [],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "at least one SIMILARITY COMPONENT already contained both campaigns, so the campaign window was never consulted \u2014 no amount of temporal separation could have split them",
+        "n_stage1_components": 20
+      }
+    }
+  },
+  "MC3_shared_host_not_user_overlapping": {
+    "campaign_true_span": {
+      "A": {
+        "lo": "2026-06-27 10:24:10",
+        "hi": "2026-07-16 03:05:32"
+      },
+      "B": {
+        "lo": "2026-07-07 23:05:00",
+        "hi": "2026-07-26 01:30:00"
+      }
+    },
+    "campaign_window_days": 30,
+    "key_kinds": [
+      "extip",
+      "host"
+    ],
+    "arms": {
+      "A_no_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 9,
+            "n_benign_only_components": 3,
+            "n_stage1_mixed_components": 2,
+            "stage1_mixed": true,
+            "paths": [
+              {
+                "between": [
+                  "A",
+                  "B"
+                ],
+                "path_length": 3,
+                "mechanism": "chained_via_campaign_components",
+                "bridge_components": 0,
+                "smallest_bridge_events": null,
+                "hops": [
+                  {
+                    "n_events": 26,
+                    "n_malicious": 4,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-01 09:02:39",
+                    "hi": "2026-07-04 01:40:41"
+                  },
+                  {
+                    "n_events": 59,
+                    "n_malicious": 18,
+                    "campaigns": [
+                      "A",
+                      "B"
+                    ],
+                    "lo": "2026-07-06 15:28:27",
+                    "hi": "2026-07-10 16:55:52"
+                  },
+                  {
+                    "n_events": 36,
+                    "n_malicious": 9,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-07-21 23:05:00",
+                    "hi": "2026-07-23 16:36:49"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "n_stage1_mixed_components": 2,
+        "mechanisms": [
+          "chained_via_campaign_components"
+        ],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "at least one SIMILARITY COMPONENT already contained both campaigns, so the campaign window was never consulted \u2014 no amount of temporal separation could have split them",
+        "n_stage1_components": 30
+      },
+      "B_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 9,
+            "n_benign_only_components": 2,
+            "n_stage1_mixed_components": 3,
+            "stage1_mixed": true,
+            "paths": [
+              {
+                "between": [
+                  "A",
+                  "B"
+                ],
+                "path_length": 3,
+                "mechanism": "chained_via_campaign_components",
+                "bridge_components": 0,
+                "smallest_bridge_events": null,
+                "hops": [
+                  {
+                    "n_events": 66,
+                    "n_malicious": 4,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-01 09:02:39",
+                    "hi": "2026-07-04 01:40:41"
+                  },
+                  {
+                    "n_events": 68,
+                    "n_malicious": 18,
+                    "campaigns": [
+                      "A",
+                      "B"
+                    ],
+                    "lo": "2026-07-06 16:44:55",
+                    "hi": "2026-07-10 12:22:14"
+                  },
+                  {
+                    "n_events": 21,
+                    "n_malicious": 9,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-07-21 23:05:00",
+                    "hi": "2026-07-23 16:36:49"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "n_stage1_mixed_components": 3,
+        "mechanisms": [
+          "chained_via_campaign_components"
+        ],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "at least one SIMILARITY COMPONENT already contained both campaigns, so the campaign window was never consulted \u2014 no amount of temporal separation could have split them",
+        "n_stage1_components": 25
+      }
+    }
+  },
+  "MC4_shared_host_not_user_separated": {
+    "campaign_true_span": {
+      "A": {
+        "lo": "2026-06-27 10:24:10",
+        "hi": "2026-07-16 03:05:32"
+      },
+      "B": {
+        "lo": "2026-08-21 23:05:00",
+        "hi": "2026-09-09 01:30:00"
+      }
+    },
+    "campaign_window_days": 30,
+    "key_kinds": [
+      "extip",
+      "host"
+    ],
+    "arms": {
+      "A_no_fusion": {
+        "n_merged_incidents": 1,
+        "merged": [
+          {
+            "campaigns": [
+              "A",
+              "B"
+            ],
+            "n_components": 14,
+            "n_benign_only_components": 4,
+            "n_stage1_mixed_components": 0,
+            "stage1_mixed": false,
+            "paths": [
+              {
+                "between": [
+                  "A",
+                  "B"
+                ],
+                "path_length": 4,
+                "mechanism": "bridged_by_benign",
+                "bridge_components": 1,
+                "smallest_bridge_events": 1,
+                "hops": [
+                  {
+                    "n_events": 17,
+                    "n_malicious": 2,
+                    "campaigns": [
+                      "A"
+                    ],
+                    "lo": "2026-07-06 13:07:00",
+                    "hi": "2026-07-09 15:37:52"
+                  },
+                  {
+                    "n_events": 1,
+                    "n_malicious": 0,
+                    "campaigns": null,
+                    "lo": "2026-07-23 09:52:46",
+                    "hi": "2026-07-23 09:52:46"
+                  },
+                  {
+                    "n_events": 9,
+                    "n_malicious": 9,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-08-21 23:05:00",
+                    "hi": "2026-08-21 23:35:00"
+                  },
+                  {
+                    "n_events": 1,
+                    "n_malicious": 1,
+                    "campaigns": [
+                      "B"
+                    ],
+                    "lo": "2026-09-09 01:30:00",
+                    "hi": "2026-09-09 01:30:00"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "n_stage1_mixed_components": 0,
+        "mechanisms": [
+          "bridged_by_benign"
+        ],
+        "any_merge_caused_by_benign_bridge": true,
+        "interpretation": "at least one cross-campaign merge was caused by an intermediate BENIGN-ONLY component: a false positive bridged two campaigns the campaign window would have kept apart",
+        "n_stage1_components": 35
+      },
+      "B_fusion": {
+        "n_merged_incidents": 0,
+        "merged": [],
+        "n_stage1_mixed_components": 0,
+        "mechanisms": [],
+        "any_merge_caused_by_benign_bridge": false,
+        "interpretation": "no incident contained more than one campaign",
+        "n_stage1_components": 29
+      }
+    }
+  }
+}
