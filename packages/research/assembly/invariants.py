@@ -190,24 +190,34 @@ def interval_gap(a_lo, a_hi, b_lo, b_hi) -> timedelta:
     return timedelta(0)
 
 
-def candidate_pairs(components: list[Component], window: timedelta) -> list[tuple]:
-    """OP3 — the pairwise merge rule, unchanged: shared key entity within window."""
+def candidate_pairs(components: list[Component], window: timedelta,
+                    op3_guard=None) -> list[tuple]:
+    """OP3 — shared key entity within window, plus an OPTIONAL extra guard.
+
+    `op3_guard(a, b, shared)` may veto a pair. It defaults to None, which
+    reproduces the production rule exactly.
+    """
     pairs = []
     for i in range(len(components)):
         for j in range(i + 1, len(components)):
             a, b = components[i], components[j]
-            if not (a.key_entities & b.key_entities):
+            shared = a.key_entities & b.key_entities
+            if not shared:
                 continue
             gap = interval_gap(a.lo, a.hi, b.lo, b.hi)
-            if gap <= window:
-                pairs.append((gap, i, j))
+            if gap > window:
+                continue
+            if op3_guard is not None and not op3_guard(a, b, shared):
+                continue
+            pairs.append((gap, i, j))
     return pairs
 
 
 # --------------------------------------------------------------------------
 # OP4 — the correction
 # --------------------------------------------------------------------------
-def transitive_closure(components: list[Component], window: timedelta) -> list[Component]:
+def transitive_closure(components: list[Component], window: timedelta,
+                       op3_guard=None) -> list[Component]:
     """CURRENT behaviour: connected components over the OP3 pair graph.
 
     Provided here so the two arms can be compared inside one harness. It is a
@@ -216,7 +226,7 @@ def transitive_closure(components: list[Component], window: timedelta) -> list[C
     """
     g = nx.Graph()
     g.add_nodes_from(range(len(components)))
-    for _gap, i, j in candidate_pairs(components, window):
+    for _gap, i, j in candidate_pairs(components, window, op3_guard):
         g.add_edge(i, j)
     out = []
     for group in nx.connected_components(g):
@@ -229,7 +239,7 @@ def transitive_closure(components: list[Component], window: timedelta) -> list[C
 
 
 def agglomerate(components: list[Component], window: timedelta,
-                contract: str) -> list[Component]:
+                contract: str, op3_guard=None) -> list[Component]:
     """CORRECTED OP4 — accept a merge only if the RESULT satisfies the contract.
 
     Greedy, closest-pair-first, run to a fixed point. Ordering is by
@@ -245,7 +255,7 @@ def agglomerate(components: list[Component], window: timedelta,
     current = sorted(components, key=lambda c: c.key)
 
     while True:
-        pairs = candidate_pairs(current, window)
+        pairs = candidate_pairs(current, window, op3_guard)
         if not pairs:
             break
         # deterministic: nearest first, then canonical content order
@@ -279,7 +289,7 @@ class AssemblyResult:
 def assemble_safe(selected: set[str], sim_graph: nx.Graph, entities: dict,
                   ts: dict, *, key_kinds: set[str], window: timedelta,
                   contract: str | None, min_events: int,
-                  build_incident) -> AssemblyResult:
+                  build_incident, op3_guard=None) -> AssemblyResult:
     """Full assembly with OP4 swapped for the declared contract.
 
     `contract=None` reproduces CURRENT behaviour (unbounded transitive closure).
@@ -290,9 +300,9 @@ def assemble_safe(selected: set[str], sim_graph: nx.Graph, entities: dict,
     stage1 = [violations(c, window) for c in comps]
 
     if contract is None:
-        groups = transitive_closure(comps, window)
+        groups = transitive_closure(comps, window, op3_guard)
     else:
-        groups = agglomerate(comps, window, contract)
+        groups = agglomerate(comps, window, contract, op3_guard)
 
     incidents = []
     for g in groups:
