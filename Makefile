@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all
 
 up:
 	docker compose up -d
@@ -524,3 +524,36 @@ phase8-report:
 	$(PYTHON) scripts/phase8_report.py
 
 phase8-all: phase8-map phase8-compose8 phase8-compare phase8-order phase8-report
+
+# --- SENTINEL Phase 9: stage-1 similarity integrity --------------------------
+# ASSEMBLY-ATTRIBUTION phase. No new model, no new dependency. C1 MAX_SPAN is
+# held FROZEN from Phase 8 so any difference is attributable to stage-1 alone.
+# services/graph/{fuse,incidents}.py are NOT modified.
+
+# MUST run first — freezes the candidate rule before held-out evaluation.
+phase9-declare:
+	$(PYTHON) scripts/phase9_experiment.py declare
+
+# TABLE 1: every edge classified, and equality with production asserted.
+phase9-taxonomy:
+	$(PYTHON) scripts/phase9_experiment.py taxonomy
+
+# TABLES 2-6: FIRST_CROSS_CAMPAIGN_EDGE, attribution, edge cuts, hubs.
+phase9-rootcause:
+	$(PYTHON) scripts/phase9_experiment.py rootcause
+
+# TABLE 7: relation ablation plus random / degree-preserving controls.
+phase9-ablate:
+	$(PYTHON) scripts/phase9_experiment.py ablate
+
+# TABLES 8-11: current vs C1 vs candidate vs candidate+OP3.
+phase9-compare:
+	$(PYTHON) scripts/phase9_experiment.py compare
+
+phase9-order:
+	$(PYTHON) scripts/phase9_experiment.py order $(if $(PERMUTATIONS),--permutations $(PERMUTATIONS),)
+
+phase9-report:
+	$(PYTHON) scripts/phase9_report.py
+
+phase9-all: phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report
