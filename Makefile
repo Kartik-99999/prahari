@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all
 
 up:
 	docker compose up -d
@@ -625,3 +625,23 @@ phase12-report:
 	$(PYTHON) scripts/phase12_report.py
 
 phase12-all: phase12-inventory phase12-validate phase12-report
+
+# --- SENTINEL Phase 13: pre-registered assembly falsification ----------------
+# TIER 0 CONTROLLED. Executes the pre-registration locked in Phase 12; the
+# runner refuses to start if that file's hash changed. Not external validation.
+
+phase13-verify:
+	$(PYTHON) scripts/phase13_experiment.py verify
+
+phase13-run:
+	$(PYTHON) scripts/phase13_experiment.py run
+
+# The harness must prove its own gates: each deliberate corruption is either
+# CAUGHT by a guard or confirms correct behaviour.
+phase13-mutate:
+	$(PYTHON) scripts/phase13_experiment.py mutate
+
+phase13-report:
+	$(PYTHON) scripts/phase13_report.py
+
+phase13-all: phase13-verify phase13-run phase13-mutate phase13-report
