@@ -118,20 +118,33 @@ class EdgeRecord:
 
 
 
-def _actor(value) -> str | None:
-    """Normalise an actor to a known string, or None.
+#: Values that LOOK like an actor but carry no identity. A collector writing
+#: "unknown" into actor.user must not be read as a real, distinct person.
+UNKNOWN_ACTOR_TOKENS = frozenset({"", "-", "unknown", "n/a", "na", "null", "none"})
 
-    pandas turns a missing `user` into NaN, which is TRUTHY — so without this
-    two events with UNKNOWN actors would be read as two KNOWN, DIFFERENT actors
-    and the candidate rule would suppress their edge. Acting on absent data is
-    exactly what the rule must not do.
+
+def _actor(value) -> str | None:
+    """Normalise an actor to a KNOWN identity, or None.
+
+    Two ways this silently goes wrong, both closed here:
+
+      * pandas turns a missing `user` into NaN, which is TRUTHY, so two events
+        with absent actors would read as two known, DIFFERENT actors;
+      * a placeholder string such as "unknown" or "-" is truthy and non-empty,
+        so it would read as a real actor distinct from every other actor.
+
+    Either would let the rule suppress an edge on the strength of ABSENT
+    evidence. Suppression must require positive evidence of two different known
+    actors, so both collapse to None (fail-open).
     """
     if value is None:
         return None
     if isinstance(value, float) and value != value:      # NaN
         return None
     text = str(value).strip()
-    return text or None
+    if not text or text.lower() in UNKNOWN_ACTOR_TOKENS:
+        return None
+    return text
 
 
 def actor_fanout(entities: dict, user_of: dict) -> dict[str, set]:
