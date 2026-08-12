@@ -1,0 +1,191 @@
+{
+  "identity": {
+    "git_revision": "58c49647825db129d3ada308beb929b62c86bb76",
+    "scenario": "MC1_separated_same_generator",
+    "arm": "B_c1_only",
+    "stage1_rule": "current",
+    "stage2_contract": "C1_max_span",
+    "selection_sha256": "9d81fc484f3ed4f7e573b39bb03a27521b3ba7c8e1c94cd529abb5b467a37a44"
+  },
+  "provenance": {
+    "fingerprints": {
+      "graph_sha256": "155b8bb8e3a717a403c75e5370dd63cf3d0856748ace4b836252ab4cf8966386",
+      "anomaly_sha256": "f0f8c79af8c82254e8e3388383c91c3fe6cc59da6bd428d843c6fb5603cbdb89",
+      "events_sha256": "26367cd350f2369b823f0395d4764584d05175b1fdf80f0493d9d51d8969e41e",
+      "features_sha256": "ad2515715e0a45ceacd71782ad2e24013aad23225030640169595cc95de7272a",
+      "scores_sha256": "1cfde8a83492a55afb35b33f5a86c842f4c29abe361204ea977cdcc90d900523",
+      "gt_sha256": "0567324058e30657a163f1fd8113a7053a1873d9e134dfc1e70ed9b247991475",
+      "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+      "tau": 0.9,
+      "n_events": 6807,
+      "n_edges": 393417
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "note": "detector, scores, TAU, PR_ALPHA unchanged; services/graph/{fuse,incidents}.py unmodified"
+  },
+  "stats": {
+    "selected_events": 681,
+    "n_stage1_components": 33,
+    "n_groups": 9,
+    "n_incidents": 9,
+    "stage1_violations_max_span": 0,
+    "stage1_violations_link_gap": 0,
+    "max_stage1_span_days": 9.053,
+    "incident_violations_max_span": 0,
+    "incident_violations_link_gap": 0,
+    "max_incident_span_days": 27.0251,
+    "max_incident_link_gap_days": 13.9734
+  },
+  "n_suppressed_stage1_edges": 0,
+  "incident_quality": {
+    "n_incidents": 9,
+    "coverage": 1.0,
+    "malicious_recovered": 90,
+    "n_malicious": 90,
+    "events_in_incidents": 681,
+    "benign_in_incidents": 591,
+    "campaign_fragments": 2,
+    "false_incidents": 7,
+    "purity_mean": 0.13503,
+    "purity_median": 0.0,
+    "purity_worst": 0.0,
+    "purity_weighted": 0.13216,
+    "purity_top": 0.21531,
+    "largest_incident": 209,
+    "median_incident": 47.0,
+    "top_recall_n": 45,
+    "incident_f1": 0.301,
+    "per_incident": [
+      {
+        "id": "INC-001",
+        "size": 209,
+        "malicious": 45,
+        "benign": 164,
+        "purity": 0.215311004784689,
+        "score": 35.016
+      },
+      {
+        "id": "INC-002",
+        "size": 45,
+        "malicious": 45,
+        "benign": 0,
+        "purity": 1.0,
+        "score": 30.954
+      },
+      {
+        "id": "INC-003",
+        "size": 106,
+        "malicious": 0,
+        "benign": 106,
+        "purity": 0.0,
+        "score": 10.572
+      },
+      {
+        "id": "INC-004",
+        "size": 102,
+        "malicious": 0,
+        "benign": 102,
+        "purity": 0.0,
+        "score": 10.092
+      },
+      {
+        "id": "INC-005",
+        "size": 85,
+        "malicious": 0,
+        "benign": 85,
+        "purity": 0.0,
+        "score": 9.141
+      },
+      {
+        "id": "INC-006",
+        "size": 47,
+        "malicious": 0,
+        "benign": 47,
+        "purity": 0.0,
+        "score": 7.638
+      },
+      {
+        "id": "INC-007",
+        "size": 29,
+        "malicious": 0,
+        "benign": 29,
+        "purity": 0.0,
+        "score": 6.233
+      },
+      {
+        "id": "INC-008",
+        "size": 34,
+        "malicious": 0,
+        "benign": 34,
+        "purity": 0.0,
+        "score": 6.114
+      },
+      {
+        "id": "INC-009",
+        "size": 24,
+        "malicious": 0,
+        "benign": 24,
+        "purity": 0.0,
+        "score": 4.245
+      }
+    ]
+  },
+  "fragmentation": {
+    "over_fragmentation": 2,
+    "under_fragmentation_benign_swept": 164,
+    "campaign_in_largest_fragment": 45,
+    "campaign_split_ratio": 0.5,
+    "clean_incidents": 7
+  },
+  "campaign_metrics": {
+    "campaigns": [
+      "A",
+      "B"
+    ],
+    "per_campaign": {
+      "A": {
+        "events": 45,
+        "recovered": 45,
+        "recall": 1.0,
+        "fragmentation": 1,
+        "incidents": [
+          {
+            "rank": 1,
+            "events": 45,
+            "size": 209
+          }
+        ]
+      },
+      "B": {
+        "events": 45,
+        "recovered": 45,
+        "recall": 1.0,
+        "fragmentation": 1,
+        "incidents": [
+          {
+            "rank": 2,
+            "events": 45,
+            "size": 45
+          }
+        ]
+      }
+    },
+    "campaign_recall": 1.0,
+    "mean_fragmentation": 1.0,
+    "max_fragmentation": 1,
+    "merged_incidents": 0,
+    "cross_campaign_merge_pairs": [],
+    "cross_campaign_merge_rate": 0.0,
+    "campaign_separation_rate": 1.0,
+    "contamination_benign_events": 164,
+    "contamination_rate": 0.64567
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "phase": 9,
+  "declared_at_revision": "58c49647825db129d3ada308beb929b62c86bb76",
+  "candidate_rule": "E-ACTOR-INFRA",
+  "rule_statement": "An edge is NOT created when (1) every shared entity is of kind host, (2) every such host is multi-actor (>=2 distinct users corpus-wide), and (3) the two events have different, known actors.",
+  "rule_provenance": "Symmetric completion of an argument the codebase already makes: GRAPH_KINDS excludes `user` because shared-actor edges drag a compromised account's unrelated benign activity into the incident. The same argument for a shared MULTI-USER SERVER is never made. Derived from code semantics and security semantics, NOT from test performance.",
+  "rejected_before_trial": {
+    "idf_discriminativeness_gate": "REJECTED on measurement: host DB-EXAMS, which causes 100% of MC3 cross-campaign edges, has idf 2.753 \u2014 HIGHER than ordinary benign workstations WS01 (2.089) and WS04 (1.996). Any IDF threshold removing it would first remove far more legitimate connectivity."
+  },
+  "parameters": "none \u2014 '>=2 distinct users' and 'different actor' are exact",
+  "frozen_from_phase8": {
+    "stage2_contract": "C1_max_span",
+    "note": "C1 held constant across arms B and C"
+  },
+  "diagnostic_set": [
+    "MC2_overlapping_same_generator",
+    "MC3_shared_host_not_user_overlapping"
+  ],
+  "heldout_set": [
+    "s1",
+    "s2",
+    "ot",
+    "MC1_separated_same_generator",
+    "MC4_shared_host_not_user_separated",
+    "MC8_three_campaigns"
+  ],
+  "arms": [
+    {
+      "name": "A_current",
+      "stage1_rule": null,
+      "stage2_contract": null
+    },
+    {
+      "name": "B_c1_only",
+      "stage1_rule": null,
+      "stage2_contract": "C1_max_span"
+    },
+    {
+      "name": "C_candidate_c1",
+      "stage1_rule": "E-ACTOR-INFRA",
+      "stage2_contract": "C1_max_span"
+    }
+  ],
+  "no_label_in_production_path": true
+}

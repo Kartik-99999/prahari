@@ -1,0 +1,874 @@
+{
+  "s1": {
+    "baseline": {
+      "n_edges": 1880,
+      "intra_campaign_edges": 8,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 1872,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 2,
+        "E2_host_only": 6
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 1880,
+        "intra_campaign_edges": 8,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 1872,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 8
+        }
+      },
+      "drop_file": {
+        "n_edges": 1880,
+        "intra_campaign_edges": 8,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 1872,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 2,
+          "E2_host_only": 6
+        }
+      },
+      "drop_host": {
+        "n_edges": 9,
+        "intra_campaign_edges": 2,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 7,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E3_extip_only": 2
+        }
+      },
+      "drop_process": {
+        "n_edges": 1880,
+        "intra_campaign_edges": 8,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 1872,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 2,
+          "E2_host_only": 6
+        }
+      }
+    },
+    "controls": {},
+    "candidate": {
+      "n_edges": 1404,
+      "intra_campaign_edges": 8,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 1396,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 2,
+        "E2_host_only": 6
+      }
+    },
+    "n_suppressed_edges": 42041
+  },
+  "s2": {
+    "baseline": {
+      "n_edges": 9678,
+      "intra_campaign_edges": 168,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 9510,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 127,
+        "E1_user_only": 41
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process",
+      "user"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 9678,
+        "intra_campaign_edges": 168,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 9510,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 127,
+          "E1_user_only": 41
+        }
+      },
+      "drop_file": {
+        "n_edges": 9678,
+        "intra_campaign_edges": 168,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 9510,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 127,
+          "E1_user_only": 41
+        }
+      },
+      "drop_host": {
+        "n_edges": 7016,
+        "intra_campaign_edges": 168,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 6848,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E1_user_only": 168
+        }
+      },
+      "drop_process": {
+        "n_edges": 9678,
+        "intra_campaign_edges": 168,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 9510,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 127,
+          "E1_user_only": 41
+        }
+      },
+      "drop_user": {
+        "n_edges": 8536,
+        "intra_campaign_edges": 127,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8409,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 127
+        }
+      }
+    },
+    "controls": {},
+    "candidate": {
+      "n_edges": 7016,
+      "intra_campaign_edges": 168,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 6848,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 127,
+        "E1_user_only": 41
+      }
+    },
+    "n_suppressed_edges": 184328
+  },
+  "ot": {
+    "baseline": {
+      "n_edges": 719,
+      "intra_campaign_edges": 82,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 637,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 58,
+        "E1_user_only": 24
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process",
+      "user"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 719,
+        "intra_campaign_edges": 82,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 637,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 58,
+          "E1_user_only": 24
+        }
+      },
+      "drop_file": {
+        "n_edges": 719,
+        "intra_campaign_edges": 82,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 637,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 58,
+          "E1_user_only": 24
+        }
+      },
+      "drop_host": {
+        "n_edges": 719,
+        "intra_campaign_edges": 82,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 637,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E1_user_only": 82
+        }
+      },
+      "drop_process": {
+        "n_edges": 719,
+        "intra_campaign_edges": 82,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 637,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 58,
+          "E1_user_only": 24
+        }
+      },
+      "drop_user": {
+        "n_edges": 695,
+        "intra_campaign_edges": 58,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 637,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 58
+        }
+      }
+    },
+    "controls": {},
+    "candidate": {
+      "n_edges": 719,
+      "intra_campaign_edges": 82,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 637,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 58,
+        "E1_user_only": 24
+      }
+    },
+    "n_suppressed_edges": 285
+  },
+  "MC2_overlapping_same_generator": {
+    "baseline": {
+      "n_edges": 10609,
+      "intra_campaign_edges": 336,
+      "cross_campaign_edges": 381,
+      "edges_touching_benign": 9892,
+      "cross_campaign_edge_rate": 0.035913,
+      "cross_campaign_categories": {
+        "E5_multiple_kinds": 299,
+        "E1_user_only": 82
+      },
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 254,
+        "E1_user_only": 82
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process",
+      "user"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 10609,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 381,
+        "edges_touching_benign": 9892,
+        "cross_campaign_edge_rate": 0.035913,
+        "cross_campaign_categories": {
+          "E5_multiple_kinds": 299,
+          "E1_user_only": 82
+        },
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_file": {
+        "n_edges": 10609,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 381,
+        "edges_touching_benign": 9892,
+        "cross_campaign_edge_rate": 0.035913,
+        "cross_campaign_categories": {
+          "E5_multiple_kinds": 299,
+          "E1_user_only": 82
+        },
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_host": {
+        "n_edges": 8178,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 381,
+        "edges_touching_benign": 7461,
+        "cross_campaign_edge_rate": 0.046588,
+        "cross_campaign_categories": {
+          "E5_multiple_kinds": 35,
+          "E1_user_only": 346
+        },
+        "intra_campaign_categories": {
+          "E1_user_only": 336
+        }
+      },
+      "drop_process": {
+        "n_edges": 10609,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 381,
+        "edges_touching_benign": 9892,
+        "cross_campaign_edge_rate": 0.035913,
+        "cross_campaign_categories": {
+          "E5_multiple_kinds": 299,
+          "E1_user_only": 82
+        },
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_user": {
+        "n_edges": 8375,
+        "intra_campaign_edges": 254,
+        "cross_campaign_edges": 299,
+        "edges_touching_benign": 7822,
+        "cross_campaign_edge_rate": 0.035701,
+        "cross_campaign_categories": {
+          "E5_multiple_kinds": 35,
+          "E2_host_only": 264
+        },
+        "intra_campaign_categories": {
+          "E2_host_only": 254
+        }
+      }
+    },
+    "controls": {
+      "random": {
+        "n_edges": 10609,
+        "intra_campaign_edges": 83,
+        "cross_campaign_edges": 100,
+        "edges_touching_benign": 10426,
+        "cross_campaign_edge_rate": 0.009426,
+        "cross_campaign_categories": {
+          "UNKNOWN": 100
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 83
+        }
+      },
+      "degree_preserving": {
+        "n_edges": 10609,
+        "intra_campaign_edges": 175,
+        "cross_campaign_edges": 196,
+        "edges_touching_benign": 10238,
+        "cross_campaign_edge_rate": 0.018475,
+        "cross_campaign_categories": {
+          "UNKNOWN": 196
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 175
+        }
+      }
+    },
+    "candidate": {
+      "n_edges": 8178,
+      "intra_campaign_edges": 336,
+      "cross_campaign_edges": 381,
+      "edges_touching_benign": 7461,
+      "cross_campaign_edge_rate": 0.046588,
+      "cross_campaign_categories": {
+        "E5_multiple_kinds": 299,
+        "E1_user_only": 82
+      },
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 254,
+        "E1_user_only": 82
+      }
+    },
+    "n_suppressed_edges": 186685
+  },
+  "MC3_shared_host_not_user_overlapping": {
+    "baseline": {
+      "n_edges": 7944,
+      "intra_campaign_edges": 135,
+      "cross_campaign_edges": 44,
+      "edges_touching_benign": 7765,
+      "cross_campaign_edge_rate": 0.005539,
+      "cross_campaign_categories": {
+        "E2_host_only": 44
+      },
+      "intra_campaign_categories": {
+        "E2_host_only": 133,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 7944,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 44,
+        "edges_touching_benign": 7765,
+        "cross_campaign_edge_rate": 0.005539,
+        "cross_campaign_categories": {
+          "E2_host_only": 44
+        },
+        "intra_campaign_categories": {
+          "E2_host_only": 135
+        }
+      },
+      "drop_file": {
+        "n_edges": 7944,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 44,
+        "edges_touching_benign": 7765,
+        "cross_campaign_edge_rate": 0.005539,
+        "cross_campaign_categories": {
+          "E2_host_only": 44
+        },
+        "intra_campaign_categories": {
+          "E2_host_only": 133,
+          "E5_multiple_kinds": 2
+        }
+      },
+      "drop_host": {
+        "n_edges": 14,
+        "intra_campaign_edges": 2,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 12,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E3_extip_only": 2
+        }
+      },
+      "drop_process": {
+        "n_edges": 7944,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 44,
+        "edges_touching_benign": 7765,
+        "cross_campaign_edge_rate": 0.005539,
+        "cross_campaign_categories": {
+          "E2_host_only": 44
+        },
+        "intra_campaign_categories": {
+          "E2_host_only": 133,
+          "E5_multiple_kinds": 2
+        }
+      }
+    },
+    "controls": {
+      "random": {
+        "n_edges": 7944,
+        "intra_campaign_edges": 31,
+        "cross_campaign_edges": 25,
+        "edges_touching_benign": 7888,
+        "cross_campaign_edge_rate": 0.003147,
+        "cross_campaign_categories": {
+          "UNKNOWN": 25
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 31
+        }
+      },
+      "degree_preserving": {
+        "n_edges": 7944,
+        "intra_campaign_edges": 11,
+        "cross_campaign_edges": 2,
+        "edges_touching_benign": 7931,
+        "cross_campaign_edge_rate": 0.000252,
+        "cross_campaign_categories": {
+          "UNKNOWN": 2
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 11
+        }
+      }
+    },
+    "candidate": {
+      "n_edges": 5236,
+      "intra_campaign_edges": 135,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 5101,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E2_host_only": 133,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "n_suppressed_edges": 185012
+  },
+  "MC1_separated_same_generator": {
+    "baseline": {
+      "n_edges": 9023,
+      "intra_campaign_edges": 336,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 8687,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 254,
+        "E1_user_only": 82
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process",
+      "user"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 9023,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8687,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_file": {
+        "n_edges": 9023,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8687,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_host": {
+        "n_edges": 6634,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 6298,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E1_user_only": 336
+        }
+      },
+      "drop_process": {
+        "n_edges": 9023,
+        "intra_campaign_edges": 336,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8687,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E5_multiple_kinds": 254,
+          "E1_user_only": 82
+        }
+      },
+      "drop_user": {
+        "n_edges": 7888,
+        "intra_campaign_edges": 254,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 7634,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 254
+        }
+      }
+    },
+    "controls": {
+      "random": {
+        "n_edges": 9023,
+        "intra_campaign_edges": 78,
+        "cross_campaign_edges": 82,
+        "edges_touching_benign": 8863,
+        "cross_campaign_edge_rate": 0.009088,
+        "cross_campaign_categories": {
+          "UNKNOWN": 82
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 78
+        }
+      },
+      "degree_preserving": {
+        "n_edges": 9023,
+        "intra_campaign_edges": 70,
+        "cross_campaign_edges": 36,
+        "edges_touching_benign": 8917,
+        "cross_campaign_edge_rate": 0.00399,
+        "cross_campaign_categories": {
+          "UNKNOWN": 36
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 70
+        }
+      }
+    },
+    "candidate": {
+      "n_edges": 6634,
+      "intra_campaign_edges": 336,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 6298,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E5_multiple_kinds": 254,
+        "E1_user_only": 82
+      }
+    },
+    "n_suppressed_edges": 184328
+  },
+  "MC4_shared_host_not_user_separated": {
+    "baseline": {
+      "n_edges": 8677,
+      "intra_campaign_edges": 135,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 8542,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E2_host_only": 133,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 8677,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8542,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 135
+        }
+      },
+      "drop_file": {
+        "n_edges": 8677,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8542,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 133,
+          "E5_multiple_kinds": 2
+        }
+      },
+      "drop_host": {
+        "n_edges": 19,
+        "intra_campaign_edges": 2,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 17,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E3_extip_only": 2
+        }
+      },
+      "drop_process": {
+        "n_edges": 8677,
+        "intra_campaign_edges": 135,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 8542,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 133,
+          "E5_multiple_kinds": 2
+        }
+      }
+    },
+    "controls": {
+      "random": {
+        "n_edges": 8677,
+        "intra_campaign_edges": 37,
+        "cross_campaign_edges": 21,
+        "edges_touching_benign": 8619,
+        "cross_campaign_edge_rate": 0.00242,
+        "cross_campaign_categories": {
+          "UNKNOWN": 21
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 37
+        }
+      },
+      "degree_preserving": {
+        "n_edges": 8677,
+        "intra_campaign_edges": 1,
+        "cross_campaign_edges": 4,
+        "edges_touching_benign": 8672,
+        "cross_campaign_edge_rate": 0.000461,
+        "cross_campaign_categories": {
+          "UNKNOWN": 4
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 1
+        }
+      }
+    },
+    "candidate": {
+      "n_edges": 5344,
+      "intra_campaign_edges": 135,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 5209,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E2_host_only": 133,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "n_suppressed_edges": 182611
+  },
+  "MC8_three_campaigns": {
+    "baseline": {
+      "n_edges": 7726,
+      "intra_campaign_edges": 262,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 7464,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E2_host_only": 260,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "active_kinds": [
+      "extip",
+      "file",
+      "host",
+      "process"
+    ],
+    "ablations": {
+      "drop_extip": {
+        "n_edges": 7726,
+        "intra_campaign_edges": 262,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 7464,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 262
+        }
+      },
+      "drop_file": {
+        "n_edges": 7726,
+        "intra_campaign_edges": 262,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 7464,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 260,
+          "E5_multiple_kinds": 2
+        }
+      },
+      "drop_host": {
+        "n_edges": 19,
+        "intra_campaign_edges": 2,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 17,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E3_extip_only": 2
+        }
+      },
+      "drop_process": {
+        "n_edges": 7726,
+        "intra_campaign_edges": 262,
+        "cross_campaign_edges": 0,
+        "edges_touching_benign": 7464,
+        "cross_campaign_edge_rate": 0.0,
+        "cross_campaign_categories": {},
+        "intra_campaign_categories": {
+          "E2_host_only": 260,
+          "E5_multiple_kinds": 2
+        }
+      }
+    },
+    "controls": {
+      "random": {
+        "n_edges": 7726,
+        "intra_campaign_edges": 65,
+        "cross_campaign_edges": 112,
+        "edges_touching_benign": 7549,
+        "cross_campaign_edge_rate": 0.014497,
+        "cross_campaign_categories": {
+          "UNKNOWN": 112
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 65
+        }
+      },
+      "degree_preserving": {
+        "n_edges": 7726,
+        "intra_campaign_edges": 3,
+        "cross_campaign_edges": 10,
+        "edges_touching_benign": 7713,
+        "cross_campaign_edge_rate": 0.001294,
+        "cross_campaign_categories": {
+          "UNKNOWN": 10
+        },
+        "intra_campaign_categories": {
+          "UNKNOWN": 3
+        }
+      }
+    },
+    "candidate": {
+      "n_edges": 4820,
+      "intra_campaign_edges": 262,
+      "cross_campaign_edges": 0,
+      "edges_touching_benign": 4558,
+      "cross_campaign_edge_rate": 0.0,
+      "cross_campaign_categories": {},
+      "intra_campaign_categories": {
+        "E2_host_only": 260,
+        "E5_multiple_kinds": 2
+      }
+    },
+    "n_suppressed_edges": 182611
+  }
+}
