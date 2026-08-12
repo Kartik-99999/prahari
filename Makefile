@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all
 
 up:
 	docker compose up -d
@@ -557,3 +557,27 @@ phase9-report:
 	$(PYTHON) scripts/phase9_report.py
 
 phase9-all: phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report
+
+# --- SENTINEL Phase 10: assembly-v2 operational validation -------------------
+# VALIDATION ONLY. services/ is not modified. The detector, scores, selection,
+# TAU and PR_ALPHA are frozen; the three arms differ only in assembly semantics
+# and an equality gate aborts the run if any arm perturbs a frozen input.
+
+# MUST run first — freezes workload proxies, cost regimes and dominance axes.
+phase10-declare:
+	$(PYTHON) scripts/phase10_experiment.py declare
+
+phase10-run:
+	$(PYTHON) scripts/phase10_experiment.py run
+
+# Actor-state semantics: MISSING/UNKNOWN must never satisfy "distinct actor".
+phase10-ablate:
+	$(PYTHON) scripts/phase10_experiment.py ablate
+
+phase10-order:
+	$(PYTHON) scripts/phase10_experiment.py order $(if $(PERMUTATIONS),--permutations $(PERMUTATIONS),)
+
+phase10-report:
+	$(PYTHON) scripts/phase10_report.py
+
+phase10-all: phase10-declare phase10-run phase10-ablate phase10-order phase10-report
