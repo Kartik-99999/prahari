@@ -1,0 +1,54 @@
+{
+  "mutations": [
+    {
+      "mutation": "campaign label injected into events",
+      "expected_failure": "assembly inputs must contain no label",
+      "detected": true,
+      "actual": "AssertionError: EXPECTED_CLEAN: build_inputs ignored the poison",
+      "verdict": "CLEAN"
+    },
+    {
+      "mutation": "module names campaign_id",
+      "expected_failure": "LabelLeakage",
+      "detected": true,
+      "actual": "LabelLeakage: /Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/exper",
+      "verdict": "CAUGHT"
+    },
+    {
+      "mutation": "timestamp replaced with an integer",
+      "expected_failure": "SchemaViolation",
+      "detected": true,
+      "actual": "SchemaViolation: X: timestamp must be a datetime, got int \u2014 timestamps are never manufa",
+      "verdict": "CAUGHT"
+    },
+    {
+      "mutation": "duplicate event_id",
+      "expected_failure": "SchemaViolation",
+      "detected": true,
+      "actual": "SchemaViolation: duplicate event_ids: ['S05_shared_host_disjoint_actors-E000']",
+      "verdict": "CAUGHT"
+    },
+    {
+      "mutation": "placeholder actor carrying a value",
+      "expected_failure": "SchemaViolation",
+      "detected": true,
+      "actual": "SchemaViolation: X: actor_value must be None when actor_status is UNKNOWN \u2014 a placehold",
+      "verdict": "CAUGHT"
+    },
+    {
+      "mutation": "merge exceeding MAX_SPAN",
+      "expected_failure": "C1 must refuse",
+      "detected": true,
+      "actual": "AssertionError: EXPECTED_CLEAN: C1 correctly refused the merge",
+      "verdict": "CLEAN"
+    },
+    {
+      "mutation": "scenario seed / rendering drift",
+      "expected_failure": "hashes must match",
+      "detected": true,
+      "actual": "AssertionError: EXPECTED_CLEAN: rendering is deterministic",
+      "verdict": "CLEAN"
+    }
+  ],
+  "missed": 0
+}
