@@ -1,0 +1,212 @@
+# PRAHARÍ SENTINEL — PHASE 13 PRE-REGISTRATION
+#
+# Written during Phase 12, BEFORE any Phase 13 evaluation exists.
+#
+# IMMUTABLE. This file is hashed into experiments/phase12/preregistration.lock.json
+# and a test asserts the hash still matches. Editing it after Phase 13 has run
+# will fail that test — which is the entire point: a hypothesis that can be
+# rewritten after seeing the result is not a hypothesis.
+#
+# If Phase 13 needs a design this file does not permit, the correct action is to
+# add a NEW preregistration (phase13b_...) recording why, not to amend this one.
+
+meta:
+  phase: 13
+  title: Campaign-aware incident assembly on a contract-satisfying corpus
+  written_during: phase12
+  status: PRE-REGISTERED_NOT_YET_RUN
+  amendment_policy: >
+    Additive only. Amendments are new files with their own hash and an explicit
+    statement of what changed and why. This file is never edited in place.
+
+# ---------------------------------------------------------------------------
+# What must be true before Phase 13 may run at all
+# ---------------------------------------------------------------------------
+entry_conditions:
+  - id: EC1
+    condition: >
+      A corpus exists that satisfies the Phase 12 contract for
+      campaign_separation AND incident_quality.
+    current_status: >
+      Satisfied ONLY by TIER_0 corpora (prahari.scenarios, phase12.synthetic_ir).
+      No independently-sourced corpus qualifies.
+  - id: EC2
+    condition: >
+      The corpus tier is recorded, and every claim derived from it is limited to
+      what that tier supports.
+    current_status: Enforced by provenance.assert_not_overclaimed.
+  - id: EC3
+    condition: baseline_v1.yaml unchanged and freeze-baseline at 28/0/0.
+    current_status: Satisfied.
+
+# ---------------------------------------------------------------------------
+# Hypotheses — declared before any Phase 13 measurement
+# ---------------------------------------------------------------------------
+hypotheses:
+  - id: H1
+    statement: C1 MAX_SPAN reduces the count of incidents whose span exceeds CAMPAIGN_WINDOW.
+    direction: decrease
+    primary_metric: temporal_violations
+    falsified_if: C1 leaves the violation count unchanged or increases it.
+  - id: H2
+    statement: C1 does not materially reduce campaign recall.
+    direction: no_material_change
+    primary_metric: campaign_recall
+    material_threshold: 0.02
+    falsified_if: campaign recall falls by more than 0.02 absolute under C1.
+  - id: H3
+    statement: >
+      E-ACTOR-INFRA reduces cross-campaign contamination where actor AND
+      infrastructure semantics are available.
+    direction: decrease
+    primary_metric: cross_campaign_contamination
+    scope: corpora with actors=AVAILABLE and entities=AVAILABLE only
+    falsified_if: contamination does not decrease on such corpora.
+  - id: H4
+    statement: E-ACTOR-INFRA may increase incident count.
+    direction: increase_permitted
+    primary_metric: incident_count
+    note: >
+      Explicitly NOT a failure condition. Recorded so the increase cannot later
+      be presented as an unexpected cost.
+  - id: H5
+    statement: >
+      Detector and assembly contributions can be measured independently, because
+      all arms consume an identical selected event set.
+    primary_metric: event_set_equality
+    falsified_if: any arm alters the selected event set, scores, timestamps or entities.
+  - id: H6
+    statement: >
+      A fixed percentile operating point does not guarantee a stable real-world FPR.
+    direction: variance_expected
+    primary_metric: actual_fpr
+    note: >
+      Already supported by Phase 11 (realised FPR 0.45x-1.33x of requested).
+      Phase 13 re-tests it on any new corpus.
+
+# ---------------------------------------------------------------------------
+# Metrics — ROC-AUC may NOT be the sole headline
+# ---------------------------------------------------------------------------
+metrics:
+  primary:
+    - campaign_recall
+    - campaign_fragmentation
+    - campaign_merging
+    - cross_campaign_contamination
+    - incident_purity
+    - incident_count
+    - events_reviewed
+    - events_per_campaign_recovered
+  secondary:
+    - incident_duration
+    - incident_size_distribution
+    - false_positive_rate
+    - precision
+    - pr_auc
+    - roc_auc
+    - calibration_error
+  headline_policy: >
+    A primary metric must lead every reported comparison. ROC-AUC is secondary
+    and may never be reported alone, because Phase 11 showed ROC-AUC 0.91 can
+    coexist with recall 0.14 at the frozen operating point.
+
+# ---------------------------------------------------------------------------
+# Arms — fixed; no new assembly candidates may be introduced
+# ---------------------------------------------------------------------------
+arms:
+  - id: A
+    name: current
+    stage1: current
+    op3: current
+    op4: unbounded_transitive_closure
+  - id: B
+    name: c1_only
+    stage1: current
+    op3: current
+    op4: C1_max_span
+  - id: C
+    name: assembly_v2
+    stage1: E-ACTOR-INFRA
+    op3: E-ACTOR-INFRA
+    op4: C1_max_span
+constraints:
+  - All arms consume identical detector output, event ids, scores, timestamps and entities.
+  - Equality is asserted programmatically; a mismatch aborts the experiment.
+  - No arm may be added or removed without a new preregistration.
+
+# ---------------------------------------------------------------------------
+# Datasets and splits
+# ---------------------------------------------------------------------------
+datasets:
+  eligible:
+    - id: phase12.synthetic_ir
+      tier: TIER_0_SYNTHETIC
+      supports: property_invariant_regression_testing_only
+    - id: prahari.scenarios
+      tier: TIER_0_SYNTHETIC
+      supports: in_domain_comparison_only
+  required_for_generalization_claims:
+    - tier: TIER_2_PUBLIC_REAL or TIER_3_OPERATIONAL
+      status: NONE CURRENTLY AVAILABLE
+splits:
+  development: >
+    Any decision (thresholds, policy, preprocessing) is made ONLY on development
+    scenarios declared before the run.
+  evaluation: >
+    Held-out scenarios are scored once. No configuration may change afterwards.
+
+# ---------------------------------------------------------------------------
+# Rules fixed in advance
+# ---------------------------------------------------------------------------
+selection_rules:
+  - No configuration may be selected using evaluation-set labels.
+  - The operating point is frozen before evaluation and hashed.
+  - If a decision is unavoidable, it is made on development data and re-frozen.
+exclusion_rules:
+  - A scenario is excluded only for a declared structural reason (contract failure),
+    never for producing an inconvenient result.
+  - Every exclusion is recorded with its reason in the run manifest.
+missing_data_rules:
+  - MISSING and UNKNOWN actors never satisfy "distinct actor" (fail-open).
+  - A capability that is UNAVAILABLE yields UNAVAILABLE, never a default value.
+  - UNAVAILABLE is neither a pass nor a refutation.
+
+# ---------------------------------------------------------------------------
+# Statistical plan
+# ---------------------------------------------------------------------------
+statistics:
+  deterministic_scenarios:
+    method: exact paired comparison per scenario
+    rationale: >
+      Arms are deterministic on identical inputs, so differences are exact, not
+      sampled. No significance test is meaningful or will be reported.
+  stochastic_conditions:
+    seeds: [42, 1, 7, 13, 2024]
+    report: mean, standard deviation, min, max
+    policy: The best seed is never headlined.
+  power:
+    rule: >
+      With 25 synthetic scenarios and deterministic arms, no inferential test is
+      applied. If any future comparison is inferential and has fewer than 20
+      independent units, it is reported as UNDERPOWERED rather than tested.
+  test_selection: >
+    Declared here in advance. A test may not be chosen after inspecting results.
+
+stopping_rules:
+  - Evaluation runs once over the declared scenario set; there is no interim peeking.
+  - The run stops immediately if event-set equality fails (H5 falsified).
+  - The run stops if any corpus is found to violate the Phase 12 contract mid-run.
+  - No re-run with altered configuration may be reported as the primary result.
+
+# ---------------------------------------------------------------------------
+# What Phase 13 may and may not conclude
+# ---------------------------------------------------------------------------
+claim_limits:
+  permitted:
+    - Assembly behaviour on TIER_0 corpora, described as such.
+    - Invariant, adversarial and regression findings.
+  forbidden:
+    - Any generalization claim from TIER_0 data.
+    - Any statement that C1 or E-ACTOR-INFRA is externally validated.
+    - Promotion of baseline_v2 on TIER_0 evidence alone.
+baseline_v2: NOT_JUSTIFIED

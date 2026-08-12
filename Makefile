@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all
 
 up:
 	docker compose up -d
@@ -607,3 +607,21 @@ phase11-report:
 	$(PYTHON) scripts/phase11_report.py
 
 phase11-all: phase11-declare phase11-compat phase11-detect phase11-regress phase11-report
+
+# --- SENTINEL Phase 12: incident-response corpus foundation ------------------
+# EVALUATION INFRASTRUCTURE. No model, no detector change, no tuning. Entirely
+# additive: services/ and packages/datasets/ are untouched.
+
+# Run the corpus contract against every existing dataset.
+phase12-inventory:
+	$(PYTHON) scripts/phase12_inventory.py
+
+# Render + enforce the TIER 0 synthetic corpus and LOCK the Phase 13
+# pre-registration by hash. Exits non-zero on any contract violation or leak.
+phase12-validate:
+	$(PYTHON) scripts/phase12_validate.py
+
+phase12-report:
+	$(PYTHON) scripts/phase12_report.py
+
+phase12-all: phase12-inventory phase12-validate phase12-report
