@@ -1,0 +1,64 @@
+{
+  "malicious_event_ids": [
+    "S21_both_stage_bridges-E000",
+    "S21_both_stage_bridges-E001",
+    "S21_both_stage_bridges-E002",
+    "S21_both_stage_bridges-E003",
+    "S21_both_stage_bridges-E004",
+    "S21_both_stage_bridges-E005"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "B",
+      "campaign_start": "2026-01-01T03:00:00",
+      "campaign_end": "2026-01-11T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S21_both_stage_bridges-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S21_both_stage_bridges-E000",
+        "S21_both_stage_bridges-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S21_both_stage_bridges-INC-B",
+      "campaign_id": "B",
+      "event_ids": [
+        "S21_both_stage_bridges-E002",
+        "S21_both_stage_bridges-E003",
+        "S21_both_stage_bridges-E004",
+        "S21_both_stage_bridges-E005"
+      ],
+      "start_time": "2026-01-01T03:00:00",
+      "end_time": "2026-01-11T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S21_both_stage_bridges-E000": "A",
+    "S21_both_stage_bridges-E001": "A",
+    "S21_both_stage_bridges-E002": "B",
+    "S21_both_stage_bridges-E003": "B",
+    "S21_both_stage_bridges-E004": "B",
+    "S21_both_stage_bridges-E005": "B"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "corpus_id": "S14_actor_missing",
+  "provenance": {
+    "corpus_id": "S14_actor_missing",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "Campaign events with no actor recorded",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S14_actor_missing-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "MISSING",
+      "actor_value": null,
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S14_actor_missing"
+        }
+      ],
+      "provenance": "synthetic:S14_actor_missing"
+    },
+    {
+      "event_id": "S14_actor_missing-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "MISSING",
+      "actor_value": null,
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S14_actor_missing"
+        }
+      ],
+      "provenance": "synthetic:S14_actor_missing"
+    },
+    {
+      "event_id": "S14_actor_missing-E002",
+      "timestamp": "2026-01-01T03:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S14_actor_missing"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S14_actor_missing"
+        }
+      ],
+      "provenance": "synthetic:S14_actor_missing"
+    },
+    {
+      "event_id": "S14_actor_missing-E003",
+      "timestamp": "2026-01-01T04:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S14_actor_missing"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S14_actor_missing"
+        }
+      ],
+      "provenance": "synthetic:S14_actor_missing"
+    }
+  ]
+}

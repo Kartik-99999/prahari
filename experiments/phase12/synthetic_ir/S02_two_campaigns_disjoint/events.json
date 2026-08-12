@@ -1,0 +1,119 @@
+{
+  "corpus_id": "S02_two_campaigns_disjoint",
+  "provenance": {
+    "corpus_id": "S02_two_campaigns_disjoint",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "Two campaigns, disjoint actors and hosts",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S02_two_campaigns_disjoint-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S02_two_campaigns_disjoint"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S02_two_campaigns_disjoint"
+        }
+      ],
+      "provenance": "synthetic:S02_two_campaigns_disjoint"
+    },
+    {
+      "event_id": "S02_two_campaigns_disjoint-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S02_two_campaigns_disjoint"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S02_two_campaigns_disjoint"
+        }
+      ],
+      "provenance": "synthetic:S02_two_campaigns_disjoint"
+    },
+    {
+      "event_id": "S02_two_campaigns_disjoint-E002",
+      "timestamp": "2026-01-01T06:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S02_two_campaigns_disjoint"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S02_two_campaigns_disjoint"
+        }
+      ],
+      "provenance": "synthetic:S02_two_campaigns_disjoint"
+    },
+    {
+      "event_id": "S02_two_campaigns_disjoint-E003",
+      "timestamp": "2026-01-01T07:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S02_two_campaigns_disjoint"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S02_two_campaigns_disjoint"
+        }
+      ],
+      "provenance": "synthetic:S02_two_campaigns_disjoint"
+    }
+  ]
+}

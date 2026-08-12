@@ -1,0 +1,34 @@
+{
+  "malicious_event_ids": [
+    "S23_benign_only_component-E000",
+    "S23_benign_only_component-E001"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S23_benign_only_component-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S23_benign_only_component-E000",
+        "S23_benign_only_component-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S23_benign_only_component-E000": "A",
+    "S23_benign_only_component-E001": "A"
+  }
+}

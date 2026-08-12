@@ -1,0 +1,169 @@
+{
+  "corpus_id": "S18_transitive_chain",
+  "provenance": {
+    "corpus_id": "S18_transitive_chain",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "A@day0, B@day18, C@day36 on one host",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 6,
+  "events": [
+    {
+      "event_id": "S18_transitive_chain-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    },
+    {
+      "event_id": "S18_transitive_chain-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    },
+    {
+      "event_id": "S18_transitive_chain-E002",
+      "timestamp": "2026-01-19T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    },
+    {
+      "event_id": "S18_transitive_chain-E003",
+      "timestamp": "2026-01-19T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    },
+    {
+      "event_id": "S18_transitive_chain-E004",
+      "timestamp": "2026-02-06T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    },
+    {
+      "event_id": "S18_transitive_chain-E005",
+      "timestamp": "2026-02-06T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S18_transitive_chain"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S18_transitive_chain"
+        }
+      ],
+      "provenance": "synthetic:S18_transitive_chain"
+    }
+  ]
+}

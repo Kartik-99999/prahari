@@ -1,0 +1,5 @@
+{
+  "file": "experiments/phase13_preregistration.yaml",
+  "sha256": "983d85f179cc3c76a2cd046023b4673282bd872242de670c00af587eec2cdfcc",
+  "policy": "IMMUTABLE \u2014 amendments are new files, never edits. A test asserts this hash still matches."
+}

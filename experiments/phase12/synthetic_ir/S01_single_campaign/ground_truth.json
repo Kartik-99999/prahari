@@ -1,0 +1,40 @@
+{
+  "malicious_event_ids": [
+    "S01_single_campaign-E000",
+    "S01_single_campaign-E001",
+    "S01_single_campaign-E002",
+    "S01_single_campaign-E003"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T05:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S01_single_campaign-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S01_single_campaign-E000",
+        "S01_single_campaign-E001",
+        "S01_single_campaign-E002",
+        "S01_single_campaign-E003"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T05:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S01_single_campaign-E000": "A",
+    "S01_single_campaign-E001": "A",
+    "S01_single_campaign-E002": "A",
+    "S01_single_campaign-E003": "A"
+  }
+}

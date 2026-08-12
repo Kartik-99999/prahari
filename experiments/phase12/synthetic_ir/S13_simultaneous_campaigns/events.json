@@ -1,0 +1,119 @@
+{
+  "corpus_id": "S13_simultaneous_campaigns",
+  "provenance": {
+    "corpus_id": "S13_simultaneous_campaigns",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "Two campaigns at identical timestamps",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S13_simultaneous_campaigns-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S13_simultaneous_campaigns"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S13_simultaneous_campaigns"
+        }
+      ],
+      "provenance": "synthetic:S13_simultaneous_campaigns"
+    },
+    {
+      "event_id": "S13_simultaneous_campaigns-E001",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S13_simultaneous_campaigns"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S13_simultaneous_campaigns"
+        }
+      ],
+      "provenance": "synthetic:S13_simultaneous_campaigns"
+    },
+    {
+      "event_id": "S13_simultaneous_campaigns-E002",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S13_simultaneous_campaigns"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S13_simultaneous_campaigns"
+        }
+      ],
+      "provenance": "synthetic:S13_simultaneous_campaigns"
+    },
+    {
+      "event_id": "S13_simultaneous_campaigns-E003",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S13_simultaneous_campaigns"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S13_simultaneous_campaigns"
+        }
+      ],
+      "provenance": "synthetic:S13_simultaneous_campaigns"
+    }
+  ]
+}

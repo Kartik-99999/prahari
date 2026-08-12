@@ -1,0 +1,58 @@
+{
+  "malicious_event_ids": [
+    "S04_overlapping_campaigns-E000",
+    "S04_overlapping_campaigns-E001",
+    "S04_overlapping_campaigns-E002",
+    "S04_overlapping_campaigns-E003"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "B",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S04_overlapping_campaigns-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S04_overlapping_campaigns-E000",
+        "S04_overlapping_campaigns-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S04_overlapping_campaigns-INC-B",
+      "campaign_id": "B",
+      "event_ids": [
+        "S04_overlapping_campaigns-E002",
+        "S04_overlapping_campaigns-E003"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S04_overlapping_campaigns-E000": "A",
+    "S04_overlapping_campaigns-E001": "A",
+    "S04_overlapping_campaigns-E002": "B",
+    "S04_overlapping_campaigns-E003": "B"
+  }
+}

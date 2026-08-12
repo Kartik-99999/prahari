@@ -1,0 +1,58 @@
+{
+  "malicious_event_ids": [
+    "S07_shared_network-E000",
+    "S07_shared_network-E001",
+    "S07_shared_network-E002",
+    "S07_shared_network-E003"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "B",
+      "campaign_start": "2026-01-01T03:00:00",
+      "campaign_end": "2026-01-01T04:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S07_shared_network-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S07_shared_network-E000",
+        "S07_shared_network-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S07_shared_network-INC-B",
+      "campaign_id": "B",
+      "event_ids": [
+        "S07_shared_network-E002",
+        "S07_shared_network-E003"
+      ],
+      "start_time": "2026-01-01T03:00:00",
+      "end_time": "2026-01-01T04:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S07_shared_network-E000": "A",
+    "S07_shared_network-E001": "A",
+    "S07_shared_network-E002": "B",
+    "S07_shared_network-E003": "B"
+  }
+}

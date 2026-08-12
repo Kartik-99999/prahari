@@ -1,0 +1,46 @@
+{
+  "malicious_event_ids": [
+    "S18_transitive_chain-E000",
+    "S18_transitive_chain-E001",
+    "S18_transitive_chain-E002",
+    "S18_transitive_chain-E003",
+    "S18_transitive_chain-E004",
+    "S18_transitive_chain-E005"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-02-06T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S18_transitive_chain-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S18_transitive_chain-E000",
+        "S18_transitive_chain-E001",
+        "S18_transitive_chain-E002",
+        "S18_transitive_chain-E003",
+        "S18_transitive_chain-E004",
+        "S18_transitive_chain-E005"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-02-06T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S18_transitive_chain-E000": "A",
+    "S18_transitive_chain-E001": "A",
+    "S18_transitive_chain-E002": "A",
+    "S18_transitive_chain-E003": "A",
+    "S18_transitive_chain-E004": "A",
+    "S18_transitive_chain-E005": "A"
+  }
+}

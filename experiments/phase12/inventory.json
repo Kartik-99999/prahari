@@ -1,0 +1,2192 @@
+{
+  "generated_at": "2026-01-01T00:00:00",
+  "dataset_facts": {
+    "cicids2017.ddos": {
+      "tier": "TIER_2_PUBLIC_REAL_WORLD",
+      "source": "Canadian Institute for Cybersecurity, CIC-IDS-2017",
+      "licence": "ATTRIBUTION_REQUIRED",
+      "acquisition": "MachineLearningCSV release, Friday-DDoS.csv",
+      "independent": true
+    },
+    "cicids2017.portscan": {
+      "tier": "TIER_2_PUBLIC_REAL_WORLD",
+      "source": "Canadian Institute for Cybersecurity, CIC-IDS-2017",
+      "licence": "ATTRIBUTION_REQUIRED",
+      "acquisition": "MachineLearningCSV release, Friday-PortScan.csv",
+      "independent": true
+    },
+    "ton_iot.network": {
+      "tier": "TIER_2_PUBLIC_REAL_WORLD",
+      "source": "UNSW Canberra, TON_IoT",
+      "licence": "RESEARCH_ONLY",
+      "acquisition": "train_test_network.csv",
+      "independent": true
+    },
+    "hai.21_03": {
+      "tier": "TIER_1_CONTROLLED_LAB_OR_HIL",
+      "source": "HAI 21.03 hardware-in-the-loop ICS testbed",
+      "licence": "OPEN",
+      "acquisition": "train*.csv.gz / test*.csv.gz",
+      "independent": true
+    },
+    "prahari.scenarios": {
+      "tier": "TIER_0_SYNTHETIC",
+      "source": "PRAHAR\u00cd scenario generators (s1, s2, ot, MC*)",
+      "licence": "OPEN",
+      "acquisition": "generated in-repo",
+      "independent": false
+    },
+    "phase12.synthetic_ir": {
+      "tier": "TIER_0_SYNTHETIC",
+      "source": "Phase 12 synthetic IR corpus (25 declared scenarios)",
+      "licence": "OPEN",
+      "acquisition": "deterministically rendered from ScenarioSpec",
+      "independent": false
+    }
+  },
+  "capability_matrices": {
+    "cicids2017.ddos": {
+      "corpus_id": "cicids2017.ddos",
+      "flags": {
+        "timestamps": "UNAVAILABLE",
+        "entities": "UNAVAILABLE",
+        "actors": "UNAVAILABLE",
+        "campaign_labels": "UNAVAILABLE",
+        "incident_labels": "UNAVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "UNAVAILABLE",
+        "independent_provenance": "AVAILABLE",
+        "annotation_provenance": "PARTIAL",
+        "licensing": "AVAILABLE",
+        "redistribution": "AVAILABLE"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": false,
+          "missing": [
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "c1_max_span": {
+          "supported": false,
+          "missing": [
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "e_actor_infra": {
+          "supported": false,
+          "missing": [
+            "actors",
+            "entities",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "actors": "UNAVAILABLE",
+            "entities": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "campaign_separation": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "incident_quality": {
+          "supported": false,
+          "missing": [
+            "incident_labels",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "incident_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "multi_campaign_assembly": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "multi_campaign",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "multi_campaign": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "external_validation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        }
+      }
+    },
+    "cicids2017.portscan": {
+      "corpus_id": "cicids2017.portscan",
+      "flags": {
+        "timestamps": "UNAVAILABLE",
+        "entities": "UNAVAILABLE",
+        "actors": "UNAVAILABLE",
+        "campaign_labels": "UNAVAILABLE",
+        "incident_labels": "UNAVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "UNAVAILABLE",
+        "independent_provenance": "AVAILABLE",
+        "annotation_provenance": "PARTIAL",
+        "licensing": "AVAILABLE",
+        "redistribution": "AVAILABLE"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": false,
+          "missing": [
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "c1_max_span": {
+          "supported": false,
+          "missing": [
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "e_actor_infra": {
+          "supported": false,
+          "missing": [
+            "actors",
+            "entities",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "actors": "UNAVAILABLE",
+            "entities": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "campaign_separation": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "incident_quality": {
+          "supported": false,
+          "missing": [
+            "incident_labels",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "incident_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "multi_campaign_assembly": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "multi_campaign",
+            "timestamps",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "multi_campaign": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "external_validation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        }
+      }
+    },
+    "ton_iot.network": {
+      "corpus_id": "ton_iot.network",
+      "flags": {
+        "timestamps": "UNAVAILABLE",
+        "entities": "AVAILABLE",
+        "actors": "UNAVAILABLE",
+        "campaign_labels": "UNAVAILABLE",
+        "incident_labels": "UNAVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "UNAVAILABLE",
+        "independent_provenance": "AVAILABLE",
+        "annotation_provenance": "PARTIAL",
+        "licensing": "AVAILABLE",
+        "redistribution": "PARTIAL"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": false,
+          "missing": [
+            "timestamps"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "c1_max_span": {
+          "supported": false,
+          "missing": [
+            "timestamps"
+          ],
+          "missing_flags": {
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "e_actor_infra": {
+          "supported": false,
+          "missing": [
+            "actors",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "actors": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "campaign_separation": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "incident_quality": {
+          "supported": false,
+          "missing": [
+            "incident_labels",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "incident_labels": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "multi_campaign_assembly": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "multi_campaign",
+            "timestamps"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "multi_campaign": "UNAVAILABLE",
+            "timestamps": "UNAVAILABLE"
+          }
+        },
+        "external_validation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        }
+      }
+    },
+    "hai.21_03": {
+      "corpus_id": "hai.21_03",
+      "flags": {
+        "timestamps": "AVAILABLE",
+        "entities": "UNAVAILABLE",
+        "actors": "UNAVAILABLE",
+        "campaign_labels": "UNAVAILABLE",
+        "incident_labels": "UNAVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "UNAVAILABLE",
+        "independent_provenance": "AVAILABLE",
+        "annotation_provenance": "PARTIAL",
+        "licensing": "AVAILABLE",
+        "redistribution": "AVAILABLE"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": false,
+          "missing": [
+            "entities"
+          ],
+          "missing_flags": {
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "c1_max_span": {
+          "supported": false,
+          "missing": [
+            "entities"
+          ],
+          "missing_flags": {
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "e_actor_infra": {
+          "supported": false,
+          "missing": [
+            "actors",
+            "entities"
+          ],
+          "missing_flags": {
+            "actors": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "campaign_separation": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "incident_quality": {
+          "supported": false,
+          "missing": [
+            "incident_labels",
+            "entities"
+          ],
+          "missing_flags": {
+            "incident_labels": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "multi_campaign_assembly": {
+          "supported": false,
+          "missing": [
+            "campaign_labels",
+            "multi_campaign",
+            "entities"
+          ],
+          "missing_flags": {
+            "campaign_labels": "UNAVAILABLE",
+            "multi_campaign": "UNAVAILABLE",
+            "entities": "UNAVAILABLE"
+          }
+        },
+        "external_validation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        }
+      }
+    },
+    "prahari.scenarios": {
+      "corpus_id": "prahari.scenarios",
+      "flags": {
+        "timestamps": "AVAILABLE",
+        "entities": "AVAILABLE",
+        "actors": "AVAILABLE",
+        "campaign_labels": "AVAILABLE",
+        "incident_labels": "AVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "AVAILABLE",
+        "independent_provenance": "UNAVAILABLE",
+        "annotation_provenance": "AVAILABLE",
+        "licensing": "AVAILABLE",
+        "redistribution": "AVAILABLE"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "c1_max_span": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "e_actor_infra": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "campaign_separation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "incident_quality": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "multi_campaign_assembly": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "external_validation": {
+          "supported": false,
+          "missing": [
+            "independent_provenance"
+          ],
+          "missing_flags": {
+            "independent_provenance": "UNAVAILABLE"
+          }
+        }
+      }
+    },
+    "phase12.synthetic_ir": {
+      "corpus_id": "phase12.synthetic_ir",
+      "flags": {
+        "timestamps": "AVAILABLE",
+        "entities": "AVAILABLE",
+        "actors": "AVAILABLE",
+        "campaign_labels": "AVAILABLE",
+        "incident_labels": "AVAILABLE",
+        "benign_context": "AVAILABLE",
+        "malicious_context": "AVAILABLE",
+        "multi_campaign": "AVAILABLE",
+        "independent_provenance": "UNAVAILABLE",
+        "annotation_provenance": "AVAILABLE",
+        "licensing": "AVAILABLE",
+        "redistribution": "AVAILABLE"
+      },
+      "claims": {
+        "detector_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "calibration_evaluation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "similarity_graph": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "c1_max_span": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "e_actor_infra": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "campaign_separation": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "incident_quality": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "multi_campaign_assembly": {
+          "supported": true,
+          "missing": [],
+          "missing_flags": {}
+        },
+        "external_validation": {
+          "supported": false,
+          "missing": [
+            "independent_provenance"
+          ],
+          "missing_flags": {
+            "independent_provenance": "UNAVAILABLE"
+          }
+        }
+      }
+    }
+  },
+  "blockers": [
+    {
+      "blocker_id": "B1:cicids2017.ddos",
+      "dataset": "cicids2017.ddos",
+      "missing_capability": "no actor field",
+      "why_it_matters": "E-ACTOR-INFRA's premise (two different principals sharing infrastructure) is not expressible, so the rule cannot be evaluated",
+      "possible_resolution": "obtain a corpus with authenticated principal identity, or an explicitly documented device->owner mapping from the source",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B1:cicids2017.portscan",
+      "dataset": "cicids2017.portscan",
+      "missing_capability": "no actor field",
+      "why_it_matters": "E-ACTOR-INFRA's premise (two different principals sharing infrastructure) is not expressible, so the rule cannot be evaluated",
+      "possible_resolution": "obtain a corpus with authenticated principal identity, or an explicitly documented device->owner mapping from the source",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B1:hai.21_03",
+      "dataset": "hai.21_03",
+      "missing_capability": "no actor field",
+      "why_it_matters": "E-ACTOR-INFRA's premise (two different principals sharing infrastructure) is not expressible, so the rule cannot be evaluated",
+      "possible_resolution": "obtain a corpus with authenticated principal identity, or an explicitly documented device->owner mapping from the source",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B1:ton_iot.network",
+      "dataset": "ton_iot.network",
+      "missing_capability": "no actor field",
+      "why_it_matters": "E-ACTOR-INFRA's premise (two different principals sharing infrastructure) is not expressible, so the rule cannot be evaluated",
+      "possible_resolution": "obtain a corpus with authenticated principal identity, or an explicitly documented device->owner mapping from the source",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B2:cicids2017.ddos",
+      "dataset": "cicids2017.ddos",
+      "missing_capability": "no timestamp",
+      "why_it_matters": "every similarity edge requires |dt| <= WINDOW and C1 bounds a time span, so neither can run",
+      "possible_resolution": "obtain event-level logs retaining original event time; never derive time from row order",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B2:cicids2017.portscan",
+      "dataset": "cicids2017.portscan",
+      "missing_capability": "no timestamp",
+      "why_it_matters": "every similarity edge requires |dt| <= WINDOW and C1 bounds a time span, so neither can run",
+      "possible_resolution": "obtain event-level logs retaining original event time; never derive time from row order",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B2:ton_iot.network",
+      "dataset": "ton_iot.network",
+      "missing_capability": "no timestamp",
+      "why_it_matters": "every similarity edge requires |dt| <= WINDOW and C1 bounds a time span, so neither can run",
+      "possible_resolution": "obtain event-level logs retaining original event time; never derive time from row order",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B3:cicids2017.ddos",
+      "dataset": "cicids2017.ddos",
+      "missing_capability": "no campaign labels",
+      "why_it_matters": "campaign merging, fragmentation and separation are undefined without campaign identity",
+      "possible_resolution": "purple-team exercise records, or a corpus published with campaign annotation and its provenance",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B3:cicids2017.portscan",
+      "dataset": "cicids2017.portscan",
+      "missing_capability": "no campaign labels",
+      "why_it_matters": "campaign merging, fragmentation and separation are undefined without campaign identity",
+      "possible_resolution": "purple-team exercise records, or a corpus published with campaign annotation and its provenance",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B3:hai.21_03",
+      "dataset": "hai.21_03",
+      "missing_capability": "no campaign labels",
+      "why_it_matters": "campaign merging, fragmentation and separation are undefined without campaign identity",
+      "possible_resolution": "purple-team exercise records, or a corpus published with campaign annotation and its provenance",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B3:ton_iot.network",
+      "dataset": "ton_iot.network",
+      "missing_capability": "no campaign labels",
+      "why_it_matters": "campaign merging, fragmentation and separation are undefined without campaign identity",
+      "possible_resolution": "purple-team exercise records, or a corpus published with campaign annotation and its provenance",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B4:cicids2017.ddos",
+      "dataset": "cicids2017.ddos",
+      "missing_capability": "no incident labels",
+      "why_it_matters": "incident purity and contamination cannot be scored",
+      "possible_resolution": "analyst-annotated incident grouping with recorded confidence",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B4:cicids2017.portscan",
+      "dataset": "cicids2017.portscan",
+      "missing_capability": "no incident labels",
+      "why_it_matters": "incident purity and contamination cannot be scored",
+      "possible_resolution": "analyst-annotated incident grouping with recorded confidence",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B4:hai.21_03",
+      "dataset": "hai.21_03",
+      "missing_capability": "no incident labels",
+      "why_it_matters": "incident purity and contamination cannot be scored",
+      "possible_resolution": "analyst-annotated incident grouping with recorded confidence",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B4:ton_iot.network",
+      "dataset": "ton_iot.network",
+      "missing_capability": "no incident labels",
+      "why_it_matters": "incident purity and contamination cannot be scored",
+      "possible_resolution": "analyst-annotated incident grouping with recorded confidence",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B6:cicids2017.ddos",
+      "dataset": "cicids2017.ddos",
+      "missing_capability": "single campaign only",
+      "why_it_matters": "cross-campaign contamination cannot arise, so the defect class Phase 8-10 studied is unobservable",
+      "possible_resolution": "a capture containing two or more concurrent campaigns",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B6:cicids2017.portscan",
+      "dataset": "cicids2017.portscan",
+      "missing_capability": "single campaign only",
+      "why_it_matters": "cross-campaign contamination cannot arise, so the defect class Phase 8-10 studied is unobservable",
+      "possible_resolution": "a capture containing two or more concurrent campaigns",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B6:hai.21_03",
+      "dataset": "hai.21_03",
+      "missing_capability": "single campaign only",
+      "why_it_matters": "cross-campaign contamination cannot arise, so the defect class Phase 8-10 studied is unobservable",
+      "possible_resolution": "a capture containing two or more concurrent campaigns",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    },
+    {
+      "blocker_id": "B6:ton_iot.network",
+      "dataset": "ton_iot.network",
+      "missing_capability": "single campaign only",
+      "why_it_matters": "cross-campaign contamination cannot arise, so the defect class Phase 8-10 studied is unobservable",
+      "possible_resolution": "a capture containing two or more concurrent campaigns",
+      "legal_status": "n/a \u2014 schema gap, not a licensing gap",
+      "owner": "PRAHAR\u00cd research",
+      "status": "OPEN"
+    }
+  ],
+  "synthetic_scenarios": {
+    "S01_single_campaign": {
+      "scenario_id": "S01_single_campaign",
+      "description": "One campaign, one actor, one host",
+      "tests": "baseline: assembly must recover a single campaign intact",
+      "n_events": 4,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 5,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S02_two_campaigns_disjoint": {
+      "scenario_id": "S02_two_campaigns_disjoint",
+      "description": "Two campaigns, disjoint actors and hosts",
+      "tests": "campaign separation with no shared surface at all",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 6,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 7,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S03_three_campaigns": {
+      "scenario_id": "S03_three_campaigns",
+      "description": "Three campaigns, disjoint actors",
+      "tests": "multi-campaign separation beyond two",
+      "n_events": 6,
+      "expected_campaigns": 3,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 6,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 7,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 12,
+          "actor": "carol",
+          "hosts": [
+            "WS-C"
+          ],
+          "campaign": "C",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 13,
+          "actor": "carol",
+          "hosts": [
+            "WS-C"
+          ],
+          "campaign": "C",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S04_overlapping_campaigns": {
+      "scenario_id": "S04_overlapping_campaigns",
+      "description": "Two campaigns overlapping in time",
+      "tests": "temporal overlap must not by itself force a merge",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 0,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S05_shared_host_disjoint_actors": {
+      "scenario_id": "S05_shared_host_disjoint_actors",
+      "description": "Two campaigns sharing a server, different actors",
+      "tests": "the MC3 defect: E-ACTOR-INFRA must prevent the infrastructure merge",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "SRV is multi-actor; actors are disjoint",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S06_shared_user_distinct_hosts": {
+      "scenario_id": "S06_shared_user_distinct_hosts",
+      "description": "One actor operating on two hosts",
+      "tests": "a shared principal IS campaign evidence and must not be suppressed",
+      "n_events": 4,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "alice",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "alice",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S07_shared_network": {
+      "scenario_id": "S07_shared_network",
+      "description": "Two campaigns sharing an external IP",
+      "tests": "shared C2 infrastructure is real evidence, unlike a shared server",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": "203.0.113.9"
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": "203.0.113.9"
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": "203.0.113.9"
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "WS-B"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": "203.0.113.9"
+        }
+      ]
+    },
+    "S08_benign_bridge": {
+      "scenario_id": "S08_benign_bridge",
+      "description": "A benign event linking two campaigns",
+      "tests": "a false positive must not merge campaigns (Phase 7/8 defect)",
+      "n_events": 5,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 24,
+          "actor": "mallory",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 48,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 49,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S09_malicious_bridge": {
+      "scenario_id": "S09_malicious_bridge",
+      "description": "A malicious event of campaign A near campaign B",
+      "tests": "a genuine campaign event may legitimately extend its own campaign",
+      "n_events": 5,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 24,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 48,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 49,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S10_long_campaign": {
+      "scenario_id": "S10_long_campaign",
+      "description": "One campaign spanning 80 days",
+      "tests": "C1 MAX_SPAN vs a legitimately long campaign",
+      "n_events": 5,
+      "expected_campaigns": 1,
+      "notes": "stages 20 days apart; total span 80 days exceeds CAMPAIGN_WINDOW",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 480,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 960,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1440,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1920,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S11_short_campaign": {
+      "scenario_id": "S11_short_campaign",
+      "description": "One campaign inside a single hour",
+      "tests": "minimum viable campaign",
+      "n_events": 3,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 0.25,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 0.5,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S12_campaign_gap": {
+      "scenario_id": "S12_campaign_gap",
+      "description": "One campaign with a 40-day quiet period",
+      "tests": "MAX_SPAN vs LINK_GAP semantics (the Phase 8 contract choice)",
+      "n_events": 4,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 960,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 961,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S13_simultaneous_campaigns": {
+      "scenario_id": "S13_simultaneous_campaigns",
+      "description": "Two campaigns at identical timestamps",
+      "tests": "zero temporal separation with distinct actors",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 0,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S14_actor_missing": {
+      "scenario_id": "S14_actor_missing",
+      "description": "Campaign events with no actor recorded",
+      "tests": "MISSING actor must never satisfy 'distinct actor' (fail-open)",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": null,
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": null,
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S15_actor_unknown_placeholder": {
+      "scenario_id": "S15_actor_unknown_placeholder",
+      "description": "Actor recorded as the string 'unknown'",
+      "tests": "a placeholder must not be read as a real principal (Phase 10 defect)",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "unknown",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "unknown",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S16_actor_conflict": {
+      "scenario_id": "S16_actor_conflict",
+      "description": "One campaign whose events carry two actors",
+      "tests": "CONFLICTING actor state within a single campaign",
+      "n_events": 3,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 2,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S17_high_degree_hub": {
+      "scenario_id": "S17_high_degree_hub",
+      "description": "Eight actors on one shared server",
+      "tests": "a benign high-degree hub must not bind everything into one incident",
+      "n_events": 10,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "user0",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "user1",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 2,
+          "actor": "user2",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "user3",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "user4",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 5,
+          "actor": "user5",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 6,
+          "actor": "user6",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 7,
+          "actor": "user7",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 20,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 21,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S18_transitive_chain": {
+      "scenario_id": "S18_transitive_chain",
+      "description": "A@day0, B@day18, C@day36 on one host",
+      "tests": "the Phase 8 transitive defect: pairwise-legal hops, globally invalid",
+      "n_events": 6,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 432,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 433,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 864,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 865,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S19_stage1_bridge": {
+      "scenario_id": "S19_stage1_bridge",
+      "description": "Campaigns joined by a shared host within 48h",
+      "tests": "a stage-1 (OP1) similarity bridge",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S20_stage2_bridge": {
+      "scenario_id": "S20_stage2_bridge",
+      "description": "Campaigns joined only at the meta-merge",
+      "tests": "a stage-2 (OP3) bridge outside the 48h similarity window",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 240,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 241,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S21_both_stage_bridges": {
+      "scenario_id": "S21_both_stage_bridges",
+      "description": "Campaigns bridged at BOTH stages",
+      "tests": "OP1 and OP3 bridges together (Phase 9 finding)",
+      "n_events": 6,
+      "expected_campaigns": 2,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 240,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 241,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S22_isolated_malicious_event": {
+      "scenario_id": "S22_isolated_malicious_event",
+      "description": "A single malicious event with no neighbours",
+      "tests": "MIN_EVENTS drops it; campaign recall must reflect that honestly",
+      "n_events": 3,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 200,
+          "actor": "bob",
+          "hosts": [
+            "WS-Z"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 201,
+          "actor": "bob",
+          "hosts": [
+            "WS-Z"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S23_benign_only_component": {
+      "scenario_id": "S23_benign_only_component",
+      "description": "A cluster containing no malicious events",
+      "tests": "a false incident: W8 must count it",
+      "n_events": 4,
+      "expected_campaigns": 1,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "WS-A"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 5,
+          "actor": "dave",
+          "hosts": [
+            "WS-D"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 6,
+          "actor": "dave",
+          "hosts": [
+            "WS-D"
+          ],
+          "campaign": null,
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S24_shared_host_and_user": {
+      "scenario_id": "S24_shared_host_and_user",
+      "description": "Two campaigns sharing BOTH actor and host",
+      "tests": "entity-identical campaigns: NOT separable by any label-free rule (MC2)",
+      "n_events": 4,
+      "expected_campaigns": 2,
+      "notes": "documents an inherent limit, not a fixable defect",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 3,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 4,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    },
+    "S25_multi_campaign_shared_infra": {
+      "scenario_id": "S25_multi_campaign_shared_infra",
+      "description": "Three campaigns, one shared server",
+      "tests": "three-way infrastructure sharing with disjoint actors",
+      "n_events": 6,
+      "expected_campaigns": 3,
+      "notes": "",
+      "events": [
+        {
+          "offset_hours": 0,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 1,
+          "actor": "alice",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "A",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 6,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 7,
+          "actor": "bob",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "B",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 12,
+          "actor": "carol",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "C",
+          "event_type": "logon",
+          "extip": null
+        },
+        {
+          "offset_hours": 13,
+          "actor": "carol",
+          "hosts": [
+            "SRV"
+          ],
+          "campaign": "C",
+          "event_type": "logon",
+          "extip": null
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "external_assembly_capable_datasets": [],
+    "public_incident_corpus": "PUBLIC_INCIDENT_CORPUS_UNAVAILABLE",
+    "independent_ot_assembly_validation": "OPEN_REQUIREMENT",
+    "baseline_v2": "NOT_JUSTIFIED",
+    "note": "no corpus is BOTH independently sourced AND able to support campaign separation; the synthetic corpus satisfies the contract but is TIER_0 and is not evidence of generalization"
+  }
+}

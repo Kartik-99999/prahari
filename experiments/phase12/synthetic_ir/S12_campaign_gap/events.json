@@ -1,0 +1,119 @@
+{
+  "corpus_id": "S12_campaign_gap",
+  "provenance": {
+    "corpus_id": "S12_campaign_gap",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "One campaign with a 40-day quiet period",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S12_campaign_gap-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S12_campaign_gap"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S12_campaign_gap"
+        }
+      ],
+      "provenance": "synthetic:S12_campaign_gap"
+    },
+    {
+      "event_id": "S12_campaign_gap-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S12_campaign_gap"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S12_campaign_gap"
+        }
+      ],
+      "provenance": "synthetic:S12_campaign_gap"
+    },
+    {
+      "event_id": "S12_campaign_gap-E002",
+      "timestamp": "2026-02-10T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S12_campaign_gap"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S12_campaign_gap"
+        }
+      ],
+      "provenance": "synthetic:S12_campaign_gap"
+    },
+    {
+      "event_id": "S12_campaign_gap-E003",
+      "timestamp": "2026-02-10T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S12_campaign_gap"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S12_campaign_gap"
+        }
+      ],
+      "provenance": "synthetic:S12_campaign_gap"
+    }
+  ]
+}

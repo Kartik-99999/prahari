@@ -1,0 +1,144 @@
+{
+  "corpus_id": "S08_benign_bridge",
+  "provenance": {
+    "corpus_id": "S08_benign_bridge",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "A benign event linking two campaigns",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 5,
+  "events": [
+    {
+      "event_id": "S08_benign_bridge-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S08_benign_bridge"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S08_benign_bridge"
+        }
+      ],
+      "provenance": "synthetic:S08_benign_bridge"
+    },
+    {
+      "event_id": "S08_benign_bridge-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S08_benign_bridge"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S08_benign_bridge"
+        }
+      ],
+      "provenance": "synthetic:S08_benign_bridge"
+    },
+    {
+      "event_id": "S08_benign_bridge-E002",
+      "timestamp": "2026-01-02T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "mallory",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S08_benign_bridge"
+        },
+        {
+          "entity_id": "mallory",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S08_benign_bridge"
+        }
+      ],
+      "provenance": "synthetic:S08_benign_bridge"
+    },
+    {
+      "event_id": "S08_benign_bridge-E003",
+      "timestamp": "2026-01-03T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S08_benign_bridge"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S08_benign_bridge"
+        }
+      ],
+      "provenance": "synthetic:S08_benign_bridge"
+    },
+    {
+      "event_id": "S08_benign_bridge-E004",
+      "timestamp": "2026-01-03T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "SRV",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S08_benign_bridge"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S08_benign_bridge"
+        }
+      ],
+      "provenance": "synthetic:S08_benign_bridge"
+    }
+  ]
+}

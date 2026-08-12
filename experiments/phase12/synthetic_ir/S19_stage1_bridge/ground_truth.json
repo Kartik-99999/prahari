@@ -1,0 +1,58 @@
+{
+  "malicious_event_ids": [
+    "S19_stage1_bridge-E000",
+    "S19_stage1_bridge-E001",
+    "S19_stage1_bridge-E002",
+    "S19_stage1_bridge-E003"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "B",
+      "campaign_start": "2026-01-01T03:00:00",
+      "campaign_end": "2026-01-01T04:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S19_stage1_bridge-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S19_stage1_bridge-E000",
+        "S19_stage1_bridge-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S19_stage1_bridge-INC-B",
+      "campaign_id": "B",
+      "event_ids": [
+        "S19_stage1_bridge-E002",
+        "S19_stage1_bridge-E003"
+      ],
+      "start_time": "2026-01-01T03:00:00",
+      "end_time": "2026-01-01T04:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S19_stage1_bridge-E000": "A",
+    "S19_stage1_bridge-E001": "A",
+    "S19_stage1_bridge-E002": "B",
+    "S19_stage1_bridge-E003": "B"
+  }
+}

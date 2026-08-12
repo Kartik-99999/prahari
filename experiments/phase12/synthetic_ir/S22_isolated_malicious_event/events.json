@@ -1,0 +1,94 @@
+{
+  "corpus_id": "S22_isolated_malicious_event",
+  "provenance": {
+    "corpus_id": "S22_isolated_malicious_event",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "A single malicious event with no neighbours",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 3,
+  "events": [
+    {
+      "event_id": "S22_isolated_malicious_event-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S22_isolated_malicious_event"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S22_isolated_malicious_event"
+        }
+      ],
+      "provenance": "synthetic:S22_isolated_malicious_event"
+    },
+    {
+      "event_id": "S22_isolated_malicious_event-E001",
+      "timestamp": "2026-01-09T08:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-Z",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S22_isolated_malicious_event"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S22_isolated_malicious_event"
+        }
+      ],
+      "provenance": "synthetic:S22_isolated_malicious_event"
+    },
+    {
+      "event_id": "S22_isolated_malicious_event-E002",
+      "timestamp": "2026-01-09T09:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-Z",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S22_isolated_malicious_event"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S22_isolated_malicious_event"
+        }
+      ],
+      "provenance": "synthetic:S22_isolated_malicious_event"
+    }
+  ]
+}

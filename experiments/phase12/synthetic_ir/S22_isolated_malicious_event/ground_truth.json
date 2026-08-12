@@ -1,0 +1,31 @@
+{
+  "malicious_event_ids": [
+    "S22_isolated_malicious_event-E000"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T00:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S22_isolated_malicious_event-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S22_isolated_malicious_event-E000"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T00:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S22_isolated_malicious_event-E000": "A"
+  }
+}

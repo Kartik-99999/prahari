@@ -1,0 +1,34 @@
+{
+  "malicious_event_ids": [
+    "S17_high_degree_hub-E008",
+    "S17_high_degree_hub-E009"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T20:00:00",
+      "campaign_end": "2026-01-01T21:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S17_high_degree_hub-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S17_high_degree_hub-E008",
+        "S17_high_degree_hub-E009"
+      ],
+      "start_time": "2026-01-01T20:00:00",
+      "end_time": "2026-01-01T21:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S17_high_degree_hub-E008": "A",
+    "S17_high_degree_hub-E009": "A"
+  }
+}

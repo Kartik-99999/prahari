@@ -1,0 +1,40 @@
+{
+  "malicious_event_ids": [
+    "S06_shared_user_distinct_hosts-E000",
+    "S06_shared_user_distinct_hosts-E001",
+    "S06_shared_user_distinct_hosts-E002",
+    "S06_shared_user_distinct_hosts-E003"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T04:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S06_shared_user_distinct_hosts-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S06_shared_user_distinct_hosts-E000",
+        "S06_shared_user_distinct_hosts-E001",
+        "S06_shared_user_distinct_hosts-E002",
+        "S06_shared_user_distinct_hosts-E003"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T04:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S06_shared_user_distinct_hosts-E000": "A",
+    "S06_shared_user_distinct_hosts-E001": "A",
+    "S06_shared_user_distinct_hosts-E002": "A",
+    "S06_shared_user_distinct_hosts-E003": "A"
+  }
+}

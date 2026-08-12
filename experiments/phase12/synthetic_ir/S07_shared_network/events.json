@@ -1,0 +1,143 @@
+{
+  "corpus_id": "S07_shared_network",
+  "provenance": {
+    "corpus_id": "S07_shared_network",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "Two campaigns sharing an external IP",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S07_shared_network-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "203.0.113.9",
+          "entity_type": "IP",
+          "source": "synthetic:extip",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S07_shared_network"
+        }
+      ],
+      "provenance": "synthetic:S07_shared_network"
+    },
+    {
+      "event_id": "S07_shared_network-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "203.0.113.9",
+          "entity_type": "IP",
+          "source": "synthetic:extip",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S07_shared_network"
+        }
+      ],
+      "provenance": "synthetic:S07_shared_network"
+    },
+    {
+      "event_id": "S07_shared_network-E002",
+      "timestamp": "2026-01-01T03:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "203.0.113.9",
+          "entity_type": "IP",
+          "source": "synthetic:extip",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S07_shared_network"
+        }
+      ],
+      "provenance": "synthetic:S07_shared_network"
+    },
+    {
+      "event_id": "S07_shared_network-E003",
+      "timestamp": "2026-01-01T04:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "bob",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "203.0.113.9",
+          "entity_type": "IP",
+          "source": "synthetic:extip",
+          "provenance": "S07_shared_network"
+        },
+        {
+          "entity_id": "bob",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S07_shared_network"
+        }
+      ],
+      "provenance": "synthetic:S07_shared_network"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "corpus_id": "S06_shared_user_distinct_hosts",
+  "provenance": {
+    "corpus_id": "S06_shared_user_distinct_hosts",
+    "tier": "TIER_0_SYNTHETIC",
+    "source": "PRAHAR\u00cd SENTINEL Phase 12 synthetic generator",
+    "licence": "OPEN",
+    "acquisition": "deterministically generated from a declared ScenarioSpec",
+    "acquired_at": "2026-01-01T00:00:00",
+    "citation": "",
+    "notes": "One actor operating on two hosts",
+    "usable": true,
+    "is_external_evidence": false,
+    "supports_claim": "property, invariant, adversarial and regression testing only; NEVER external validation and NEVER evidence of generalization"
+  },
+  "n_events": 4,
+  "events": [
+    {
+      "event_id": "S06_shared_user_distinct_hosts-E000",
+      "timestamp": "2026-01-01T00:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S06_shared_user_distinct_hosts"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S06_shared_user_distinct_hosts"
+        }
+      ],
+      "provenance": "synthetic:S06_shared_user_distinct_hosts"
+    },
+    {
+      "event_id": "S06_shared_user_distinct_hosts-E001",
+      "timestamp": "2026-01-01T01:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-A",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S06_shared_user_distinct_hosts"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S06_shared_user_distinct_hosts"
+        }
+      ],
+      "provenance": "synthetic:S06_shared_user_distinct_hosts"
+    },
+    {
+      "event_id": "S06_shared_user_distinct_hosts-E002",
+      "timestamp": "2026-01-01T03:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S06_shared_user_distinct_hosts"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S06_shared_user_distinct_hosts"
+        }
+      ],
+      "provenance": "synthetic:S06_shared_user_distinct_hosts"
+    },
+    {
+      "event_id": "S06_shared_user_distinct_hosts-E003",
+      "timestamp": "2026-01-01T04:00:00",
+      "event_type": "logon",
+      "event_subtype": null,
+      "actor_status": "KNOWN",
+      "actor_value": "alice",
+      "source": null,
+      "destination": null,
+      "entities": [
+        {
+          "entity_id": "WS-B",
+          "entity_type": "HOST",
+          "source": "synthetic:hosts",
+          "provenance": "S06_shared_user_distinct_hosts"
+        },
+        {
+          "entity_id": "alice",
+          "entity_type": "USER",
+          "source": "synthetic:actor",
+          "provenance": "S06_shared_user_distinct_hosts"
+        }
+      ],
+      "provenance": "synthetic:S06_shared_user_distinct_hosts"
+    }
+  ]
+}

@@ -1,0 +1,2453 @@
+{
+  "scenarios": {
+    "S01_single_campaign": {
+      "spec": {
+        "scenario_id": "S01_single_campaign",
+        "description": "One campaign, one actor, one host",
+        "tests": "baseline: assembly must recover a single campaign intact",
+        "n_events": 4,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 5,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T05:00:00",
+        "span_days": 0.208333,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "1acd70eb22bfc9cfb2b981df7d65f45397d11e56a267bc7f8b3e497b7c43d41d",
+        "n_events": 4,
+        "ground_truth_sha256": "e7339a3d356e9a40c70d30f8966ab7a980eded9e728da4e94e9b4e86780c1288"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S01_single_campaign/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S01_single_campaign/ground_truth.json",
+        "events_sha256": "1acd70eb22bfc9cfb2b981df7d65f45397d11e56a267bc7f8b3e497b7c43d41d",
+        "n_events": 4,
+        "ground_truth_sha256": "e7339a3d356e9a40c70d30f8966ab7a980eded9e728da4e94e9b4e86780c1288"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S02_two_campaigns_disjoint": {
+      "spec": {
+        "scenario_id": "S02_two_campaigns_disjoint",
+        "description": "Two campaigns, disjoint actors and hosts",
+        "tests": "campaign separation with no shared surface at all",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 6,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 7,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T07:00:00",
+        "span_days": 0.291667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "da8ef437131bee56b3fc48e65dabb558676860465b520945c0b54f7a48aecc41",
+        "n_events": 4,
+        "ground_truth_sha256": "15e16b2b5a6998c9b86c981bcf2bc7fbe4ce5654827c2f4b41875e01546aa50e"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S02_two_campaigns_disjoint/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S02_two_campaigns_disjoint/ground_truth.json",
+        "events_sha256": "da8ef437131bee56b3fc48e65dabb558676860465b520945c0b54f7a48aecc41",
+        "n_events": 4,
+        "ground_truth_sha256": "15e16b2b5a6998c9b86c981bcf2bc7fbe4ce5654827c2f4b41875e01546aa50e"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S03_three_campaigns": {
+      "spec": {
+        "scenario_id": "S03_three_campaigns",
+        "description": "Three campaigns, disjoint actors",
+        "tests": "multi-campaign separation beyond two",
+        "n_events": 6,
+        "expected_campaigns": 3,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 6,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 7,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 12,
+            "actor": "carol",
+            "hosts": [
+              "WS-C"
+            ],
+            "campaign": "C",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 13,
+            "actor": "carol",
+            "hosts": [
+              "WS-C"
+            ],
+            "campaign": "C",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 6,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T13:00:00",
+        "span_days": 0.541667,
+        "actor_states": {
+          "KNOWN": 6,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 12,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 6,
+        "n_campaigns": 3,
+        "n_incidents": 3,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "8fae7d02d2719aa47783dc0f759f2768a7c50108265eac4fdfcc81017adb0ac3",
+        "n_events": 6,
+        "ground_truth_sha256": "95f47f8c379f7f08d9a5be242a701e4a11af7cfd70b42b6e428d4d43d0ab5a26"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S03_three_campaigns/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S03_three_campaigns/ground_truth.json",
+        "events_sha256": "8fae7d02d2719aa47783dc0f759f2768a7c50108265eac4fdfcc81017adb0ac3",
+        "n_events": 6,
+        "ground_truth_sha256": "95f47f8c379f7f08d9a5be242a701e4a11af7cfd70b42b6e428d4d43d0ab5a26"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S04_overlapping_campaigns": {
+      "spec": {
+        "scenario_id": "S04_overlapping_campaigns",
+        "description": "Two campaigns overlapping in time",
+        "tests": "temporal overlap must not by itself force a merge",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 0,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T01:00:00",
+        "span_days": 0.041667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "cb862c94fdb956787b0fc40eee9e10997aec152aad3e3825736f9c557fbc41ba",
+        "n_events": 4,
+        "ground_truth_sha256": "c4551838a4585fa74596ee544341fa2bbef2365ab27a9c3c9aab589d4334b4fe"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S04_overlapping_campaigns/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S04_overlapping_campaigns/ground_truth.json",
+        "events_sha256": "cb862c94fdb956787b0fc40eee9e10997aec152aad3e3825736f9c557fbc41ba",
+        "n_events": 4,
+        "ground_truth_sha256": "c4551838a4585fa74596ee544341fa2bbef2365ab27a9c3c9aab589d4334b4fe"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S05_shared_host_disjoint_actors": {
+      "spec": {
+        "scenario_id": "S05_shared_host_disjoint_actors",
+        "description": "Two campaigns sharing a server, different actors",
+        "tests": "the MC3 defect: E-ACTOR-INFRA must prevent the infrastructure merge",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "SRV is multi-actor; actors are disjoint",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "02b9e351952ba9f6d51ab4a67dc6a0c31605010a92ed293524ee5c9a8c62920a",
+        "n_events": 4,
+        "ground_truth_sha256": "6ed42ac52c06e1f13fdb9b2513990e3951aa81e46de6e6a0cede70a7bcd24071"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S05_shared_host_disjoint_actors/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S05_shared_host_disjoint_actors/ground_truth.json",
+        "events_sha256": "02b9e351952ba9f6d51ab4a67dc6a0c31605010a92ed293524ee5c9a8c62920a",
+        "n_events": 4,
+        "ground_truth_sha256": "6ed42ac52c06e1f13fdb9b2513990e3951aa81e46de6e6a0cede70a7bcd24071"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S06_shared_user_distinct_hosts": {
+      "spec": {
+        "scenario_id": "S06_shared_user_distinct_hosts",
+        "description": "One actor operating on two hosts",
+        "tests": "a shared principal IS campaign evidence and must not be suppressed",
+        "n_events": 4,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "alice",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "alice",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "bafb03876d314020197d78702fa2026a3ac348e97accdfcf1feb159b75bb79ca",
+        "n_events": 4,
+        "ground_truth_sha256": "0a037eae97696812b30492ccf8144c4fc1dcb3e3a59b55235161bcd67179a435"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S06_shared_user_distinct_hosts/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S06_shared_user_distinct_hosts/ground_truth.json",
+        "events_sha256": "bafb03876d314020197d78702fa2026a3ac348e97accdfcf1feb159b75bb79ca",
+        "n_events": 4,
+        "ground_truth_sha256": "0a037eae97696812b30492ccf8144c4fc1dcb3e3a59b55235161bcd67179a435"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S07_shared_network": {
+      "spec": {
+        "scenario_id": "S07_shared_network",
+        "description": "Two campaigns sharing an external IP",
+        "tests": "shared C2 infrastructure is real evidence, unlike a shared server",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": "203.0.113.9"
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": "203.0.113.9"
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": "203.0.113.9"
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "WS-B"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": "203.0.113.9"
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 12,
+        "entity_types": [
+          "HOST",
+          "IP",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "08d3489782e0213b0028e12a1484c8d3af1224869f6aa6b7ac4fc81dce4be7c1",
+        "n_events": 4,
+        "ground_truth_sha256": "fbb7d8251d058ae469c6ad1eea1c649ca691738d83c81d1fdccec19315694bd5"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S07_shared_network/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S07_shared_network/ground_truth.json",
+        "events_sha256": "08d3489782e0213b0028e12a1484c8d3af1224869f6aa6b7ac4fc81dce4be7c1",
+        "n_events": 4,
+        "ground_truth_sha256": "fbb7d8251d058ae469c6ad1eea1c649ca691738d83c81d1fdccec19315694bd5"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S08_benign_bridge": {
+      "spec": {
+        "scenario_id": "S08_benign_bridge",
+        "description": "A benign event linking two campaigns",
+        "tests": "a false positive must not merge campaigns (Phase 7/8 defect)",
+        "n_events": 5,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 24,
+            "actor": "mallory",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 48,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 49,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 5,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-03T01:00:00",
+        "span_days": 2.041667,
+        "actor_states": {
+          "KNOWN": 5,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 10,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "f6046d8e0fc2afb7091222c6cedee66401c598b3117665c6f789d25e1e2f914d",
+        "n_events": 5,
+        "ground_truth_sha256": "05f5dfa3c64cf32fe461487ff2e40c2b1e658e699d8b6c6bc05dccd97a88295c"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S08_benign_bridge/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S08_benign_bridge/ground_truth.json",
+        "events_sha256": "f6046d8e0fc2afb7091222c6cedee66401c598b3117665c6f789d25e1e2f914d",
+        "n_events": 5,
+        "ground_truth_sha256": "05f5dfa3c64cf32fe461487ff2e40c2b1e658e699d8b6c6bc05dccd97a88295c"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S09_malicious_bridge": {
+      "spec": {
+        "scenario_id": "S09_malicious_bridge",
+        "description": "A malicious event of campaign A near campaign B",
+        "tests": "a genuine campaign event may legitimately extend its own campaign",
+        "n_events": 5,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 24,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 48,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 49,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 5,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-03T01:00:00",
+        "span_days": 2.041667,
+        "actor_states": {
+          "KNOWN": 5,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 10,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 5,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "91838bea11707ceadc8b9297bbd4546b60f6143ae9c7aa7f2fd376c710109f99",
+        "n_events": 5,
+        "ground_truth_sha256": "9872f3a3b7978eee5a26630fd2887a13cc861cf282095208a836f234fd1216d9"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S09_malicious_bridge/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S09_malicious_bridge/ground_truth.json",
+        "events_sha256": "91838bea11707ceadc8b9297bbd4546b60f6143ae9c7aa7f2fd376c710109f99",
+        "n_events": 5,
+        "ground_truth_sha256": "9872f3a3b7978eee5a26630fd2887a13cc861cf282095208a836f234fd1216d9"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S10_long_campaign": {
+      "spec": {
+        "scenario_id": "S10_long_campaign",
+        "description": "One campaign spanning 80 days",
+        "tests": "C1 MAX_SPAN vs a legitimately long campaign",
+        "n_events": 5,
+        "expected_campaigns": 1,
+        "notes": "stages 20 days apart; total span 80 days exceeds CAMPAIGN_WINDOW",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 480,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 960,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1440,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1920,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 5,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-03-22T00:00:00",
+        "span_days": 80.0,
+        "actor_states": {
+          "KNOWN": 5,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 10,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 5,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "5b1bc54cf051c648d0a27e37946c93e31164206bb381e3ab2a5e6d9c5d172a92",
+        "n_events": 5,
+        "ground_truth_sha256": "a7c8b03ade15d82d102b97969caa0bb85b49c29fbae2f87650d7fd7479a4d3b5"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S10_long_campaign/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S10_long_campaign/ground_truth.json",
+        "events_sha256": "5b1bc54cf051c648d0a27e37946c93e31164206bb381e3ab2a5e6d9c5d172a92",
+        "n_events": 5,
+        "ground_truth_sha256": "a7c8b03ade15d82d102b97969caa0bb85b49c29fbae2f87650d7fd7479a4d3b5"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S11_short_campaign": {
+      "spec": {
+        "scenario_id": "S11_short_campaign",
+        "description": "One campaign inside a single hour",
+        "tests": "minimum viable campaign",
+        "n_events": 3,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 0.25,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 0.5,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 3,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T00:30:00",
+        "span_days": 0.020833,
+        "actor_states": {
+          "KNOWN": 3,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 6,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 3,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "6b3467c1d2b565bd50274d928e81b96fc53abce22c2c3476fc0a94fb8736b360",
+        "n_events": 3,
+        "ground_truth_sha256": "fb08905df587d158e075fd5cec8ae6ee19a462a950c193bb846fc691aae2c687"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S11_short_campaign/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S11_short_campaign/ground_truth.json",
+        "events_sha256": "6b3467c1d2b565bd50274d928e81b96fc53abce22c2c3476fc0a94fb8736b360",
+        "n_events": 3,
+        "ground_truth_sha256": "fb08905df587d158e075fd5cec8ae6ee19a462a950c193bb846fc691aae2c687"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S12_campaign_gap": {
+      "spec": {
+        "scenario_id": "S12_campaign_gap",
+        "description": "One campaign with a 40-day quiet period",
+        "tests": "MAX_SPAN vs LINK_GAP semantics (the Phase 8 contract choice)",
+        "n_events": 4,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 960,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 961,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-02-10T01:00:00",
+        "span_days": 40.041667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "f7b08db51d0209549ecc3bef5c86340d14364e562d3331233b44cc493ef54dc1",
+        "n_events": 4,
+        "ground_truth_sha256": "a9f6d2f3b3a7d6a68a8ef7c6ce3206ba2d0cf826325dcbccf615838da4e6091d"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S12_campaign_gap/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S12_campaign_gap/ground_truth.json",
+        "events_sha256": "f7b08db51d0209549ecc3bef5c86340d14364e562d3331233b44cc493ef54dc1",
+        "n_events": 4,
+        "ground_truth_sha256": "a9f6d2f3b3a7d6a68a8ef7c6ce3206ba2d0cf826325dcbccf615838da4e6091d"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S13_simultaneous_campaigns": {
+      "spec": {
+        "scenario_id": "S13_simultaneous_campaigns",
+        "description": "Two campaigns at identical timestamps",
+        "tests": "zero temporal separation with distinct actors",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 0,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T01:00:00",
+        "span_days": 0.041667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "18e143ec2fa2916f49be683e7101b9ac07b921b9d19b6badee79949762ea7517",
+        "n_events": 4,
+        "ground_truth_sha256": "74821b892a78d9e37600405d9a9cc6fc69133dea3efb81e6c978406632a4226a"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S13_simultaneous_campaigns/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S13_simultaneous_campaigns/ground_truth.json",
+        "events_sha256": "18e143ec2fa2916f49be683e7101b9ac07b921b9d19b6badee79949762ea7517",
+        "n_events": 4,
+        "ground_truth_sha256": "74821b892a78d9e37600405d9a9cc6fc69133dea3efb81e6c978406632a4226a"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S14_actor_missing": {
+      "spec": {
+        "scenario_id": "S14_actor_missing",
+        "description": "Campaign events with no actor recorded",
+        "tests": "MISSING actor must never satisfy 'distinct actor' (fail-open)",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": null,
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": null,
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 2,
+          "MISSING": 2,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 6,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "5558bf2f7918e814b1b7db3573fdb3bd66b35dbc280c607887f2a54c7d8291e9",
+        "n_events": 4,
+        "ground_truth_sha256": "801425efa003283d9ccd57cf9c285dac813862311f8facc79777c3acb6a461d6"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S14_actor_missing/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S14_actor_missing/ground_truth.json",
+        "events_sha256": "5558bf2f7918e814b1b7db3573fdb3bd66b35dbc280c607887f2a54c7d8291e9",
+        "n_events": 4,
+        "ground_truth_sha256": "801425efa003283d9ccd57cf9c285dac813862311f8facc79777c3acb6a461d6"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S15_actor_unknown_placeholder": {
+      "spec": {
+        "scenario_id": "S15_actor_unknown_placeholder",
+        "description": "Actor recorded as the string 'unknown'",
+        "tests": "a placeholder must not be read as a real principal (Phase 10 defect)",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "unknown",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "unknown",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 2,
+          "MISSING": 0,
+          "UNKNOWN": 2,
+          "CONFLICTING": 0
+        },
+        "n_entities": 6,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "bc14a03f94aaa4d076fc7e660385ddbf78f4aab7b83aa6695deaae08db0158dd",
+        "n_events": 4,
+        "ground_truth_sha256": "9b15df1374a5f45694b37301e3384158d943ca1f2e5ff9196952dd4e6e8438ae"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S15_actor_unknown_placeholder/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S15_actor_unknown_placeholder/ground_truth.json",
+        "events_sha256": "bc14a03f94aaa4d076fc7e660385ddbf78f4aab7b83aa6695deaae08db0158dd",
+        "n_events": 4,
+        "ground_truth_sha256": "9b15df1374a5f45694b37301e3384158d943ca1f2e5ff9196952dd4e6e8438ae"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S16_actor_conflict": {
+      "spec": {
+        "scenario_id": "S16_actor_conflict",
+        "description": "One campaign whose events carry two actors",
+        "tests": "CONFLICTING actor state within a single campaign",
+        "n_events": 3,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 2,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 3,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T02:00:00",
+        "span_days": 0.083333,
+        "actor_states": {
+          "KNOWN": 3,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 6,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 3,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "e5e8a01b34bf7349490dfbdfa771d02bd364df567e746f96e2035ce830a51b71",
+        "n_events": 3,
+        "ground_truth_sha256": "021c64a4671fcea1ade0cefe2c9f545304b08ada598e3628910ac93ae7ab3881"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S16_actor_conflict/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S16_actor_conflict/ground_truth.json",
+        "events_sha256": "e5e8a01b34bf7349490dfbdfa771d02bd364df567e746f96e2035ce830a51b71",
+        "n_events": 3,
+        "ground_truth_sha256": "021c64a4671fcea1ade0cefe2c9f545304b08ada598e3628910ac93ae7ab3881"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S17_high_degree_hub": {
+      "spec": {
+        "scenario_id": "S17_high_degree_hub",
+        "description": "Eight actors on one shared server",
+        "tests": "a benign high-degree hub must not bind everything into one incident",
+        "n_events": 10,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "user0",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "user1",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 2,
+            "actor": "user2",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "user3",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "user4",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 5,
+            "actor": "user5",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 6,
+            "actor": "user6",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 7,
+            "actor": "user7",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 20,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 21,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 10,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T21:00:00",
+        "span_days": 0.875,
+        "actor_states": {
+          "KNOWN": 10,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 20,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 2,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "88666fc6a5179bc6314dc4d3e6805f1d5d071dbfb79af3c51a2bc7a2efde3bbc",
+        "n_events": 10,
+        "ground_truth_sha256": "3451e812450b41d243e1714f09fdd0cd9ba77d2934617e7181bb871bb586317f"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S17_high_degree_hub/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S17_high_degree_hub/ground_truth.json",
+        "events_sha256": "88666fc6a5179bc6314dc4d3e6805f1d5d071dbfb79af3c51a2bc7a2efde3bbc",
+        "n_events": 10,
+        "ground_truth_sha256": "3451e812450b41d243e1714f09fdd0cd9ba77d2934617e7181bb871bb586317f"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S18_transitive_chain": {
+      "spec": {
+        "scenario_id": "S18_transitive_chain",
+        "description": "A@day0, B@day18, C@day36 on one host",
+        "tests": "the Phase 8 transitive defect: pairwise-legal hops, globally invalid",
+        "n_events": 6,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 432,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 433,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 864,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 865,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 6,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-02-06T01:00:00",
+        "span_days": 36.041667,
+        "actor_states": {
+          "KNOWN": 6,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 12,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 6,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "ea372a5252bb95c4d40868658fef35f3e05c94ee005b39f275f4e23bbef5461c",
+        "n_events": 6,
+        "ground_truth_sha256": "e6a8c3999b40b5da2bc5bbda4c5a017000625fcb5df89098da44d1ca6e63adb6"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S18_transitive_chain/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S18_transitive_chain/ground_truth.json",
+        "events_sha256": "ea372a5252bb95c4d40868658fef35f3e05c94ee005b39f275f4e23bbef5461c",
+        "n_events": 6,
+        "ground_truth_sha256": "e6a8c3999b40b5da2bc5bbda4c5a017000625fcb5df89098da44d1ca6e63adb6"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S19_stage1_bridge": {
+      "spec": {
+        "scenario_id": "S19_stage1_bridge",
+        "description": "Campaigns joined by a shared host within 48h",
+        "tests": "a stage-1 (OP1) similarity bridge",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "ca7ae2bd1d27078e80833af0e5407cd13e8c7e78f064fd9c73d05039a95ae66f",
+        "n_events": 4,
+        "ground_truth_sha256": "e4448d4631e75b3a3411c0756e7976b1262400c50c2c13e9b0eab5e1a49990d0"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S19_stage1_bridge/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S19_stage1_bridge/ground_truth.json",
+        "events_sha256": "ca7ae2bd1d27078e80833af0e5407cd13e8c7e78f064fd9c73d05039a95ae66f",
+        "n_events": 4,
+        "ground_truth_sha256": "e4448d4631e75b3a3411c0756e7976b1262400c50c2c13e9b0eab5e1a49990d0"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S20_stage2_bridge": {
+      "spec": {
+        "scenario_id": "S20_stage2_bridge",
+        "description": "Campaigns joined only at the meta-merge",
+        "tests": "a stage-2 (OP3) bridge outside the 48h similarity window",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 240,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 241,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-11T01:00:00",
+        "span_days": 10.041667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "46e0c5f06c9f079239286709667be6092be77f5726c907dde2040a78179691e2",
+        "n_events": 4,
+        "ground_truth_sha256": "c08e2e765e6ed0061c693d949fc7700ea27fed3b547464dd493a247dc8119dc8"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S20_stage2_bridge/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S20_stage2_bridge/ground_truth.json",
+        "events_sha256": "46e0c5f06c9f079239286709667be6092be77f5726c907dde2040a78179691e2",
+        "n_events": 4,
+        "ground_truth_sha256": "c08e2e765e6ed0061c693d949fc7700ea27fed3b547464dd493a247dc8119dc8"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S21_both_stage_bridges": {
+      "spec": {
+        "scenario_id": "S21_both_stage_bridges",
+        "description": "Campaigns bridged at BOTH stages",
+        "tests": "OP1 and OP3 bridges together (Phase 9 finding)",
+        "n_events": 6,
+        "expected_campaigns": 2,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 240,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 241,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 6,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-11T01:00:00",
+        "span_days": 10.041667,
+        "actor_states": {
+          "KNOWN": 6,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 12,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 6,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "5d05793ec68961e5f1e3be7c01171dc88b04b6840c6ac4498ac9103f08af1bbf",
+        "n_events": 6,
+        "ground_truth_sha256": "7d82e863f1f58fa5accf68452eef1b79bf4509a3d9a3e0ad17be77ddeb235722"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S21_both_stage_bridges/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S21_both_stage_bridges/ground_truth.json",
+        "events_sha256": "5d05793ec68961e5f1e3be7c01171dc88b04b6840c6ac4498ac9103f08af1bbf",
+        "n_events": 6,
+        "ground_truth_sha256": "7d82e863f1f58fa5accf68452eef1b79bf4509a3d9a3e0ad17be77ddeb235722"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S22_isolated_malicious_event": {
+      "spec": {
+        "scenario_id": "S22_isolated_malicious_event",
+        "description": "A single malicious event with no neighbours",
+        "tests": "MIN_EVENTS drops it; campaign recall must reflect that honestly",
+        "n_events": 3,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 200,
+            "actor": "bob",
+            "hosts": [
+              "WS-Z"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 201,
+            "actor": "bob",
+            "hosts": [
+              "WS-Z"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 3,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-09T09:00:00",
+        "span_days": 8.375,
+        "actor_states": {
+          "KNOWN": 3,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 6,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 1,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "d1a0aa0a90c4911b56e489f0367442a4445d5eb77a4d4f52503f9844226d3101",
+        "n_events": 3,
+        "ground_truth_sha256": "1110c58b584d2d7c58d3512efca3e5fe85fc2aa8b5049c2ebd79a266ae3f853c"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S22_isolated_malicious_event/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S22_isolated_malicious_event/ground_truth.json",
+        "events_sha256": "d1a0aa0a90c4911b56e489f0367442a4445d5eb77a4d4f52503f9844226d3101",
+        "n_events": 3,
+        "ground_truth_sha256": "1110c58b584d2d7c58d3512efca3e5fe85fc2aa8b5049c2ebd79a266ae3f853c"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S23_benign_only_component": {
+      "spec": {
+        "scenario_id": "S23_benign_only_component",
+        "description": "A cluster containing no malicious events",
+        "tests": "a false incident: W8 must count it",
+        "n_events": 4,
+        "expected_campaigns": 1,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "WS-A"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 5,
+            "actor": "dave",
+            "hosts": [
+              "WS-D"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 6,
+            "actor": "dave",
+            "hosts": [
+              "WS-D"
+            ],
+            "campaign": null,
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T06:00:00",
+        "span_days": 0.25,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 2,
+        "n_campaigns": 1,
+        "n_incidents": 1,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": false
+      },
+      "fingerprint": {
+        "events_sha256": "61b253eb78b654d47c696842886d07e0dbb54fda5b999ef784cc14d194b1328e",
+        "n_events": 4,
+        "ground_truth_sha256": "2f1aac0d24e4f5320ef1fb45b1e137f374f45175ae41cf142c0e935a02c27d3e"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S23_benign_only_component/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S23_benign_only_component/ground_truth.json",
+        "events_sha256": "61b253eb78b654d47c696842886d07e0dbb54fda5b999ef784cc14d194b1328e",
+        "n_events": 4,
+        "ground_truth_sha256": "2f1aac0d24e4f5320ef1fb45b1e137f374f45175ae41cf142c0e935a02c27d3e"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S24_shared_host_and_user": {
+      "spec": {
+        "scenario_id": "S24_shared_host_and_user",
+        "description": "Two campaigns sharing BOTH actor and host",
+        "tests": "entity-identical campaigns: NOT separable by any label-free rule (MC2)",
+        "n_events": 4,
+        "expected_campaigns": 2,
+        "notes": "documents an inherent limit, not a fixable defect",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 3,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 4,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 4,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T04:00:00",
+        "span_days": 0.166667,
+        "actor_states": {
+          "KNOWN": 4,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 8,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 4,
+        "n_campaigns": 2,
+        "n_incidents": 2,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "c4cac0f0154e31b4f555a927b48f432e2bed216e59bd7227aacb2f9b05913d7a",
+        "n_events": 4,
+        "ground_truth_sha256": "02b53e2e4f3207b696d97fb56b20e895d09f37b0d928b537c852d1c185f508a8"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S24_shared_host_and_user/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S24_shared_host_and_user/ground_truth.json",
+        "events_sha256": "c4cac0f0154e31b4f555a927b48f432e2bed216e59bd7227aacb2f9b05913d7a",
+        "n_events": 4,
+        "ground_truth_sha256": "02b53e2e4f3207b696d97fb56b20e895d09f37b0d928b537c852d1c185f508a8"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    },
+    "S25_multi_campaign_shared_infra": {
+      "spec": {
+        "scenario_id": "S25_multi_campaign_shared_infra",
+        "description": "Three campaigns, one shared server",
+        "tests": "three-way infrastructure sharing with disjoint actors",
+        "n_events": 6,
+        "expected_campaigns": 3,
+        "notes": "",
+        "events": [
+          {
+            "offset_hours": 0,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 1,
+            "actor": "alice",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "A",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 6,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 7,
+            "actor": "bob",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "B",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 12,
+            "actor": "carol",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "C",
+            "event_type": "logon",
+            "extip": null
+          },
+          {
+            "offset_hours": 13,
+            "actor": "carol",
+            "hosts": [
+              "SRV"
+            ],
+            "campaign": "C",
+            "event_type": "logon",
+            "extip": null
+          }
+        ]
+      },
+      "events": {
+        "n_events": 6,
+        "first_seen": "2026-01-01T00:00:00",
+        "last_seen": "2026-01-01T13:00:00",
+        "span_days": 0.541667,
+        "actor_states": {
+          "KNOWN": 6,
+          "MISSING": 0,
+          "UNKNOWN": 0,
+          "CONFLICTING": 0
+        },
+        "n_entities": 12,
+        "entity_types": [
+          "HOST",
+          "USER"
+        ]
+      },
+      "ground_truth": {
+        "n_malicious": 6,
+        "n_campaigns": 3,
+        "n_incidents": 3,
+        "confidence_levels": [
+          "GOLD"
+        ],
+        "multi_campaign": true
+      },
+      "fingerprint": {
+        "events_sha256": "aeb9fa0ee6d69c82fcf650fc3fca30615d676575ed9954a9d758166efb9e9b96",
+        "n_events": 6,
+        "ground_truth_sha256": "9504a9882a44503747ba119244401235bbe7d2f954b813c06058d990401cbf20"
+      },
+      "paths": {
+        "events": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S25_multi_campaign_shared_infra/events.json",
+        "ground_truth": "/Users/kartikbhardwaj/prahari/.claude/worktrees/gnn-fusion-spike/experiments/phase12/synthetic_ir/S25_multi_campaign_shared_infra/ground_truth.json",
+        "events_sha256": "aeb9fa0ee6d69c82fcf650fc3fca30615d676575ed9954a9d758166efb9e9b96",
+        "n_events": 6,
+        "ground_truth_sha256": "9504a9882a44503747ba119244401235bbe7d2f954b813c06058d990401cbf20"
+      },
+      "tier": "TIER_0_SYNTHETIC"
+    }
+  },
+  "n_scenarios": 25,
+  "contract_violations": [],
+  "tier": "TIER_0_SYNTHETIC",
+  "tier_overclaim_rejected": true,
+  "assembly_path_checked": [
+    "packages/research/assembly/invariants.py",
+    "packages/research/assembly/stage1/edges.py"
+  ],
+  "ground_truth_side_exempt": [
+    "packages/research/corpus/schema.py",
+    "packages/research/corpus/validation.py",
+    "packages/research/corpus/synthetic.py"
+  ],
+  "label_symbols_guarded": [
+    "anomaly_label",
+    "attack_label",
+    "campaign_id",
+    "campaign_of",
+    "ground_truth",
+    "groundtruth",
+    "incident_id",
+    "is_malicious",
+    "labels",
+    "malicious_event_ids",
+    "y_true"
+  ],
+  "label_leakage": [],
+  "preregistration": {
+    "file": "experiments/phase13_preregistration.yaml",
+    "sha256": "983d85f179cc3c76a2cd046023b4673282bd872242de670c00af587eec2cdfcc",
+    "policy": "IMMUTABLE \u2014 amendments are new files, never edits. A test asserts this hash still matches."
+  },
+  "honesty_note": "this corpus SATISFIES the Phase 12 contract, which proves the contract is satisfiable \u2014 it is TIER_0 and is not evidence that PRAHAR\u00cd generalizes"
+}

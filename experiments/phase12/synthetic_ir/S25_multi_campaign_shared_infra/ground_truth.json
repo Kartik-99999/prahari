@@ -1,0 +1,82 @@
+{
+  "malicious_event_ids": [
+    "S25_multi_campaign_shared_infra-E000",
+    "S25_multi_campaign_shared_infra-E001",
+    "S25_multi_campaign_shared_infra-E002",
+    "S25_multi_campaign_shared_infra-E003",
+    "S25_multi_campaign_shared_infra-E004",
+    "S25_multi_campaign_shared_infra-E005"
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "A",
+      "campaign_start": "2026-01-01T00:00:00",
+      "campaign_end": "2026-01-01T01:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "B",
+      "campaign_start": "2026-01-01T06:00:00",
+      "campaign_end": "2026-01-01T07:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    },
+    {
+      "campaign_id": "C",
+      "campaign_start": "2026-01-01T12:00:00",
+      "campaign_end": "2026-01-01T13:00:00",
+      "campaign_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD",
+      "annotation_method": "declared in the generating ScenarioSpec"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "S25_multi_campaign_shared_infra-INC-A",
+      "campaign_id": "A",
+      "event_ids": [
+        "S25_multi_campaign_shared_infra-E000",
+        "S25_multi_campaign_shared_infra-E001"
+      ],
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-01-01T01:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S25_multi_campaign_shared_infra-INC-B",
+      "campaign_id": "B",
+      "event_ids": [
+        "S25_multi_campaign_shared_infra-E002",
+        "S25_multi_campaign_shared_infra-E003"
+      ],
+      "start_time": "2026-01-01T06:00:00",
+      "end_time": "2026-01-01T07:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    },
+    {
+      "incident_id": "S25_multi_campaign_shared_infra-INC-C",
+      "campaign_id": "C",
+      "event_ids": [
+        "S25_multi_campaign_shared_infra-E004",
+        "S25_multi_campaign_shared_infra-E005"
+      ],
+      "start_time": "2026-01-01T12:00:00",
+      "end_time": "2026-01-01T13:00:00",
+      "annotation_source": "SYNTHETIC_GENERATOR",
+      "confidence": "GOLD"
+    }
+  ],
+  "campaign_of": {
+    "S25_multi_campaign_shared_infra-E000": "A",
+    "S25_multi_campaign_shared_infra-E001": "A",
+    "S25_multi_campaign_shared_infra-E002": "B",
+    "S25_multi_campaign_shared_infra-E003": "B",
+    "S25_multi_campaign_shared_infra-E004": "C",
+    "S25_multi_campaign_shared_infra-E005": "C"
+  }
+}
