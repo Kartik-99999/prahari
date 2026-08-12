@@ -1,0 +1,100 @@
+{
+  "phase": 11,
+  "declared_at_revision": "6951d04d935cf971851edacb6454d24c1a17663e",
+  "purpose": "generalization gate: do the in-domain conclusions survive on independent data and under distribution shift?",
+  "frozen_config": {
+    "TAU_event_selection": 0.9,
+    "CAMPAIGN_WINDOW_days": 30,
+    "KEY_KINDS": [
+      "extip",
+      "host"
+    ],
+    "MIN_EVENTS": 2,
+    "incident_score_weights": {
+      "W_HOSTS": 3.0,
+      "W_EXTDST": 4.0,
+      "W_LATERAL": 12.0,
+      "W_SPAN": 0.2,
+      "ANOM_BASELINE": 0.6
+    },
+    "similarity_WINDOW_hours": 48.0,
+    "DECAY_TAU_HOURS": 24.0,
+    "MAX_ENTITY_EVENTS": 1500,
+    "GRAPH_KINDS": [
+      "extip",
+      "file",
+      "host",
+      "process"
+    ],
+    "PR_ALPHA": 0.85,
+    "C1_contract": "C1_max_span",
+    "C1_semantics": "max(ts) - min(ts) <= CAMPAIGN_WINDOW, inclusive, on the UNION",
+    "E_ACTOR_INFRA_rule": "E-ACTOR-INFRA",
+    "E_ACTOR_INFRA_applied_at": [
+      "OP1",
+      "OP3"
+    ],
+    "E_ACTOR_INFRA_default": "OFF (opt-in policy, per Phase 10)",
+    "UNKNOWN_ACTOR_TOKENS": [
+      "",
+      "-",
+      "n/a",
+      "na",
+      "none",
+      "null",
+      "unknown"
+    ],
+    "external_budget_tau": 0.9
+  },
+  "frozen_config_sha256": "846151bf6238c2cadfe1831295f75d32058c5ae7297e379e4305b7881bcb74f8",
+  "independence_tiers": {
+    "IN_DOMAIN": [
+      "s1",
+      "s2",
+      "ot",
+      "MC1..MC4",
+      "MC8"
+    ],
+    "EXTERNAL_IT": [
+      "cicids2017.ddos",
+      "cicids2017.portscan",
+      "ton_iot.network"
+    ],
+    "EXTERNAL_OT": [
+      "hai.21_03"
+    ]
+  },
+  "independence_note": "PRAHAR\u00cd's own `ot` scenario is IN_DOMAIN, not EXTERNAL_OT. A dataset from the same generator is not independent validation.",
+  "masking": {
+    "fractions": [
+      0.05,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "seeds": [
+      42,
+      1,
+      7,
+      13,
+      2024
+    ],
+    "mechanism": "uniform, label-independent"
+  },
+  "prevalence_rates": [
+    0.01,
+    0.05,
+    0.1,
+    0.25
+  ],
+  "no_test_time_selection": true,
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "networkx": "3.6.1",
+    "pyod": "3.6.1",
+    "torch": "2.13.0"
+  }
+}
