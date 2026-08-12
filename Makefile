@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all
 
 up:
 	docker compose up -d
@@ -498,3 +498,29 @@ phase7-report:
 	$(PYTHON) scripts/phase7_report.py
 
 phase7-all: phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report
+
+# --- SENTINEL Phase 8: incident assembly integrity ---------------------------
+# ASSEMBLY-ONLY correction. No new model, no new dependency. The detector, event
+# scores, TAU, PR_ALPHA, the similarity graph and the incident scoring formula
+# are the frozen production ones; the candidate assembler lives under
+# packages/research/ and services/graph/incidents.py is NOT modified.
+
+# Audit every operation that can make two events one incident.
+phase8-map:
+	$(PYTHON) scripts/phase8_experiment.py map
+
+# Three-campaign stream (MC8). MC5 and MC7 are UNAVAILABLE and reported as such.
+phase8-compose8:
+	$(PYTHON) scripts/phase8_experiment.py compose8
+
+# Current vs C1 MAX_SPAN vs C2 LINK_GAP, on an identical event set.
+phase8-compare:
+	$(PYTHON) scripts/phase8_experiment.py compare
+
+phase8-order:
+	$(PYTHON) scripts/phase8_experiment.py order $(if $(PERMUTATIONS),--permutations $(PERMUTATIONS),)
+
+phase8-report:
+	$(PYTHON) scripts/phase8_report.py
+
+phase8-all: phase8-map phase8-compose8 phase8-compare phase8-order phase8-report
