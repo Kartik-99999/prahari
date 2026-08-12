@@ -1,0 +1,101 @@
+{
+  "op_bounds": {
+    "OP1_similarity_edge_hours": 48.0,
+    "OP3_meta_merge_days": 30,
+    "OP2_transitive": "UNBOUNDED",
+    "OP4_transitive": "UNBOUNDED"
+  },
+  "scenarios": {
+    "s1": {
+      "selected_events": 213,
+      "n_stage1_components": 16,
+      "n_groups": 4,
+      "n_incidents": 4,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 7.5617,
+      "incident_violations_max_span": 0,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 20.261,
+      "max_incident_link_gap_days": 11.7236
+    },
+    "s2": {
+      "selected_events": 677,
+      "n_stage1_components": 26,
+      "n_groups": 8,
+      "n_incidents": 8,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 9.053,
+      "incident_violations_max_span": 0,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 27.0251,
+      "max_incident_link_gap_days": 13.7874
+    },
+    "ot": {
+      "selected_events": 134,
+      "n_stage1_components": 13,
+      "n_groups": 4,
+      "n_incidents": 4,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 20.9064,
+      "incident_violations_max_span": 0,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 20.937,
+      "max_incident_link_gap_days": 12.9901
+    },
+    "MC1_separated_same_generator": {
+      "selected_events": 681,
+      "n_stage1_components": 33,
+      "n_groups": 8,
+      "n_incidents": 8,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 9.053,
+      "incident_violations_max_span": 1,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 69.6681,
+      "max_incident_link_gap_days": 26.8993
+    },
+    "MC2_overlapping_same_generator": {
+      "selected_events": 681,
+      "n_stage1_components": 27,
+      "n_groups": 8,
+      "n_incidents": 8,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 9.053,
+      "incident_violations_max_span": 0,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 27.0251,
+      "max_incident_link_gap_days": 13.9196
+    },
+    "MC3_shared_host_not_user_overlapping": {
+      "selected_events": 678,
+      "n_stage1_components": 30,
+      "n_groups": 8,
+      "n_incidents": 8,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 8.0673,
+      "incident_violations_max_span": 0,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 28.6291,
+      "max_incident_link_gap_days": 13.7874
+    },
+    "MC4_shared_host_not_user_separated": {
+      "selected_events": 679,
+      "n_stage1_components": 35,
+      "n_groups": 9,
+      "n_incidents": 9,
+      "stage1_violations_max_span": 0,
+      "stage1_violations_link_gap": 0,
+      "max_stage1_span_days": 9.053,
+      "incident_violations_max_span": 1,
+      "incident_violations_link_gap": 0,
+      "max_incident_span_days": 73.6291,
+      "max_incident_link_gap_days": 29.5502
+    }
+  }
+}

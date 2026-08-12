@@ -1,0 +1,149 @@
+[
+  {
+    "scenario": "s1",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "s1",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "s1",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "s2",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "s2",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "s2",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "ot",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "ot",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "ot",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC1_separated_same_generator",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC1_separated_same_generator",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC1_separated_same_generator",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC2_overlapping_same_generator",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC2_overlapping_same_generator",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC2_overlapping_same_generator",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC3_shared_host_not_user_overlapping",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC3_shared_host_not_user_overlapping",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC3_shared_host_not_user_overlapping",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC4_shared_host_not_user_separated",
+    "arm": "A_current",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC4_shared_host_not_user_separated",
+    "arm": "B1_max_span",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  },
+  {
+    "scenario": "MC4_shared_host_not_user_separated",
+    "arm": "B2_link_gap",
+    "permutations": 5,
+    "distinct_signatures": 1,
+    "invariant": true
+  }
+]

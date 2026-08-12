@@ -1,0 +1,41 @@
+{
+  "spec": {
+    "composition_id": "MC8_three_campaigns",
+    "description": "Three campaigns: APT + two insiders, staggered 30 days apart",
+    "background_from": "s2_a",
+    "campaigns": [
+      {
+        "name": "s1_a",
+        "source": "s1",
+        "seed": 42,
+        "role": "A",
+        "offset_days": 0.0
+      },
+      {
+        "name": "s2_a",
+        "source": "s2",
+        "seed": 77,
+        "role": "B",
+        "offset_days": 30.0
+      },
+      {
+        "name": "s2_b",
+        "source": "s2",
+        "seed": 4242,
+        "role": "C",
+        "offset_days": 60.0
+      }
+    ],
+    "expected_ground_truth_incidents": 3,
+    "rationale": "tests whether a chain of pairwise-legal merges collapses THREE campaigns rather than two; A and C are 60 days apart by construction, which no single pairwise merge may bridge"
+  },
+  "unavailable": {
+    "MC5_SHARED_USER_NOT_HOST": "No pair of available campaigns shares a user: attack identities are module constants (s1 uses admin.it/exam.clerk, both s2 runs use data.analyst). Already reported UNAVAILABLE in Phase 7; unchanged.",
+    "MC7_SHARED_NETWORK_INFRASTRUCTURE": "Two campaigns cannot share an external IP. Measured over malicious events: s1 has exactly one external address (203.0.113.66) and BOTH s2 campaigns have NONE \u2014 the insider scenario is purely internal. Constructing a shared-extip pair would require rewriting dst.ip on real events, which is forbidden. Not fabricated."
+  },
+  "totals": {
+    "total_events": 6820,
+    "malicious_count": 103,
+    "benign_count": 6717
+  }
+}

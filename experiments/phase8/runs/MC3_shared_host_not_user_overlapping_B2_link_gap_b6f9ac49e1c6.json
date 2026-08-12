@@ -1,0 +1,230 @@
+{
+  "identity": {
+    "git_revision": "b2cc6301c7ad8576cbe09b87d2111a6d96be46f5",
+    "scenario": "MC3_shared_host_not_user_overlapping",
+    "arm": "B2_link_gap",
+    "contract": "C2_link_gap",
+    "window_days": 30,
+    "selection_sha256": "777727882831201af2a70ad9fa0686394bb99896d1472a7d00204b7d3c772812",
+    "detector": "F_ueba_only"
+  },
+  "provenance": {
+    "fingerprints": {
+      "graph_sha256": "f252aabd2d79960ffddebd297c8ff8690dcbb82ec89cd8afb9b64a4451bb8155",
+      "anomaly_sha256": "775491a7d3c76286ee909b0f9b6b096901a277b5f84f833150c375d54b1de924",
+      "events_sha256": "117f7b61f056e1644ba47ba4faa4ed9ad65ea59cb4c0f15b37b4aa72420052f9",
+      "features_sha256": "79287d8e4ee1c76ebb9f6d46a8c22a5f172d0c85f91b2d87daa45ee79863ecf7",
+      "scores_sha256": "d73be71e353ccc628735d7470a318c19d46ea34134fa3d1fa4577fe0c6294d51",
+      "gt_sha256": "8263d03dd6339746261d55e25d11fc431c6d5c892ff0f952ed23b48406921b0e",
+      "yaml_sha256": "30f011e452157e91f86b8feb777f778a4bbf73b4702028c3962913c280d49bda",
+      "tau": 0.9,
+      "n_events": 6775,
+      "n_edges": 391643
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "sklearn": "1.9.0",
+      "networkx": "3.6.1",
+      "pyod": "3.6.1",
+      "torch": "2.13.0"
+    },
+    "assembly": "research candidate; production incidents.py unmodified; _build_incident by reference"
+  },
+  "stats": {
+    "selected_events": 678,
+    "n_stage1_components": 30,
+    "n_groups": 8,
+    "n_incidents": 8,
+    "stage1_violations_max_span": 0,
+    "stage1_violations_link_gap": 0,
+    "max_stage1_span_days": 8.0673,
+    "incident_violations_max_span": 0,
+    "incident_violations_link_gap": 0,
+    "max_incident_span_days": 28.6291,
+    "max_incident_link_gap_days": 13.7874
+  },
+  "incident_quality": {
+    "n_incidents": 8,
+    "coverage": 1.0,
+    "malicious_recovered": 58,
+    "n_malicious": 58,
+    "events_in_incidents": 678,
+    "benign_in_incidents": 620,
+    "campaign_fragments": 2,
+    "false_incidents": 6,
+    "purity_mean": 0.15625,
+    "purity_median": 0.0,
+    "purity_worst": 0.0,
+    "purity_weighted": 0.08555,
+    "purity_top": 0.25,
+    "largest_incident": 212,
+    "median_incident": 73.0,
+    "top_recall_n": 53,
+    "incident_f1": 0.39259,
+    "per_incident": [
+      {
+        "id": "INC-001",
+        "size": 212,
+        "malicious": 53,
+        "benign": 159,
+        "purity": 0.25,
+        "score": 46.646
+      },
+      {
+        "id": "INC-002",
+        "size": 152,
+        "malicious": 0,
+        "benign": 152,
+        "purity": 0.0,
+        "score": 10.566
+      },
+      {
+        "id": "INC-003",
+        "size": 104,
+        "malicious": 0,
+        "benign": 104,
+        "purity": 0.0,
+        "score": 10.08
+      },
+      {
+        "id": "INC-004",
+        "size": 93,
+        "malicious": 0,
+        "benign": 93,
+        "purity": 0.0,
+        "score": 9.14
+      },
+      {
+        "id": "INC-005",
+        "size": 53,
+        "malicious": 0,
+        "benign": 53,
+        "purity": 0.0,
+        "score": 7.634
+      },
+      {
+        "id": "INC-006",
+        "size": 34,
+        "malicious": 0,
+        "benign": 34,
+        "purity": 0.0,
+        "score": 6.108
+      },
+      {
+        "id": "INC-007",
+        "size": 5,
+        "malicious": 5,
+        "benign": 0,
+        "purity": 1.0,
+        "score": 4.586
+      },
+      {
+        "id": "INC-008",
+        "size": 25,
+        "malicious": 0,
+        "benign": 25,
+        "purity": 0.0,
+        "score": 4.243
+      }
+    ]
+  },
+  "fragmentation": {
+    "over_fragmentation": 2,
+    "under_fragmentation_benign_swept": 159,
+    "campaign_in_largest_fragment": 53,
+    "campaign_split_ratio": 0.91379,
+    "clean_incidents": 6
+  },
+  "campaign_metrics": {
+    "campaigns": [
+      "A",
+      "B"
+    ],
+    "per_campaign": {
+      "A": {
+        "events": 13,
+        "recovered": 13,
+        "recall": 1.0,
+        "fragmentation": 1,
+        "incidents": [
+          {
+            "rank": 1,
+            "events": 13,
+            "size": 212
+          }
+        ]
+      },
+      "B": {
+        "events": 45,
+        "recovered": 45,
+        "recall": 1.0,
+        "fragmentation": 2,
+        "incidents": [
+          {
+            "rank": 1,
+            "events": 40,
+            "size": 212
+          },
+          {
+            "rank": 7,
+            "events": 5,
+            "size": 5
+          }
+        ]
+      }
+    },
+    "campaign_recall": 1.0,
+    "mean_fragmentation": 1.5,
+    "max_fragmentation": 2,
+    "merged_incidents": 1,
+    "cross_campaign_merge_pairs": [
+      "A+B"
+    ],
+    "cross_campaign_merge_rate": 1.0,
+    "campaign_separation_rate": 0.0,
+    "contamination_benign_events": 159,
+    "contamination_rate": 0.73272
+  },
+  "workload": {
+    "0.5": {
+      "target_coverage": 0.5,
+      "reached": true,
+      "events_reviewed": 212,
+      "incidents_reviewed": 1,
+      "coverage_achieved": 0.91379
+    },
+    "0.9": {
+      "target_coverage": 0.9,
+      "reached": true,
+      "events_reviewed": 212,
+      "incidents_reviewed": 1,
+      "coverage_achieved": 0.91379
+    },
+    "1": {
+      "target_coverage": 1.0,
+      "reached": true,
+      "events_reviewed": 653,
+      "incidents_reviewed": 7,
+      "coverage_achieved": 1.0
+    }
+  },
+  "incident_spans_days": [
+    2.036,
+    2.051,
+    11.301,
+    18.331,
+    25.313,
+    26.415,
+    27.014,
+    28.629
+  ],
+  "membership_delta_vs_current": {
+    "in_A_not_B": [],
+    "in_B_not_A": [],
+    "n_in_A_not_B": 0,
+    "n_in_B_not_A": 0,
+    "identical": true
+  }
+}
