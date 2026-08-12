@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all
 
 up:
 	docker compose up -d
@@ -581,3 +581,29 @@ phase10-report:
 	$(PYTHON) scripts/phase10_report.py
 
 phase10-all: phase10-declare phase10-run phase10-ablate phase10-order phase10-report
+
+# --- SENTINEL Phase 11: independent external validation ----------------------
+# GENERALIZATION GATE. Nothing here selects a threshold, policy or preprocessing
+# step: `phase11-declare` freezes and hashes the whole configuration and the
+# evaluation consumes that manifest. External data is an evaluation target only.
+
+# MUST run first — freezes UEBA/TAU/C1/E-ACTOR-INFRA and hashes them.
+phase11-declare:
+	$(PYTHON) scripts/phase11_experiment.py declare
+
+# Which external dataset can exercise which claim, and why not.
+phase11-compat:
+	$(PYTHON) scripts/phase11_experiment.py compat
+
+# External DETECTOR validation: event metrics, calibration transfer,
+# prevalence shift and telemetry masking under the frozen budget.
+phase11-detect:
+	$(PYTHON) scripts/phase11_experiment.py detect
+
+phase11-regress:
+	$(PYTHON) scripts/phase11_experiment.py regress
+
+phase11-report:
+	$(PYTHON) scripts/phase11_report.py
+
+phase11-all: phase11-declare phase11-compat phase11-detect phase11-regress phase11-report
