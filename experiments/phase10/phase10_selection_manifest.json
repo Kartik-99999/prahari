@@ -1,0 +1,120 @@
+{
+  "phase": 10,
+  "declared_at_revision": "f873c8e2fae86fb0b1a85fb5bf543372519f4de2",
+  "question": "Is the contamination reduction worth the increase in incident count and analyst workload proxy?",
+  "arms": [
+    {
+      "name": "A_current",
+      "stage1_rule": null,
+      "stage2_contract": null,
+      "op3_guard": false
+    },
+    {
+      "name": "B_c1_only",
+      "stage1_rule": null,
+      "stage2_contract": "C1_max_span",
+      "op3_guard": false
+    },
+    {
+      "name": "C_assembly_v2",
+      "stage1_rule": "E-ACTOR-INFRA",
+      "stage2_contract": "C1_max_span",
+      "op3_guard": true
+    }
+  ],
+  "frozen": [
+    "detector",
+    "anomaly scores",
+    "event selection",
+    "TAU",
+    "PR_ALPHA",
+    "graph inputs",
+    "baseline_v1.yaml"
+  ],
+  "workload_proxies": {
+    "W1": "events in incidents / campaigns recovered",
+    "W2": "incidents reviewed / campaigns recovered",
+    "W3": "benign events in incidents / malicious events recovered",
+    "W4": "contaminated events in campaign-bearing incidents / campaigns recovered",
+    "W5": "largest incident size",
+    "W6": "median incident size",
+    "W7": "p95 incident size",
+    "W8": "incidents containing zero malicious events"
+  },
+  "proxy_disclaimer": "These are structural PROXIES. No analyst was timed and no user study exists.",
+  "dominance_axes": [
+    [
+      "campaigns_recovered",
+      true
+    ],
+    [
+      "contaminated_events",
+      false
+    ],
+    [
+      "W1_events_per_campaign_recovered",
+      false
+    ],
+    [
+      "W2_incidents_per_campaign_recovered",
+      false
+    ],
+    [
+      "purity_mean",
+      true
+    ]
+  ],
+  "cost_regimes": {
+    "R1_event_heavy": {
+      "c_ev": 1.0,
+      "c_inc": 5.0,
+      "c_contam": 0.0,
+      "c_miss": 500.0,
+      "reading": "reviewing individual events dominates"
+    },
+    "R2_incident_heavy": {
+      "c_ev": 0.1,
+      "c_inc": 50.0,
+      "c_contam": 0.0,
+      "c_miss": 500.0,
+      "reading": "context-switching between incidents dominates"
+    },
+    "R3_contamination_averse": {
+      "c_ev": 0.5,
+      "c_inc": 10.0,
+      "c_contam": 25.0,
+      "c_miss": 500.0,
+      "reading": "dirty incidents are expensive to work"
+    },
+    "R4_miss_averse": {
+      "c_ev": 0.5,
+      "c_inc": 10.0,
+      "c_contam": 5.0,
+      "c_miss": 5000.0,
+      "reading": "a missed campaign dwarfs every triage cost"
+    }
+  },
+  "actor_states": {
+    "KNOWN": "present and non-placeholder",
+    "MISSING": "absent / None / NaN",
+    "UNKNOWN": "placeholder in ['', '-', 'n/a', 'na', 'none', 'null', 'unknown']",
+    "CONFLICTING": ">=2 distinct KNOWN actors in a component"
+  },
+  "actor_invariant": "MISSING and UNKNOWN must NEVER satisfy 'distinct actor'; suppression requires positive evidence of two different KNOWN actors (fail-open)",
+  "measured_limitation": "all eight scenarios contain ZERO missing or unknown actors among selected events, so the unknown-actor branch is exercised only by synthetic fixtures",
+  "scenarios": [
+    "s1",
+    "s2",
+    "ot",
+    "MC1_separated_same_generator",
+    "MC2_overlapping_same_generator",
+    "MC3_shared_host_not_user_overlapping",
+    "MC4_shared_host_not_user_separated",
+    "MC8_three_campaigns"
+  ],
+  "unavailable": {
+    "MC5_SHARED_USER_NOT_HOST": "No pair of available campaigns shares a user: attack identities are module constants. Unchanged from Phases 7-9.",
+    "MC7_SHARED_NETWORK_INFRASTRUCTURE": "s1 carries exactly one external IP and both s2 campaigns carry none, so no pair can share network infrastructure without rewriting event content. Unchanged from Phase 8."
+  },
+  "no_production_code_change": true
+}

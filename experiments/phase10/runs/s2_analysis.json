@@ -1,0 +1,274 @@
+{
+  "tradeoff": {
+    "C_vs_A": {
+      "delta_incidents": 7,
+      "delta_contaminated_incidents": 0,
+      "delta_contaminated_events": 39,
+      "delta_mean_purity": -0.0089,
+      "delta_campaigns_recovered": 0,
+      "contaminated_incidents_prevented_per_added_incident": 0.0,
+      "contaminated_events_removed_per_added_incident": 5.571,
+      "added_incidents_per_contaminated_incident_prevented": null
+    },
+    "C_vs_B": {
+      "delta_incidents": 7,
+      "delta_contaminated_incidents": 0,
+      "delta_contaminated_events": 39,
+      "delta_mean_purity": -0.0089,
+      "delta_campaigns_recovered": 0,
+      "contaminated_incidents_prevented_per_added_incident": 0.0,
+      "contaminated_events_removed_per_added_incident": 5.571,
+      "added_incidents_per_contaminated_incident_prevented": null
+    },
+    "B_vs_A": {
+      "delta_incidents": 0,
+      "delta_contaminated_incidents": 0,
+      "delta_contaminated_events": 0,
+      "delta_mean_purity": 0.0,
+      "delta_campaigns_recovered": 0,
+      "contaminated_incidents_prevented_per_added_incident": null,
+      "contaminated_events_removed_per_added_incident": null,
+      "added_incidents_per_contaminated_incident_prevented": null
+    }
+  },
+  "dominance": {
+    "A_current>B_c1_only": {
+      "dominates": false,
+      "no_worse_on_all": true,
+      "strictly_better_somewhere": false,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 180,
+          "y": 180,
+          "verdict": "equal"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 8.0,
+          "y": 8.0,
+          "verdict": "equal"
+        },
+        "purity_mean": {
+          "x": 0.025,
+          "y": 0.025,
+          "verdict": "equal"
+        }
+      }
+    },
+    "A_current>C_assembly_v2": {
+      "dominates": false,
+      "no_worse_on_all": false,
+      "strictly_better_somewhere": true,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 180,
+          "y": 141,
+          "verdict": "worse"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 8.0,
+          "y": 15.0,
+          "verdict": "better"
+        },
+        "purity_mean": {
+          "x": 0.025,
+          "y": 0.0161,
+          "verdict": "better"
+        }
+      }
+    },
+    "B_c1_only>A_current": {
+      "dominates": false,
+      "no_worse_on_all": true,
+      "strictly_better_somewhere": false,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 180,
+          "y": 180,
+          "verdict": "equal"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 8.0,
+          "y": 8.0,
+          "verdict": "equal"
+        },
+        "purity_mean": {
+          "x": 0.025,
+          "y": 0.025,
+          "verdict": "equal"
+        }
+      }
+    },
+    "B_c1_only>C_assembly_v2": {
+      "dominates": false,
+      "no_worse_on_all": false,
+      "strictly_better_somewhere": true,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 180,
+          "y": 141,
+          "verdict": "worse"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 8.0,
+          "y": 15.0,
+          "verdict": "better"
+        },
+        "purity_mean": {
+          "x": 0.025,
+          "y": 0.0161,
+          "verdict": "better"
+        }
+      }
+    },
+    "C_assembly_v2>A_current": {
+      "dominates": false,
+      "no_worse_on_all": false,
+      "strictly_better_somewhere": true,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 141,
+          "y": 180,
+          "verdict": "better"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 15.0,
+          "y": 8.0,
+          "verdict": "worse"
+        },
+        "purity_mean": {
+          "x": 0.0161,
+          "y": 0.025,
+          "verdict": "worse"
+        }
+      }
+    },
+    "C_assembly_v2>B_c1_only": {
+      "dominates": false,
+      "no_worse_on_all": false,
+      "strictly_better_somewhere": true,
+      "axes": {
+        "campaigns_recovered": {
+          "x": 1,
+          "y": 1,
+          "verdict": "equal"
+        },
+        "contaminated_events": {
+          "x": 141,
+          "y": 180,
+          "verdict": "better"
+        },
+        "W1_events_per_campaign_recovered": {
+          "x": 677.0,
+          "y": 677.0,
+          "verdict": "equal"
+        },
+        "W2_incidents_per_campaign_recovered": {
+          "x": 15.0,
+          "y": 8.0,
+          "verdict": "worse"
+        },
+        "purity_mean": {
+          "x": 0.0161,
+          "y": 0.025,
+          "verdict": "worse"
+        }
+      }
+    }
+  },
+  "cost_sensitivity": {
+    "R1_event_heavy": {
+      "costs": {
+        "A_current": 717.0,
+        "B_c1_only": 717.0,
+        "C_assembly_v2": 752.0
+      },
+      "cheapest_arm": "A_current",
+      "reading": "reviewing individual events dominates"
+    },
+    "R2_incident_heavy": {
+      "costs": {
+        "A_current": 467.7,
+        "B_c1_only": 467.7,
+        "C_assembly_v2": 817.7
+      },
+      "cheapest_arm": "A_current",
+      "reading": "context-switching between incidents dominates"
+    },
+    "R3_contamination_averse": {
+      "costs": {
+        "A_current": 443.5,
+        "B_c1_only": 443.5,
+        "C_assembly_v2": 513.5
+      },
+      "cheapest_arm": "A_current",
+      "reading": "dirty incidents are expensive to work"
+    },
+    "R4_miss_averse": {
+      "costs": {
+        "A_current": 423.5,
+        "B_c1_only": 423.5,
+        "C_assembly_v2": 493.5
+      },
+      "cheapest_arm": "A_current",
+      "reading": "a missed campaign dwarfs every triage cost"
+    },
+    "_agreement": {
+      "regimes": 4,
+      "distinct_winners": [
+        "A_current"
+      ],
+      "unanimous": true,
+      "interpretation": "every declared cost regime prefers the same arm"
+    }
+  }
+}

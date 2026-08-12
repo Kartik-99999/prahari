@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case": "host_only_same_actor",
+      "actor_a": "alice",
+      "actor_b": "alice",
+      "state_a": "KNOWN",
+      "state_b": "KNOWN",
+      "suppressed": false,
+      "reason": null
+    },
+    {
+      "case": "host_only_distinct_known",
+      "actor_a": "alice",
+      "actor_b": "bob",
+      "state_a": "KNOWN",
+      "state_b": "KNOWN",
+      "suppressed": true,
+      "reason": "E-ACTOR-INFRA: only shared evidence is multi-actor host(s) ['SRV'] and actors differ (alice vs bob)"
+    },
+    {
+      "case": "host_only_missing_actor",
+      "actor_a": null,
+      "actor_b": "bob",
+      "state_a": "MISSING",
+      "state_b": "KNOWN",
+      "suppressed": false,
+      "reason": null
+    },
+    {
+      "case": "host_only_unknown_token",
+      "actor_a": "unknown",
+      "actor_b": "bob",
+      "state_a": "UNKNOWN",
+      "state_b": "KNOWN",
+      "suppressed": false,
+      "reason": null
+    },
+    {
+      "case": "host_only_empty_actor",
+      "actor_a": "",
+      "actor_b": "bob",
+      "state_a": "MISSING",
+      "state_b": "KNOWN",
+      "suppressed": false,
+      "reason": null
+    },
+    {
+      "case": "host_only_both_missing",
+      "actor_a": null,
+      "actor_b": null,
+      "state_a": "MISSING",
+      "state_b": "MISSING",
+      "suppressed": false,
+      "reason": null
+    },
+    {
+      "case": "single_actor_host_distinct",
+      "actor_a": "alice",
+      "actor_b": "bob",
+      "state_a": "KNOWN",
+      "state_b": "KNOWN",
+      "suppressed": false,
+      "reason": null
+    }
+  ],
+  "fail_open_invariant_holds": true
+}
