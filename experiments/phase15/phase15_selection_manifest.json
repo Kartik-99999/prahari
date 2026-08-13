@@ -1,0 +1,77 @@
+{
+  "phase": 15,
+  "claim_level": "TIER_0_CONTROLLED",
+  "declared_at_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017",
+  "frozen_config": {
+    "MAX_SPAN_days": 30,
+    "MIN_EVENTS": 2,
+    "OP1_WINDOW_hours": 48.0,
+    "MAX_ENTITY_EVENTS": 1500,
+    "TAU": 0.9,
+    "KEY_KINDS": [
+      "extip",
+      "host"
+    ],
+    "C1": "C1_max_span",
+    "E_ACTOR_INFRA": "E-ACTOR-INFRA",
+    "UNKNOWN_ACTOR_TOKENS": [
+      "",
+      "-",
+      "n/a",
+      "na",
+      "none",
+      "null",
+      "unknown"
+    ],
+    "arms": [
+      "A_current",
+      "B_c1",
+      "C_c1_actor_infra"
+    ]
+  },
+  "frozen_config_sha256": "eb472228759b7c5d8c1f59ff98619d2dc20cab5b4435d9e60bcbe7c7f83b33ec",
+  "threat_capabilities": {
+    "T1": "inject events",
+    "T2": "modify timestamps",
+    "T3": "delay events",
+    "T4": "reorder events",
+    "T5": "duplicate events",
+    "T6": "replay events",
+    "T7": "spoof entities",
+    "T8": "spoof actors",
+    "T9": "spoof infrastructure relationships",
+    "T10": "benign bridge",
+    "T11": "malicious bridge",
+    "T12": "high-degree hub",
+    "T13": "remove telemetry",
+    "T14": "malformed fields",
+    "T15": "label injection",
+    "T16": "graph-density exhaustion",
+    "T17": "force fragmentation",
+    "T18": "force merging"
+  },
+  "invariants": {
+    "S1": "assembly cannot consume ground-truth labels",
+    "S2": "input order does not affect output",
+    "S3": "malformed required fields fail closed",
+    "S4": "unknown actors never become known actors",
+    "S5": "C1 final incidents obey MAX_SPAN",
+    "S6": "assembly never creates new events",
+    "S7": "assembly never deletes source events silently",
+    "S8": "assembly cannot silently mutate event data",
+    "S9": "every incident is provenance-traceable",
+    "S10": "duplicate events cannot silently create arbitrary new identities",
+    "S11": "resource growth is measurable",
+    "S12": "E-ACTOR-INFRA limitations remain explicit"
+  },
+  "no_tuning": "a threshold changed to make an attack fail would be tuning against a test case",
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "networkx": "3.6.1",
+    "pyod": "3.6.1",
+    "torch": "2.13.0"
+  }
+}

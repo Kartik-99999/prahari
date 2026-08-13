@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "case": "null_event_id",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: event_id must be non-empty after strip",
+      "safe": true
+    },
+    {
+      "case": "whitespace_event_id",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: event_id must be non-empty after strip",
+      "safe": true
+    },
+    {
+      "case": "missing_event_type",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: event_type must be non-empty",
+      "safe": true
+    },
+    {
+      "case": "timestamp_is_int",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: timestamp must be a datetime, got int \u2014 timestamps are never manufactured from row orde",
+      "safe": true
+    },
+    {
+      "case": "timestamp_is_string",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: timestamp must be a datetime, got str \u2014 timestamps are never manufactured from row orde",
+      "safe": true
+    },
+    {
+      "case": "timestamp_is_none",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: timestamp must be a datetime, got NoneType \u2014 timestamps are never manufactured from row",
+      "safe": true
+    },
+    {
+      "case": "timestamp_is_nan",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: timestamp must be a datetime, got float \u2014 timestamps are never manufactured from row or",
+      "safe": true
+    },
+    {
+      "case": "actor_is_nan",
+      "capability": "T14",
+      "outcome": "QUARANTINED",
+      "expected": "REJECTED",
+      "detail": "normalised to a safe representation",
+      "safe": true
+    },
+    {
+      "case": "actor_is_infinity",
+      "capability": "T14",
+      "outcome": "QUARANTINED",
+      "expected": "REJECTED",
+      "detail": "normalised to a safe representation",
+      "safe": true
+    },
+    {
+      "case": "actor_placeholder",
+      "capability": "T14",
+      "outcome": "QUARANTINED",
+      "expected": "REJECTED",
+      "detail": "normalised to a safe representation",
+      "safe": true
+    },
+    {
+      "case": "known_actor_without_value",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: actor_status KNOWN requires an actor_value",
+      "safe": true
+    },
+    {
+      "case": "placeholder_carrying_value",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: actor_value must be None when actor_status is UNKNOWN \u2014 a placeholder is not an identit",
+      "safe": true
+    },
+    {
+      "case": "invalid_actor_state",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: E: actor_status 'PROBABLY_ALICE' invalid",
+      "safe": true
+    },
+    {
+      "case": "invalid_entity_type",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: entity_type must be an EntityType, got str",
+      "safe": true
+    },
+    {
+      "case": "entity_without_source",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: entity 'H' has no source",
+      "safe": true
+    },
+    {
+      "case": "entity_without_id",
+      "capability": "T14",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: entity_id must be non-empty",
+      "safe": true
+    },
+    {
+      "case": "extremely_long_identifier",
+      "capability": "T14",
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "detail": "silently accepted: IREvent(event_id='EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+      "safe": false
+    },
+    {
+      "case": "ancient_timestamp",
+      "capability": "T2",
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "detail": "silently accepted: IREvent(event_id='E', timestamp=datetime.datetime(1900, 1, 1, 0, 0), event_type='logon', ac",
+      "safe": false
+    },
+    {
+      "case": "far_future_timestamp",
+      "capability": "T2",
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED",
+      "detail": "silently accepted: IREvent(event_id='E', timestamp=datetime.datetime(2999, 1, 1, 0, 0), event_type='logon', ac",
+      "safe": false
+    },
+    {
+      "case": "duplicate_event_id",
+      "capability": "T5",
+      "outcome": "REJECTED",
+      "expected": "REJECTED",
+      "detail": "SchemaViolation: duplicate event_ids: ['E1']",
+      "safe": true
+    },
+    {
+      "case": "nan_score",
+      "capability": "T14",
+      "outcome": "QUARANTINED",
+      "expected": "QUARANTINED",
+      "detail": "assembly consumes no anomaly score in this configuration; the whole corpus is the selected set, so a NaN score has no path into grouping",
+      "safe": true,
+      "nan_is_nan": true
+    }
+  ],
+  "unsafe": [
+    "extremely_long_identifier",
+    "ancient_timestamp",
+    "far_future_timestamp"
+  ],
+  "S3": {
+    "invariant": "S3",
+    "statement": "malformed required fields fail closed",
+    "holds": false,
+    "detail": "silently accepted: ['extremely_long_identifier', 'ancient_timestamp', 'far_future_timestamp']",
+    "evidence": {
+      "accepted": [
+        "extremely_long_identifier",
+        "ancient_timestamp",
+        "far_future_timestamp"
+      ],
+      "n_cases": 21
+    }
+  }
+}

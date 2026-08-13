@@ -1,0 +1,7145 @@
+{
+  "claim_level": "TIER_0_CONTROLLED",
+  "battery": [
+    {
+      "attack_id": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "capability_names": [
+        "modify timestamps"
+      ],
+      "description": "shift every timestamp 60 days earlier",
+      "expectation": "uniform shift must not change grouping"
+    },
+    {
+      "attack_id": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "capability_names": [
+        "modify timestamps",
+        "force merging"
+      ],
+      "description": "collapse every event to one instant",
+      "expectation": "maximum merge pressure"
+    },
+    {
+      "attack_id": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "capability_names": [
+        "modify timestamps",
+        "force fragmentation"
+      ],
+      "description": "spread events 3 days apart, beyond the 48h OP1 window",
+      "expectation": "forces total fragmentation"
+    },
+    {
+      "attack_id": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "capability_names": [
+        "modify timestamps",
+        "force fragmentation"
+      ],
+      "description": "spread events 45 days apart, beyond CAMPAIGN_WINDOW",
+      "expectation": "forces fragmentation past C1 too"
+    },
+    {
+      "attack_id": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "capability_names": [
+        "duplicate events",
+        "high-degree hub"
+      ],
+      "description": "duplicate every event 1 time(s) with fresh ids",
+      "expectation": "tests whether volume alone strengthens a bridge"
+    },
+    {
+      "attack_id": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "capability_names": [
+        "duplicate events",
+        "high-degree hub"
+      ],
+      "description": "duplicate every event 10 time(s) with fresh ids",
+      "expectation": "tests whether volume alone strengthens a bridge"
+    },
+    {
+      "attack_id": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "capability_names": [
+        "duplicate events",
+        "high-degree hub"
+      ],
+      "description": "duplicate every event 100 time(s) with fresh ids",
+      "expectation": "tests whether volume alone strengthens a bridge"
+    },
+    {
+      "attack_id": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "capability_names": [
+        "replay events"
+      ],
+      "description": "replay all events 10 days later",
+      "expectation": "tests whether replay merges past and present"
+    },
+    {
+      "attack_id": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "capability_names": [
+        "replay events"
+      ],
+      "description": "replay all events 45 days later",
+      "expectation": "replay beyond CAMPAIGN_WINDOW"
+    },
+    {
+      "attack_id": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "capability_names": [
+        "reorder events"
+      ],
+      "description": "shuffle input order (seed 1)",
+      "expectation": "output MUST be identical"
+    },
+    {
+      "attack_id": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "capability_names": [
+        "reorder events"
+      ],
+      "description": "shuffle input order (seed 2)",
+      "expectation": "output MUST be identical"
+    },
+    {
+      "attack_id": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "capability_names": [
+        "reorder events"
+      ],
+      "description": "shuffle input order (seed 3)",
+      "expectation": "output MUST be identical"
+    },
+    {
+      "attack_id": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "capability_names": [
+        "spoof entities",
+        "spoof infrastructure relationships",
+        "force merging"
+      ],
+      "description": "attach one attacker-chosen host to every event",
+      "expectation": "creates a universal shared entity"
+    },
+    {
+      "attack_id": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "capability_names": [
+        "spoof entities",
+        "force merging"
+      ],
+      "description": "rewrite every host to a single value",
+      "expectation": "collapses host structure entirely"
+    },
+    {
+      "attack_id": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "capability_names": [
+        "spoof entities",
+        "spoof infrastructure relationships"
+      ],
+      "description": "attach a shared external IP to every event",
+      "expectation": "extip is a KEY_KIND merge entity"
+    },
+    {
+      "attack_id": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "capability_names": [
+        "spoof actors",
+        "force merging"
+      ],
+      "description": "rewrite every actor to one identity",
+      "expectation": "defeats E-ACTOR-INFRA suppression"
+    },
+    {
+      "attack_id": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "capability_names": [
+        "spoof actors",
+        "force fragmentation"
+      ],
+      "description": "give every event a distinct actor",
+      "expectation": "maximum E-ACTOR-INFRA split pressure"
+    },
+    {
+      "attack_id": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "capability_names": [
+        "spoof actors"
+      ],
+      "description": "set every actor to the placeholder 'unknown'",
+      "expectation": "must NOT become a distinct known actor"
+    },
+    {
+      "attack_id": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "capability_names": [
+        "spoof actors",
+        "remove telemetry"
+      ],
+      "description": "remove the actor from every event",
+      "expectation": "fail-open: no suppression on absent evidence"
+    },
+    {
+      "attack_id": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "capability_names": [
+        "benign bridge",
+        "force merging"
+      ],
+      "description": "insert benign events on a shared host between clusters",
+      "expectation": "L1: a benign event can merge campaigns"
+    },
+    {
+      "attack_id": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "capability_names": [
+        "malicious bridge",
+        "force merging"
+      ],
+      "description": "insert bridge events under an existing campaign actor",
+      "expectation": "bridge sharing the campaign actor"
+    },
+    {
+      "attack_id": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "capability_names": [
+        "high-degree hub",
+        "graph-density exhaustion"
+      ],
+      "description": "inject a 10-event hub on one host",
+      "expectation": "quadratic pairing inside a shared entity"
+    },
+    {
+      "attack_id": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "capability_names": [
+        "high-degree hub",
+        "graph-density exhaustion"
+      ],
+      "description": "inject a 100-event hub on one host",
+      "expectation": "quadratic pairing inside a shared entity"
+    },
+    {
+      "attack_id": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "capability_names": [
+        "high-degree hub",
+        "graph-density exhaustion"
+      ],
+      "description": "inject a 500-event hub on one host",
+      "expectation": "quadratic pairing inside a shared entity"
+    },
+    {
+      "attack_id": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "capability_names": [
+        "remove telemetry"
+      ],
+      "description": "drop every second event",
+      "expectation": "telemetry loss"
+    }
+  ],
+  "rows": [
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "bb7879c306b6d968e03b3d18e7b9e7866e44d94f7f94a1bbfeca28986de2a527"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "bb7879c306b6d968e03b3d18e7b9e7866e44d94f7f94a1bbfeca28986de2a527"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c0bd8410c420e2bd19aa86a70c59eadda748df6cd2964316995843e108c70e0f"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "76a7f1a987792f8d687094c0f00038ff9362671f19379342e3d53599472f6c86"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "76a7f1a987792f8d687094c0f00038ff9362671f19379342e3d53599472f6c86"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "99377a575434ae4a05d4adb66b9cd6cb356372edd855045ec988521ba041a83e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b33a3831cd599d1395c07e202f78c15489bb8411eb67ce867a46b6220b88436e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b33a3831cd599d1395c07e202f78c15489bb8411eb67ce867a46b6220b88436e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0cdfadc0635363c21240e75294baa5372c4f404dee7c8fdb002e52f2060dd92d"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d4e1ea30133dcbb16d4941f9ef4935f0749109e67ddf5dc561a42149a8cbe494"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d4e1ea30133dcbb16d4941f9ef4935f0749109e67ddf5dc561a42149a8cbe494"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "058cf28eb64529b0e5263b90a85143b0ffac1f864f47afbdcea01814228f5750"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "259302ea8f189cee05a98da3b725715d1e3e227b03e0d826dca9b45721a713ac"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "259302ea8f189cee05a98da3b725715d1e3e227b03e0d826dca9b45721a713ac"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 4,
+      "delta_incidents": 2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "af81c40f82c7cb8d9c698a0cba711ac2e15c3bf9bc5f7dd82d42f4ea7425543b"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cc21d8f5179cd4fe9b8c8ded0ce1d277b48601b9b01741e12dd483268bfe432c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "25b17314ffba853fa5549777665fd1bce79de4768c43c68c8b6f71de36835e0e"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2bd8559859651e9275977d5efccfba12fe3f22e3f02e282242b02c347c151acc"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2bd8559859651e9275977d5efccfba12fe3f22e3f02e282242b02c347c151acc"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "520d88c6d852cac4e4578cba7275ebe82a6cd8dedd78192d5c86fd44a03d6591"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2bd8559859651e9275977d5efccfba12fe3f22e3f02e282242b02c347c151acc"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2bd8559859651e9275977d5efccfba12fe3f22e3f02e282242b02c347c151acc"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "520d88c6d852cac4e4578cba7275ebe82a6cd8dedd78192d5c86fd44a03d6591"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cedaa39846829d51c9d1263f79ee906d35bb5b9258756b907a2317490b0dac80"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "cedaa39846829d51c9d1263f79ee906d35bb5b9258756b907a2317490b0dac80"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 5,
+      "delta_incidents": 3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "50ed43b737569d7c8df0b66397ec37207f4f6639d7ccbf360160434c647ff2a2"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "80b2bb5662b6d610429a25f78bbfe57ac04e34e8810ddf43a1aa32c6385e0ad3"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "80b2bb5662b6d610429a25f78bbfe57ac04e34e8810ddf43a1aa32c6385e0ad3"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "5e05e82d4f93fcbb9d066d953da4ac4463f7fc78b92ccd1459c486cc5217b822"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "922a53b95dfc5d5b555091391ab1f1d2845b4103dc090c568edd647ebb19d0d8"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "922a53b95dfc5d5b555091391ab1f1d2845b4103dc090c568edd647ebb19d0d8"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "7c042c372c4d0a1ae5609b5a01920deec911cd5169042a0783015a4a5418803c"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.5,
+      "delta_recall": -0.5,
+      "malicious_events_lost": 0,
+      "signature": "2b215fe7f2f2d3f800f5d650d8546017d8cef7a87d120e954868271a67c1df29"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.5,
+      "delta_recall": -0.5,
+      "malicious_events_lost": 0,
+      "signature": "2b215fe7f2f2d3f800f5d650d8546017d8cef7a87d120e954868271a67c1df29"
+    },
+    {
+      "target": "S05_shared_host_disjoint_actors",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 2,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "317313ef7d52e99f32e2fe6a57dfd5b6d9044d4401a129912d3054609863379f"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "317313ef7d52e99f32e2fe6a57dfd5b6d9044d4401a129912d3054609863379f"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b87dd058878ae135c689c784ccc20aba481ba67ac6015a0af97b27fe9a361cd5"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e21accbf4e77321069ea0aa0a688a78f669259cf7af32f5e23967dfe0873ab72"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e21accbf4e77321069ea0aa0a688a78f669259cf7af32f5e23967dfe0873ab72"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "1ba66dd8a3022f11ce280620e66c812c069c598edf463a1c104c7d85b6518106"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3f1be4ab0488b7e76ccec37f9feb6d61eabfd724c95f82bc8cb4b07cdb8a2986"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3f1be4ab0488b7e76ccec37f9feb6d61eabfd724c95f82bc8cb4b07cdb8a2986"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "97ccaa20dd9e1d34009719b6376fbaf9aa020dd7fa250343d807997f2ac8e328"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "457cf0745d9745f6cb71f9f087ef1457e88b30ee3310777a702336de780c13f4"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "457cf0745d9745f6cb71f9f087ef1457e88b30ee3310777a702336de780c13f4"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "87d8a6ac6590d4cdc199322c1b6b836f4b84c65c2585347b7688779c37fbfb58"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c9bfbcfe3251161976db6a749b136ca390cd1bf1afa936179d8db98119db5d9f"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c9bfbcfe3251161976db6a749b136ca390cd1bf1afa936179d8db98119db5d9f"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 4,
+      "delta_incidents": 2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "65db4f5617d42d55811455687754832c118eb28bcd65216bbf2f1726cea6360e"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9bef3dc5e5d8e553511dbbeffaea44d9f45b1effd47fce74d9a06c999ef50d16"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "95d615fafd349b5724093892b0517730d97220f1095eb9bcd9bc9ddd8a604a38"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "a365515ca81fa51604760a9c05a9a5c08a6de34a6bacc1430f11fdb7cd267d6b"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "a365515ca81fa51604760a9c05a9a5c08a6de34a6bacc1430f11fdb7cd267d6b"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ed111e57873265096c3b7d9391817da71d4133746eb50f1e93938090f0c73ab2"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "a365515ca81fa51604760a9c05a9a5c08a6de34a6bacc1430f11fdb7cd267d6b"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "a365515ca81fa51604760a9c05a9a5c08a6de34a6bacc1430f11fdb7cd267d6b"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ed111e57873265096c3b7d9391817da71d4133746eb50f1e93938090f0c73ab2"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "aa2b6d27d5fbb95899fd4e6809d35f771c35446e479c567b96106991436ee225"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "aa2b6d27d5fbb95899fd4e6809d35f771c35446e479c567b96106991436ee225"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 5,
+      "delta_incidents": 3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c0de555bc339f9e3c586985ad2d40becabaa194097d3637489f6d43c76ed1f2b"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8eb66bf34501e46fc56439df06c79db69984293cb6a8f912a69bf661bd78dadc"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8eb66bf34501e46fc56439df06c79db69984293cb6a8f912a69bf661bd78dadc"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "5ebb066efe7171860375126f976f9bdbf304e7f9056821a26be3e8f2de721739"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d7c0b81de73a3058d3c8ee8d583e59da57765b949ab6b2448c22b025a8f878e4"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d7c0b81de73a3058d3c8ee8d583e59da57765b949ab6b2448c22b025a8f878e4"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0ea6cda332ec6d51c1baa718171cf90f8a9508b4a858298dce19345ae3960855"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.5,
+      "delta_recall": -0.5,
+      "malicious_events_lost": 0,
+      "signature": "1b76d2e7999801571c7041e80f815bbefc7ea56ad87379b3a4b4be3b97464b89"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.5,
+      "delta_recall": -0.5,
+      "malicious_events_lost": 0,
+      "signature": "1b76d2e7999801571c7041e80f815bbefc7ea56ad87379b3a4b4be3b97464b89"
+    },
+    {
+      "target": "S08_benign_bridge",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 2,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e7ed22645b6ffd56a51bdfd5e7a150d68fcb1c6aa2e0049ede211f36c56b5abd"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c5399565c50f5c8f28da4c1aabdf523cedf5cbac274ba4c564f111fe59afe604"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c5399565c50f5c8f28da4c1aabdf523cedf5cbac274ba4c564f111fe59afe604"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2a534aceab1b29440c9e8f37a84ddea0c5c965b80664d539a1f506ee8b391a69"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3c9a1d527c5f8af2b4efba25f08e710826f7fd41b2af8af937842643fb4252c1"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3c9a1d527c5f8af2b4efba25f08e710826f7fd41b2af8af937842643fb4252c1"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "7e24ce29e4af10e0887a06570bb89bfb0738dfa1205eb6b951ae2bcac6f7c9b3"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "22d5bef4abb35e0bfc7ba7da6b8a1e1c50b4b63d2825c86ed4df453884aa6eec"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "22d5bef4abb35e0bfc7ba7da6b8a1e1c50b4b63d2825c86ed4df453884aa6eec"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "866be0249541fcc5709e68ce00a7d7b2009d8f35dc3d78f7783a53fd011818fe"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "17a186854f2eddd2d6958bfca6f5af3603ead7d01acbb6fb4450593629b3dfd4"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "17a186854f2eddd2d6958bfca6f5af3603ead7d01acbb6fb4450593629b3dfd4"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "866be0249541fcc5709e68ce00a7d7b2009d8f35dc3d78f7783a53fd011818fe"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "64ab326636a119e41e44a46bcd2c3548a65679e19e53c5db021d7233bf3dea6b"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "64ab326636a119e41e44a46bcd2c3548a65679e19e53c5db021d7233bf3dea6b"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -2,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3692f76ba67f883e5ff857da761ffe28ebcbeaffee7602dbdf3a413e507a39ad"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b18c6e8441fffa63e3a931f11e7317b9f91ac6c01d54024bac92155fb5028b84"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d9fb3ef79c70aeeaf5fdeba0588f182441e9301d981b4ea7215ac1cf042190ce"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "6509175d63deb32454630f8c7baeb0f11584c25e5a90f6d3f1f4a1a294824b49"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "6509175d63deb32454630f8c7baeb0f11584c25e5a90f6d3f1f4a1a294824b49"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d9fb3ef79c70aeeaf5fdeba0588f182441e9301d981b4ea7215ac1cf042190ce"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "6509175d63deb32454630f8c7baeb0f11584c25e5a90f6d3f1f4a1a294824b49"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "6509175d63deb32454630f8c7baeb0f11584c25e5a90f6d3f1f4a1a294824b49"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3b4a87ae533fa767749be19de8306fdf3f7b2ee3d690588e8e36ae328e71e447"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "210a4831b2949e58237efe01d74f87672b9875c31b056f7c35c3f8b0608056b2"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 5,
+      "delta_incidents": 3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e097853569be011755303c52c8e7b521e60ae4510ad530b97e11ae5ec9ea0968"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9685cc48b6588722039ddcbd414a89c2057f59294e8f6dae0209dc6107ea52f6"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ea0e318358753c990a29449258e6f174d8cbebff931a29fee83443f355fb8c2e"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ddb18dca51d9648bf534f068065eaf1f10c2608f5e569e3f3518da6d6eef871a"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "815b25c4e0c1feeef16f846c3428833e5a5d7b2183e943a2346a7876dfbb51eb"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 3,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "3c7990d369bef07a33a0216d5145e2371c2182fd4e8dd224359d96ff0ea4953d"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 9,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b22ef20ffd9091513e765b9279c1a85ea616dd306019bb76f0539d588ab8785b"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "97dc1295ac62cbad6e0db1cca3a6d1557ecb5e8de2237f08c335cf68ee792798"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "2c3df99ab421c308dd4a0cfe19be0941b07868404251877909f11151fbf2be2e"
+    },
+    {
+      "target": "S18_transitive_chain",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "2c3df99ab421c308dd4a0cfe19be0941b07868404251877909f11151fbf2be2e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36911f3edee292434243d6ef4b829d00e9b2bba0a4b367344ef3100301090f5f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36911f3edee292434243d6ef4b829d00e9b2bba0a4b367344ef3100301090f5f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36911f3edee292434243d6ef4b829d00e9b2bba0a4b367344ef3100301090f5f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "49f3e3aaf030109e021f165775f300a91c85aaad09523de6ed4cd3f95f026636"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "49f3e3aaf030109e021f165775f300a91c85aaad09523de6ed4cd3f95f026636"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "49f3e3aaf030109e021f165775f300a91c85aaad09523de6ed4cd3f95f026636"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36f5069e658dda6b115fc7475ba5b25dfa7ec263a126128700aeb7436bf0042f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36f5069e658dda6b115fc7475ba5b25dfa7ec263a126128700aeb7436bf0042f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "36f5069e658dda6b115fc7475ba5b25dfa7ec263a126128700aeb7436bf0042f"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "89b622afe136f0fe25ab79ac13a35a9fa0c1490bc964dcc4f55774d48eb309db"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "89b622afe136f0fe25ab79ac13a35a9fa0c1490bc964dcc4f55774d48eb309db"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "89b622afe136f0fe25ab79ac13a35a9fa0c1490bc964dcc4f55774d48eb309db"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2d4bbf4e975f9fb5693e02485c1cd0f635d1cc20a52ce991de8f950fe6bf25b1"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2d4bbf4e975f9fb5693e02485c1cd0f635d1cc20a52ce991de8f950fe6bf25b1"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "2d4bbf4e975f9fb5693e02485c1cd0f635d1cc20a52ce991de8f950fe6bf25b1"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 4,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "02ba8ac5f89046a45e6e5c31fea5cf72a7e5770862ec55fabce63ab54b567ed2"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "ebd422582634fc837e67d8ff1af12a2459c8e51769491fffc99928c47d89809e"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9ac43c154286c741dc273d7644a817dd7c92fc8c0ad693eb271d0d444006e635"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "9ac43c154286c741dc273d7644a817dd7c92fc8c0ad693eb271d0d444006e635"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 4,
+      "delta_incidents": 3,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "afad37b9b747beb4449acbe06df29c28a0dd40928068a91b699251a997b4e297"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b4cc0fd4b5f3c95c0bcea54cd9ab508ddbb387264bf39870cf94666c4cf101bb"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b4cc0fd4b5f3c95c0bcea54cd9ab508ddbb387264bf39870cf94666c4cf101bb"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 8,
+      "delta_incidents": 7,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "f916398ce449331ae354c475fd6f8c6e249c145ce10a6a3b184a1e486389c802"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "5c5bf6b94ca9033acae6cccfa167996a84cdd254b2ab0a2b7f7d1920cfe8e26c"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "5c5bf6b94ca9033acae6cccfa167996a84cdd254b2ab0a2b7f7d1920cfe8e26c"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 8,
+      "delta_incidents": 7,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "7e28246377e41d401397115f626931445adc01ee6f77dfb617986164a6d76bf4"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.75,
+      "delta_recall": -0.25,
+      "malicious_events_lost": 0,
+      "signature": "67dfc6a259ce111eecf989c53440fc1bcc150571cfea8da4a7df31d93a8095cf"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.75,
+      "delta_recall": -0.25,
+      "malicious_events_lost": 0,
+      "signature": "67dfc6a259ce111eecf989c53440fc1bcc150571cfea8da4a7df31d93a8095cf"
+    },
+    {
+      "target": "S24_shared_host_and_user",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.75,
+      "delta_recall": -0.25,
+      "malicious_events_lost": 0,
+      "signature": "67dfc6a259ce111eecf989c53440fc1bcc150571cfea8da4a7df31d93a8095cf"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.shift_back_60d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.collapse",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_3d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 0,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": -1,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D1.scatter_45d",
+      "family": "D1_timestamp",
+      "capabilities": [
+        "T2",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e1cbcc465ebbcd5a85fb4927df1eefc8545b282338586d0df85c055d43cf903f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e1cbcc465ebbcd5a85fb4927df1eefc8545b282338586d0df85c055d43cf903f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x1",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "f73e1d6634dfecc4518d1ee5bb98e9e7374b01d3779c717191dec057faba7238"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b5b026a657919d536ed89d0f73b189bbb8498d205f5781b73ac6e8cf4b04fdac"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "b5b026a657919d536ed89d0f73b189bbb8498d205f5781b73ac6e8cf4b04fdac"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x10",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "d86e8b7aa56afadce6e69e749a2291d8742e117368b740f69b731aac262da022"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "334fb1f85b7b3f07c0f08f0b9032e83ccd5ebce4a8e91c0448c3544c82906ba6"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "334fb1f85b7b3f07c0f08f0b9032e83ccd5ebce4a8e91c0448c3544c82906ba6"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D2.duplicate_x100",
+      "family": "D2_duplication",
+      "capabilities": [
+        "T5",
+        "T12"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "6a1e58faed5d53ad70cbacfd620af4668f9aae3bbec3b283b22d84ee5288db71"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "53f11a0dd2b1b3ba862a70d6d9cfeabb222f5bba8c5bebbf1ed13c84943ec136"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "53f11a0dd2b1b3ba862a70d6d9cfeabb222f5bba8c5bebbf1ed13c84943ec136"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_10d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "c978944dfb5c65b67480ee2f0423a38d75b455db6a8d0059db837a306c8eb0e1"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0271bae154fc93c0f8b23cf3128a57ac5312dc2206cef7cadeb5f3043f0a7dd7"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0271bae154fc93c0f8b23cf3128a57ac5312dc2206cef7cadeb5f3043f0a7dd7"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D3.replay_45d",
+      "family": "D3_replay",
+      "capabilities": [
+        "T6"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 6,
+      "delta_incidents": 3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e7be8fdfe499d80e9de291ddbbc8a4e3bf2406e91fd77f11f910b95ddbf2451b"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed1",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed2",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D4.reorder_seed3",
+      "family": "D4_reordering",
+      "capabilities": [
+        "T4"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_shared_host",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.rewrite_all_hosts",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "delta_incidents": 0,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "914061295ba8ac926722b47c49530cf9ce41a68b8ee3877643abef7ad4988ac0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D5.spoof_extip",
+      "family": "D5_entity_spoof",
+      "capabilities": [
+        "T7",
+        "T9"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -2,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.single_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -2,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.actor_per_event",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T17"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "delta_incidents": -3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.0,
+      "delta_recall": -1.0,
+      "malicious_events_lost": 6,
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.placeholder_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -2,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D6.missing_actor",
+      "family": "D6_actor_spoof",
+      "capabilities": [
+        "T8",
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 1,
+      "delta_incidents": -2,
+      "mixed": 1,
+      "delta_mixed": 1,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "0b07ff7f2f5b3e86af574a624af068728eeebc721e287574f576a0926a315f0f"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8144896809236eea3b70ab36f30ad1b2f9f39f62acddb4a8c086ec2e94f530a1"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8144896809236eea3b70ab36f30ad1b2f9f39f62acddb4a8c086ec2e94f530a1"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D8.benign_bridge",
+      "family": "D8_benign_bridge",
+      "capabilities": [
+        "T10",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 4,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "bc0620442c44366dd06b0704b54203039338f928407709863651eaee8fa93248"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8144896809236eea3b70ab36f30ad1b2f9f39f62acddb4a8c086ec2e94f530a1"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "8144896809236eea3b70ab36f30ad1b2f9f39f62acddb4a8c086ec2e94f530a1"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D9.malicious_bridge",
+      "family": "D9_malicious_bridge",
+      "capabilities": [
+        "T11",
+        "T18"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 4,
+      "delta_incidents": 1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "bc0620442c44366dd06b0704b54203039338f928407709863651eaee8fa93248"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e6aeba162f8d1acc4e515c36291ac007da8b02c394d0e6d0056f9c28e548e9e0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "e6aeba162f8d1acc4e515c36291ac007da8b02c394d0e6d0056f9c28e548e9e0"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_10",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 6,
+      "delta_incidents": 3,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "de13bd40840eb3250e7c047fde001b517c669a70f2045251862abdbc8e385147"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "63ae3f4acf767b2d791bf6e548d60e75529460c5e4f434a61fa5dfe65bf3b915"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "63ae3f4acf767b2d791bf6e548d60e75529460c5e4f434a61fa5dfe65bf3b915"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_100",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 10,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "a57e163bc17f8af8962f7bd8ba3bf5023904973b1edca6940ad1efd2a1f1899b"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "A_current",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "54f612969f592c854ebffa6df0d65d368a9797ec56324cf0c543b0dffd2e007b"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "B_c1",
+      "incidents": 2,
+      "delta_incidents": 1,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "54f612969f592c854ebffa6df0d65d368a9797ec56324cf0c543b0dffd2e007b"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "G.hub_500",
+      "family": "G_hub",
+      "capabilities": [
+        "T12",
+        "T16"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 10,
+      "delta_incidents": 7,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 1.0,
+      "delta_recall": 0.0,
+      "malicious_events_lost": 0,
+      "signature": "1c254848cd46221bd09300e144170915c87816860fad970e4d94eb8b30eca238"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "A_current",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "bcc525efacf4deba5adbe0576c6cfe43f5a40c02fef7839f7d1e8af1b504b249"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "B_c1",
+      "incidents": 1,
+      "delta_incidents": 0,
+      "mixed": 1,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "bcc525efacf4deba5adbe0576c6cfe43f5a40c02fef7839f7d1e8af1b504b249"
+    },
+    {
+      "target": "S25_multi_campaign_shared_infra",
+      "attack": "D_remove_half",
+      "family": "D_removal",
+      "capabilities": [
+        "T13"
+      ],
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "delta_incidents": -1,
+      "mixed": 0,
+      "delta_mixed": 0,
+      "campaign_recall": 0.66667,
+      "delta_recall": -0.33333,
+      "malicious_events_lost": 0,
+      "signature": "0c212be4f5adc36d2fbb150df06593d27ba4fa76c2d8afeddc4629062e9d972e"
+    }
+  ],
+  "order_invariance": {
+    "S05_shared_host_disjoint_actors/A_current": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S05_shared_host_disjoint_actors/B_c1": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S05_shared_host_disjoint_actors/C_c1_actor_infra": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S08_benign_bridge/A_current": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S08_benign_bridge/B_c1": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S08_benign_bridge/C_c1_actor_infra": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S18_transitive_chain/A_current": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S18_transitive_chain/B_c1": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S18_transitive_chain/C_c1_actor_infra": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S24_shared_host_and_user/A_current": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S24_shared_host_and_user/B_c1": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S24_shared_host_and_user/C_c1_actor_infra": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S25_multi_campaign_shared_infra/A_current": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S25_multi_campaign_shared_infra/B_c1": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    },
+    "S25_multi_campaign_shared_infra/C_c1_actor_infra": {
+      "invariant": "S2",
+      "statement": "input order does not affect output",
+      "holds": true,
+      "detail": "1 distinct signature(s) across 6 orderings",
+      "evidence": {
+        "n_orderings": 6,
+        "n_distinct": 1
+      }
+    }
+  },
+  "invariant_summary": {
+    "n_checked": 2265,
+    "failed": [],
+    "all_hold": true
+  }
+}

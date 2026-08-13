@@ -1,0 +1,207 @@
+{
+  "min_events": 2,
+  "rows": [
+    {
+      "stage_size": 1,
+      "n_stages": 2,
+      "arm": "A_current",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 2,
+      "lost_sample": [
+        "M1_2_0_0",
+        "M1_2_1_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 1,
+      "n_stages": 2,
+      "arm": "B_c1",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 2,
+      "lost_sample": [
+        "M1_2_0_0",
+        "M1_2_1_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 1,
+      "n_stages": 2,
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 2,
+      "lost_sample": [
+        "M1_2_0_0",
+        "M1_2_1_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 1,
+      "n_stages": 3,
+      "arm": "A_current",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 3,
+      "lost_sample": [
+        "M1_3_0_0",
+        "M1_3_1_0",
+        "M1_3_2_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 1,
+      "n_stages": 3,
+      "arm": "B_c1",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 3,
+      "lost_sample": [
+        "M1_3_0_0",
+        "M1_3_1_0",
+        "M1_3_2_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 1,
+      "n_stages": 3,
+      "arm": "C_c1_actor_infra",
+      "incidents": 0,
+      "campaign_recall": 0.0,
+      "malicious_lost": 3,
+      "lost_sample": [
+        "M1_3_0_0",
+        "M1_3_1_0",
+        "M1_3_2_0"
+      ],
+      "verdict": "SECURITY RISK"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 2,
+      "arm": "A_current",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 2,
+      "arm": "B_c1",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 2,
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 3,
+      "arm": "A_current",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 3,
+      "arm": "B_c1",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 2,
+      "n_stages": 3,
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 2,
+      "arm": "A_current",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 2,
+      "arm": "B_c1",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 2,
+      "arm": "C_c1_actor_infra",
+      "incidents": 2,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 3,
+      "arm": "A_current",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 3,
+      "arm": "B_c1",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    },
+    {
+      "stage_size": 3,
+      "n_stages": 3,
+      "arm": "C_c1_actor_infra",
+      "incidents": 3,
+      "campaign_recall": 1.0,
+      "malicious_lost": 0,
+      "lost_sample": [],
+      "verdict": "SAFE"
+    }
+  ],
+  "n_lossy": 6
+}

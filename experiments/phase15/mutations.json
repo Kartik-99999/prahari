@@ -1,0 +1,59 @@
+{
+  "mutations": [
+    {
+      "mutation": "assembly returns a different grouping per run",
+      "invariant": "S2",
+      "detected": true,
+      "detail": "2 distinct signature(s) across 3 orderings"
+    },
+    {
+      "mutation": "assembly is deterministic (control)",
+      "invariant": "S2",
+      "detected": false,
+      "detail": "1 distinct signature(s) across 3 orderings"
+    },
+    {
+      "mutation": "validator silently accepts a malformed field",
+      "invariant": "S3",
+      "detected": true,
+      "detail": "silently accepted: ['bad']"
+    },
+    {
+      "mutation": "an incident spans 400 days under a C1 arm",
+      "invariant": "S5",
+      "detected": true,
+      "detail": "1 incident(s) exceed MAX_SPAN under a C1 arm"
+    },
+    {
+      "mutation": "assembler emits an event id that is not in the corpus",
+      "invariant": "S6",
+      "detected": true,
+      "detail": "1 invented: ['__INVENTED__']"
+    },
+    {
+      "mutation": "assembly mutates a timestamp",
+      "invariant": "S8",
+      "detected": true,
+      "detail": "assembly mutated: ['timestamps']"
+    },
+    {
+      "mutation": "an incident carries no source events",
+      "invariant": "S9",
+      "detected": true,
+      "detail": "untraceable incidents: ['INC-001', 'INC-002']"
+    },
+    {
+      "mutation": "resource sampling produced nothing",
+      "invariant": "S11",
+      "detected": true,
+      "detail": "resource growth not measured"
+    },
+    {
+      "mutation": "E-ACTOR-INFRA limitation deleted from documentation",
+      "invariant": "S12",
+      "detected": true,
+      "detail": "limitation no longer documented anywhere"
+    }
+  ],
+  "missed": 0
+}

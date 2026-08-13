@@ -1,0 +1,141 @@
+{
+  "samples": [
+    {
+      "events": 1000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 0.2892,
+      "peak_memory_mb": 11.468,
+      "edges": 9500,
+      "suppressed_edges": 0,
+      "op2_components": 50,
+      "incidents": 50,
+      "events_per_sec": 3458.3,
+      "edges_per_event": 9.5,
+      "exceeded_timeout": false,
+      "n_hosts": 50
+    },
+    {
+      "events": 1000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 2.8531,
+      "peak_memory_mb": 120.083,
+      "edges": 99500,
+      "suppressed_edges": 0,
+      "op2_components": 5,
+      "incidents": 5,
+      "events_per_sec": 350.5,
+      "edges_per_event": 99.5,
+      "exceeded_timeout": false,
+      "n_hosts": 5
+    },
+    {
+      "events": 5000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 7.5844,
+      "peak_memory_mb": 295.791,
+      "edges": 247500,
+      "suppressed_edges": 0,
+      "op2_components": 50,
+      "incidents": 50,
+      "events_per_sec": 659.2,
+      "edges_per_event": 49.5,
+      "exceeded_timeout": false,
+      "n_hosts": 50
+    },
+    {
+      "events": 5000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 80.8256,
+      "peak_memory_mb": 2880.177,
+      "edges": 2497500,
+      "suppressed_edges": 0,
+      "op2_components": 5,
+      "incidents": 5,
+      "events_per_sec": 61.9,
+      "edges_per_event": 499.5,
+      "exceeded_timeout": false,
+      "n_hosts": 5
+    },
+    {
+      "events": 10000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 31.2558,
+      "peak_memory_mb": 1181.147,
+      "edges": 995000,
+      "suppressed_edges": 0,
+      "op2_components": 50,
+      "incidents": 50,
+      "events_per_sec": 319.9,
+      "edges_per_event": 99.5,
+      "exceeded_timeout": false,
+      "n_hosts": 50
+    },
+    {
+      "events": 10000,
+      "arm": "B_c1",
+      "completed": true,
+      "runtime_s": 172.1642,
+      "peak_memory_mb": 5760.416,
+      "edges": 4995000,
+      "suppressed_edges": 0,
+      "op2_components": 10,
+      "incidents": 10,
+      "events_per_sec": 58.1,
+      "edges_per_event": 499.5,
+      "exceeded_timeout": true,
+      "n_hosts": 10
+    },
+    {
+      "events": 100000,
+      "completed": false,
+      "status": "PERFORMANCE_TEST_UNAVAILABLE",
+      "reason": "not attempted in this environment; recorded rather than extrapolated"
+    },
+    {
+      "events": 1000000,
+      "completed": false,
+      "status": "PERFORMANCE_TEST_UNAVAILABLE",
+      "reason": "not attempted in this environment; recorded rather than extrapolated"
+    }
+  ],
+  "growth": {
+    "exponent": 1.887,
+    "interpretation": "edges grow roughly quadratically in events",
+    "fitted_over": [
+      1000,
+      1000,
+      5000,
+      5000,
+      10000,
+      10000
+    ],
+    "caveat": "measured on the sizes actually executed here; not an asymptotic or production-capacity claim"
+  },
+  "tested_maximum": {
+    "max_events_completed": 10000,
+    "sizes_completed": [
+      1000,
+      5000,
+      10000
+    ],
+    "sizes_unavailable": [
+      100000,
+      1000000
+    ],
+    "statement": "this is the largest size EXECUTED in this environment; no production scalability is claimed from it"
+  },
+  "S11": {
+    "invariant": "S11",
+    "statement": "resource growth is measurable",
+    "holds": true,
+    "detail": "6 resource sample(s) recorded",
+    "evidence": {
+      "n_samples": 6
+    }
+  }
+}

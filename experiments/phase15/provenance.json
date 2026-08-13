@@ -1,0 +1,1041 @@
+{
+  "S05_shared_host_disjoint_actors/A_current": {
+    "manifest": {
+      "corpus_id": "S05_shared_host_disjoint_actors",
+      "arm": "A_current",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S05_shared_host_disjoint_actors-E000",
+            "S05_shared_host_disjoint_actors-E001",
+            "S05_shared_host_disjoint_actors-E002",
+            "S05_shared_host_disjoint_actors-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.1667,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob"
+          ],
+          "source_actors": [
+            "alice",
+            "bob"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "A_current",
+            "stage1_rule": "current",
+            "stage2_contract": "unbounded_transitive_closure",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 3,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S05_shared_host_disjoint_actors/B_c1": {
+    "manifest": {
+      "corpus_id": "S05_shared_host_disjoint_actors",
+      "arm": "B_c1",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S05_shared_host_disjoint_actors-E000",
+            "S05_shared_host_disjoint_actors-E001",
+            "S05_shared_host_disjoint_actors-E002",
+            "S05_shared_host_disjoint_actors-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.1667,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob"
+          ],
+          "source_actors": [
+            "alice",
+            "bob"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 3,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S05_shared_host_disjoint_actors/C_c1_actor_infra": {
+    "manifest": {
+      "corpus_id": "S05_shared_host_disjoint_actors",
+      "arm": "C_c1_actor_infra",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S05_shared_host_disjoint_actors-E000",
+            "S05_shared_host_disjoint_actors-E001"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-002",
+          "source_events": [
+            "S05_shared_host_disjoint_actors-E002",
+            "S05_shared_host_disjoint_actors-E003"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T03:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:bob"
+          ],
+          "source_actors": [
+            "bob"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 2,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 2,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 2,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S08_benign_bridge/A_current": {
+    "manifest": {
+      "corpus_id": "S08_benign_bridge",
+      "arm": "A_current",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S08_benign_bridge-E000",
+            "S08_benign_bridge-E001",
+            "S08_benign_bridge-E002",
+            "S08_benign_bridge-E003",
+            "S08_benign_bridge-E004"
+          ],
+          "n_events": 5,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-03T01:00:00",
+          "span_days": 2.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob",
+            "user:mallory"
+          ],
+          "source_actors": [
+            "alice",
+            "bob",
+            "mallory"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "A_current",
+            "stage1_rule": "current",
+            "stage2_contract": "unbounded_transitive_closure",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 5,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S08_benign_bridge/B_c1": {
+    "manifest": {
+      "corpus_id": "S08_benign_bridge",
+      "arm": "B_c1",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S08_benign_bridge-E000",
+            "S08_benign_bridge-E001",
+            "S08_benign_bridge-E002",
+            "S08_benign_bridge-E003",
+            "S08_benign_bridge-E004"
+          ],
+          "n_events": 5,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-03T01:00:00",
+          "span_days": 2.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob",
+            "user:mallory"
+          ],
+          "source_actors": [
+            "alice",
+            "bob",
+            "mallory"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 5,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S08_benign_bridge/C_c1_actor_infra": {
+    "manifest": {
+      "corpus_id": "S08_benign_bridge",
+      "arm": "C_c1_actor_infra",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S08_benign_bridge-E000",
+            "S08_benign_bridge-E001"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-002",
+          "source_events": [
+            "S08_benign_bridge-E003",
+            "S08_benign_bridge-E004"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-03T00:00:00",
+          "last_seen": "2026-01-03T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:bob"
+          ],
+          "source_actors": [
+            "bob"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 2,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 2,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 2,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S18_transitive_chain/A_current": {
+    "manifest": {
+      "corpus_id": "S18_transitive_chain",
+      "arm": "A_current",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S18_transitive_chain-E000",
+            "S18_transitive_chain-E001",
+            "S18_transitive_chain-E002",
+            "S18_transitive_chain-E003",
+            "S18_transitive_chain-E004",
+            "S18_transitive_chain-E005"
+          ],
+          "n_events": 6,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-02-06T01:00:00",
+          "span_days": 36.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "A_current",
+            "stage1_rule": "current",
+            "stage2_contract": "unbounded_transitive_closure",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 11,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S18_transitive_chain/B_c1": {
+    "manifest": {
+      "corpus_id": "S18_transitive_chain",
+      "arm": "B_c1",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S18_transitive_chain-E000",
+            "S18_transitive_chain-E001",
+            "S18_transitive_chain-E002",
+            "S18_transitive_chain-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-19T01:00:00",
+          "span_days": 18.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-002",
+          "source_events": [
+            "S18_transitive_chain-E004",
+            "S18_transitive_chain-E005"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-02-06T00:00:00",
+          "last_seen": "2026-02-06T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 11,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 2,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 2,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S18_transitive_chain/C_c1_actor_infra": {
+    "manifest": {
+      "corpus_id": "S18_transitive_chain",
+      "arm": "C_c1_actor_infra",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S18_transitive_chain-E000",
+            "S18_transitive_chain-E001",
+            "S18_transitive_chain-E002",
+            "S18_transitive_chain-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-19T01:00:00",
+          "span_days": 18.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-002",
+          "source_events": [
+            "S18_transitive_chain-E004",
+            "S18_transitive_chain-E005"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-02-06T00:00:00",
+          "last_seen": "2026-02-06T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 11,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 2,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 2,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S24_shared_host_and_user/A_current": {
+    "manifest": {
+      "corpus_id": "S24_shared_host_and_user",
+      "arm": "A_current",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S24_shared_host_and_user-E000",
+            "S24_shared_host_and_user-E001",
+            "S24_shared_host_and_user-E002",
+            "S24_shared_host_and_user-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.1667,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "A_current",
+            "stage1_rule": "current",
+            "stage2_contract": "unbounded_transitive_closure",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 6,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S24_shared_host_and_user/B_c1": {
+    "manifest": {
+      "corpus_id": "S24_shared_host_and_user",
+      "arm": "B_c1",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S24_shared_host_and_user-E000",
+            "S24_shared_host_and_user-E001",
+            "S24_shared_host_and_user-E002",
+            "S24_shared_host_and_user-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.1667,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 6,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S24_shared_host_and_user/C_c1_actor_infra": {
+    "manifest": {
+      "corpus_id": "S24_shared_host_and_user",
+      "arm": "C_c1_actor_infra",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S24_shared_host_and_user-E000",
+            "S24_shared_host_and_user-E001",
+            "S24_shared_host_and_user-E002",
+            "S24_shared_host_and_user-E003"
+          ],
+          "n_events": 4,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T04:00:00",
+          "span_days": 0.1667,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 6,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S25_multi_campaign_shared_infra/A_current": {
+    "manifest": {
+      "corpus_id": "S25_multi_campaign_shared_infra",
+      "arm": "A_current",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S25_multi_campaign_shared_infra-E000",
+            "S25_multi_campaign_shared_infra-E001",
+            "S25_multi_campaign_shared_infra-E002",
+            "S25_multi_campaign_shared_infra-E003",
+            "S25_multi_campaign_shared_infra-E004",
+            "S25_multi_campaign_shared_infra-E005"
+          ],
+          "n_events": 6,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T13:00:00",
+          "span_days": 0.5417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob",
+            "user:carol"
+          ],
+          "source_actors": [
+            "alice",
+            "bob",
+            "carol"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "A_current",
+            "stage1_rule": "current",
+            "stage2_contract": "unbounded_transitive_closure",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 6,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S25_multi_campaign_shared_infra/B_c1": {
+    "manifest": {
+      "corpus_id": "S25_multi_campaign_shared_infra",
+      "arm": "B_c1",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S25_multi_campaign_shared_infra-E000",
+            "S25_multi_campaign_shared_infra-E001",
+            "S25_multi_campaign_shared_infra-E002",
+            "S25_multi_campaign_shared_infra-E003",
+            "S25_multi_campaign_shared_infra-E004",
+            "S25_multi_campaign_shared_infra-E005"
+          ],
+          "n_events": 6,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T13:00:00",
+          "span_days": 0.5417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice",
+            "user:bob",
+            "user:carol"
+          ],
+          "source_actors": [
+            "alice",
+            "bob",
+            "carol"
+          ],
+          "actor_state": "CONFLICTING",
+          "assembly_policy": {
+            "arm": "B_c1",
+            "stage1_rule": "current",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": false
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 6,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 1,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 1,
+        "n_untraceable": 0
+      }
+    }
+  },
+  "S25_multi_campaign_shared_infra/C_c1_actor_infra": {
+    "manifest": {
+      "corpus_id": "S25_multi_campaign_shared_infra",
+      "arm": "C_c1_actor_infra",
+      "incidents": [
+        {
+          "incident_id": "INC-001",
+          "source_events": [
+            "S25_multi_campaign_shared_infra-E000",
+            "S25_multi_campaign_shared_infra-E001"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T00:00:00",
+          "last_seen": "2026-01-01T01:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:alice"
+          ],
+          "source_actors": [
+            "alice"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-002",
+          "source_events": [
+            "S25_multi_campaign_shared_infra-E002",
+            "S25_multi_campaign_shared_infra-E003"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T06:00:00",
+          "last_seen": "2026-01-01T07:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:bob"
+          ],
+          "source_actors": [
+            "bob"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        },
+        {
+          "incident_id": "INC-003",
+          "source_events": [
+            "S25_multi_campaign_shared_infra-E004",
+            "S25_multi_campaign_shared_infra-E005"
+          ],
+          "n_events": 2,
+          "first_seen": "2026-01-01T12:00:00",
+          "last_seen": "2026-01-01T13:00:00",
+          "span_days": 0.0417,
+          "source_entities": [
+            "host:SRV",
+            "user:carol"
+          ],
+          "source_actors": [
+            "carol"
+          ],
+          "actor_state": "KNOWN",
+          "assembly_policy": {
+            "arm": "C_c1_actor_infra",
+            "stage1_rule": "E-ACTOR-INFRA",
+            "stage2_contract": "C1_max_span",
+            "op3_guard": true
+          },
+          "assembly_version": "phase8-c1 + phase9-actor-infra (frozen)",
+          "code_revision": "7fa06bc51f94df5fa309d5a414af8232b84f0017"
+        }
+      ]
+    },
+    "audit": {
+      "n_accepted": 3,
+      "n_refused": 0,
+      "explanation_kind": "literal rule that fired; no ML explanation layer"
+    },
+    "traceability": {
+      "n_incidents": 3,
+      "untraceable": [],
+      "fully_traceable": true
+    },
+    "S9": {
+      "invariant": "S9",
+      "statement": "every incident is provenance-traceable",
+      "holds": true,
+      "detail": "every incident traceable to source events and policy",
+      "evidence": {
+        "n_incidents": 3,
+        "n_untraceable": 0
+      }
+    }
+  }
+}
