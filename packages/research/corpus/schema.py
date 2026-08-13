@@ -75,6 +75,11 @@ class SchemaViolation(ValueError):
     """The corpus contract was breached. Never downgraded to a warning."""
 
 
+def _finite(x: float) -> bool:
+    """True only for a real, finite number. NaN and +/-inf are not identities."""
+    return x == x and x not in (float("inf"), float("-inf"))
+
+
 def normalise_actor(value) -> tuple[str, str | None]:
     """Canonical actor normalisation -> (actor_status, actor_value).
 
@@ -84,7 +89,10 @@ def normalise_actor(value) -> tuple[str, str | None]:
     """
     if value is None:
         return ActorStatus.MISSING.value, None
-    if isinstance(value, float) and value != value:              # NaN
+    if isinstance(value, float) and not _finite(value):          # NaN, +/-inf
+        # A numeric error value must never be stringified into an identity:
+        # float("inf") would otherwise become an actor literally named "inf",
+        # a phantom principal that every actor-keyed rule would then trust.
         return ActorStatus.MISSING.value, None
     text = str(value).strip()
     if not text:
@@ -163,8 +171,10 @@ class IREvent:
     provenance: str = ""
 
     def __post_init__(self):
-        if not self.event_id:
-            raise SchemaViolation("event_id must be non-empty")
+        # non-empty AFTER strip: an id of spaces is not an identity, and
+        # accepting one lets two distinct events collide on a blank key.
+        if not str(self.event_id).strip():
+            raise SchemaViolation("event_id must be non-empty after strip")
         if not isinstance(self.timestamp, datetime):
             raise SchemaViolation(
                 f"{self.event_id}: timestamp must be a datetime, "
