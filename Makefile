@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report phase14-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report phase14-all phase15-declare phase15-attacks phase15-minevents phase15-malformed phase15-mutate phase15-resources phase15-provenance phase15-report phase15-all
 
 up:
 	docker compose up -d
@@ -671,3 +671,36 @@ phase14-report:
 	$(PYTHON) scripts/phase14_report.py
 
 phase14-all: phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report
+
+# --- SENTINEL Phase 15: adversarial security validation ----------------------
+# NOT a feature phase. No threshold is tuned: a parameter changed to make an
+# attack fail would be tuning against a test case. TIER_0_CONTROLLED.
+
+phase15-declare:
+	$(PYTHON) scripts/phase15_experiment.py declare
+
+# 25 attacks x 5 targets x 3 arms, with every security invariant evaluated.
+phase15-attacks:
+	$(PYTHON) scripts/phase15_experiment.py attacks
+
+# The MIN_EVENTS stranding attack — the primary security boundary.
+phase15-minevents:
+	$(PYTHON) scripts/phase15_experiment.py minevents
+
+phase15-malformed:
+	$(PYTHON) scripts/phase15_experiment.py malformed
+
+# Corrupt the implementation and confirm each invariant NOTICES.
+phase15-mutate:
+	$(PYTHON) scripts/phase15_experiment.py mutate
+
+phase15-resources:
+	$(PYTHON) scripts/phase15_experiment.py resources $(if $(MAX_EVENTS),--max-events $(MAX_EVENTS),)
+
+phase15-provenance:
+	$(PYTHON) scripts/phase15_experiment.py provenance
+
+phase15-report:
+	$(PYTHON) scripts/phase15_report.py
+
+phase15-all: phase15-declare phase15-attacks phase15-minevents phase15-malformed phase15-mutate phase15-resources phase15-provenance phase15-report
