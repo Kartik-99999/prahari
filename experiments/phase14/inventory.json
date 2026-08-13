@@ -1,0 +1,486 @@
+{
+  "assessments": {
+    "cicids2017.ddos": {
+      "candidate": {
+        "dataset_id": "cicids2017.ddos",
+        "source": "Canadian Institute for Cybersecurity",
+        "verification": "ACQUIRED_AND_VERIFIED",
+        "capability_status": "MEASURED",
+        "licence": "ATTRIBUTION",
+        "provenance": "MachineLearningCSV release; fingerprint locked in Phase 1",
+        "generator": "CIC testbed",
+        "acquisition": "local file, sha256 verified",
+        "capabilities": {
+          "timestamps": "UNAVAILABLE",
+          "entities": "UNAVAILABLE",
+          "actors": "UNAVAILABLE",
+          "campaign_labels": "UNAVAILABLE",
+          "incident_labels": "UNAVAILABLE",
+          "benign_context": "AVAILABLE",
+          "malicious_context": "AVAILABLE",
+          "multi_actor_campaigns": "UNAVAILABLE",
+          "shared_infrastructure": "UNAVAILABLE",
+          "independent_provenance": "AVAILABLE",
+          "annotation_provenance": "PARTIAL",
+          "licensing": "AVAILABLE",
+          "redistribution": "AVAILABLE"
+        },
+        "notes": "flow features only; header carries no time/source/user"
+      },
+      "independence": {
+        "independent": true,
+        "reason": "independent generator: CIC testbed"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'entities', 'campaign_labels']"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'entities', 'campaign_labels', 'actors', 'multi_actor_campaigns', 'shared_infrastructure']"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "cicids2017.portscan": {
+      "candidate": {
+        "dataset_id": "cicids2017.portscan",
+        "source": "Canadian Institute for Cybersecurity",
+        "verification": "ACQUIRED_AND_VERIFIED",
+        "capability_status": "MEASURED",
+        "licence": "ATTRIBUTION",
+        "provenance": "MachineLearningCSV release; fingerprint locked in Phase 1",
+        "generator": "CIC testbed",
+        "acquisition": "local file, sha256 verified",
+        "capabilities": {
+          "timestamps": "UNAVAILABLE",
+          "entities": "UNAVAILABLE",
+          "actors": "UNAVAILABLE",
+          "campaign_labels": "UNAVAILABLE",
+          "incident_labels": "UNAVAILABLE",
+          "benign_context": "AVAILABLE",
+          "malicious_context": "AVAILABLE",
+          "multi_actor_campaigns": "UNAVAILABLE",
+          "shared_infrastructure": "UNAVAILABLE",
+          "independent_provenance": "AVAILABLE",
+          "annotation_provenance": "PARTIAL",
+          "licensing": "AVAILABLE",
+          "redistribution": "AVAILABLE"
+        },
+        "notes": "flow features only; header carries no time/source/user"
+      },
+      "independence": {
+        "independent": true,
+        "reason": "independent generator: CIC testbed"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'entities', 'campaign_labels']"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'entities', 'campaign_labels', 'actors', 'multi_actor_campaigns', 'shared_infrastructure']"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "ton_iot.network": {
+      "candidate": {
+        "dataset_id": "ton_iot.network",
+        "source": "UNSW Canberra",
+        "verification": "ACQUIRED_AND_VERIFIED",
+        "capability_status": "MEASURED",
+        "licence": "RESEARCH_ONLY",
+        "provenance": "train_test_network.csv, sha256 verified",
+        "generator": "TON_IoT testbed",
+        "acquisition": "local file",
+        "capabilities": {
+          "timestamps": "UNAVAILABLE",
+          "entities": "AVAILABLE",
+          "actors": "UNAVAILABLE",
+          "campaign_labels": "UNAVAILABLE",
+          "incident_labels": "UNAVAILABLE",
+          "benign_context": "AVAILABLE",
+          "malicious_context": "AVAILABLE",
+          "multi_actor_campaigns": "UNAVAILABLE",
+          "shared_infrastructure": "UNKNOWN",
+          "independent_provenance": "AVAILABLE",
+          "annotation_provenance": "PARTIAL",
+          "licensing": "AVAILABLE",
+          "redistribution": "PARTIAL"
+        },
+        "notes": "src_ip/dst_ip present; no timestamp; http_user_agent is not an actor"
+      },
+      "independence": {
+        "independent": true,
+        "reason": "independent generator: TON_IoT testbed"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "campaign_labels"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'campaign_labels']"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "campaign_labels",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "missing required capabilities: ['timestamps', 'campaign_labels', 'actors', 'multi_actor_campaigns', 'shared_infrastructure']"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "hai.21_03": {
+      "candidate": {
+        "dataset_id": "hai.21_03",
+        "source": "HAI 21.03 HIL ICS testbed",
+        "verification": "ACQUIRED_AND_VERIFIED",
+        "capability_status": "MEASURED",
+        "licence": "OPEN",
+        "provenance": "train*/test*.csv.gz, sha256 verified",
+        "generator": "HAI HIL testbed",
+        "acquisition": "local files",
+        "capabilities": {
+          "timestamps": "AVAILABLE",
+          "entities": "UNAVAILABLE",
+          "actors": "UNAVAILABLE",
+          "campaign_labels": "UNAVAILABLE",
+          "incident_labels": "UNAVAILABLE",
+          "benign_context": "AVAILABLE",
+          "malicious_context": "AVAILABLE",
+          "multi_actor_campaigns": "UNAVAILABLE",
+          "shared_infrastructure": "UNAVAILABLE",
+          "independent_provenance": "AVAILABLE",
+          "annotation_provenance": "PARTIAL",
+          "licensing": "AVAILABLE",
+          "redistribution": "AVAILABLE"
+        },
+        "notes": "time + 80 sensor channels; NO entities of any kind"
+      },
+      "independence": {
+        "independent": true,
+        "reason": "independent generator: HAI HIL testbed"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "entities",
+          "campaign_labels"
+        ],
+        "reason": "missing required capabilities: ['entities', 'campaign_labels']"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "entities",
+          "campaign_labels",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "missing required capabilities: ['entities', 'campaign_labels', 'actors', 'multi_actor_campaigns', 'shared_infrastructure']"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "phase12.synthetic_ir": {
+      "candidate": {
+        "dataset_id": "phase12.synthetic_ir",
+        "source": "PRAHAR\u00cd SENTINEL Phase 12 generator",
+        "verification": "ACQUIRED_AND_VERIFIED",
+        "capability_status": "MEASURED",
+        "licence": "OPEN",
+        "provenance": "deterministically rendered in-repo",
+        "generator": "prahari phase12.synthetic generator",
+        "acquisition": "generated locally",
+        "capabilities": {
+          "timestamps": "AVAILABLE",
+          "entities": "AVAILABLE",
+          "actors": "AVAILABLE",
+          "campaign_labels": "AVAILABLE",
+          "incident_labels": "AVAILABLE",
+          "benign_context": "AVAILABLE",
+          "malicious_context": "AVAILABLE",
+          "multi_actor_campaigns": "AVAILABLE",
+          "shared_infrastructure": "AVAILABLE",
+          "independent_provenance": "UNAVAILABLE",
+          "annotation_provenance": "AVAILABLE",
+          "licensing": "AVAILABLE",
+          "redistribution": "AVAILABLE"
+        },
+        "notes": "TIER 0; satisfies every capability and is NOT independent"
+      },
+      "independence": {
+        "independent": false,
+        "reason": "produced by 'prahari phase12.synthetic generator', the system under test"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_READY",
+        "missing": []
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_READY",
+        "missing": []
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "EVALUABLE"
+    },
+    "purple_team_exercise_corpus": {
+      "candidate": {
+        "dataset_id": "purple_team_exercise_corpus",
+        "source": "generic class: purple-team exercise records",
+        "verification": "DOCUMENTED_NOT_ACQUIRED",
+        "capability_status": "UNVERIFIED_CLAIM_FROM_DOCUMENTATION",
+        "licence": "UNKNOWN",
+        "provenance": "no reproducible acquisition path from this environment",
+        "generator": "",
+        "acquisition": "NONE \u2014 not acquired",
+        "capabilities": {
+          "timestamps": "UNKNOWN",
+          "entities": "UNKNOWN",
+          "campaign_labels": "UNKNOWN",
+          "benign_context": "UNKNOWN",
+          "malicious_context": "UNKNOWN",
+          "actors": "UNKNOWN",
+          "multi_actor_campaigns": "UNKNOWN",
+          "shared_infrastructure": "UNKNOWN",
+          "independent_provenance": "UNKNOWN",
+          "annotation_provenance": "UNKNOWN",
+          "licensing": "UNKNOWN",
+          "incident_labels": "UNKNOWN",
+          "redistribution": "UNKNOWN"
+        },
+        "notes": "would carry authenticated principals and exercise-derived campaign annotation at GOLD confidence. Recorded as a research LEAD; contributes no capability flag and supports no claim."
+      },
+      "independence": {
+        "independent": false,
+        "reason": "generator provenance not documented; independence cannot be asserted (absence of evidence is not evidence of absence)"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context"
+        ],
+        "reason": "purple_team_exercise_corpus is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "purple_team_exercise_corpus is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "cyber_range_capture": {
+      "candidate": {
+        "dataset_id": "cyber_range_capture",
+        "source": "generic class: cyber-range capture with ground truth",
+        "verification": "DOCUMENTED_NOT_ACQUIRED",
+        "capability_status": "UNVERIFIED_CLAIM_FROM_DOCUMENTATION",
+        "licence": "UNKNOWN",
+        "provenance": "no reproducible acquisition path from this environment",
+        "generator": "",
+        "acquisition": "NONE \u2014 not acquired",
+        "capabilities": {
+          "timestamps": "UNKNOWN",
+          "entities": "UNKNOWN",
+          "campaign_labels": "UNKNOWN",
+          "benign_context": "UNKNOWN",
+          "malicious_context": "UNKNOWN",
+          "actors": "UNKNOWN",
+          "multi_actor_campaigns": "UNKNOWN",
+          "shared_infrastructure": "UNKNOWN",
+          "independent_provenance": "UNKNOWN",
+          "annotation_provenance": "UNKNOWN",
+          "licensing": "UNKNOWN",
+          "incident_labels": "UNKNOWN",
+          "redistribution": "UNKNOWN"
+        },
+        "notes": "would carry timestamps, entities and scenario-level campaign labels. Recorded as a research LEAD; contributes no capability flag and supports no claim."
+      },
+      "independence": {
+        "independent": false,
+        "reason": "generator provenance not documented; independence cannot be asserted (absence of evidence is not evidence of absence)"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context"
+        ],
+        "reason": "cyber_range_capture is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "cyber_range_capture is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    },
+    "operational_ir_corpus": {
+      "candidate": {
+        "dataset_id": "operational_ir_corpus",
+        "source": "generic class: operational incident-response records",
+        "verification": "DOCUMENTED_NOT_ACQUIRED",
+        "capability_status": "UNVERIFIED_CLAIM_FROM_DOCUMENTATION",
+        "licence": "UNKNOWN",
+        "provenance": "no reproducible acquisition path from this environment",
+        "generator": "",
+        "acquisition": "NONE \u2014 not acquired",
+        "capabilities": {
+          "timestamps": "UNKNOWN",
+          "entities": "UNKNOWN",
+          "campaign_labels": "UNKNOWN",
+          "benign_context": "UNKNOWN",
+          "malicious_context": "UNKNOWN",
+          "actors": "UNKNOWN",
+          "multi_actor_campaigns": "UNKNOWN",
+          "shared_infrastructure": "UNKNOWN",
+          "independent_provenance": "UNKNOWN",
+          "annotation_provenance": "UNKNOWN",
+          "licensing": "UNKNOWN",
+          "incident_labels": "UNKNOWN",
+          "redistribution": "UNKNOWN"
+        },
+        "notes": "the only class that could support TIER 3 operational validation. Recorded as a research LEAD; contributes no capability flag and supports no claim."
+      },
+      "independence": {
+        "independent": false,
+        "reason": "generator provenance not documented; independence cannot be asserted (absence of evidence is not evidence of absence)"
+      },
+      "track1_c1": {
+        "track": 1,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context"
+        ],
+        "reason": "operational_ir_corpus is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "track2_actor_infra": {
+        "track": 2,
+        "status": "ASSEMBLY_EVALUATION_BLOCKED",
+        "missing": [
+          "timestamps",
+          "entities",
+          "campaign_labels",
+          "benign_context",
+          "malicious_context",
+          "actors",
+          "multi_actor_campaigns",
+          "shared_infrastructure"
+        ],
+        "reason": "operational_ir_corpus is DOCUMENTED_NOT_ACQUIRED; a dataset that was never acquired cannot be evaluated, whatever its documentation claims"
+      },
+      "usable_for_external_validation": false,
+      "arm_C_status": "ASSEMBLY_EVALUATION_BLOCKED"
+    }
+  },
+  "verdict": {
+    "independent_incident_validation": "INDEPENDENT_INCIDENT_VALIDATION_UNAVAILABLE",
+    "datasets_usable_externally": [],
+    "track1_c1_ready": [
+      "phase12.synthetic_ir"
+    ],
+    "track2_actor_infra_ready": [
+      "phase12.synthetic_ir"
+    ],
+    "acquired_and_verified": [
+      "cicids2017.ddos",
+      "cicids2017.portscan",
+      "ton_iot.network",
+      "hai.21_03",
+      "phase12.synthetic_ir"
+    ],
+    "public_incident_corpus_status": "UNAVAILABLE",
+    "baseline_v2": "NOT_JUSTIFIED",
+    "note": "a DOCUMENTED_NOT_ACQUIRED candidate is a research lead, not evidence, and cannot move any claim status"
+  },
+  "failure_classes": {
+    "F1": "detector failure",
+    "F2": "event-selection failure",
+    "F3": "assembly failure",
+    "F4": "campaign-boundary failure",
+    "F5": "schema/entity incompatibility",
+    "F6": "calibration failure",
+    "F7": "distribution-shift failure",
+    "F8": "actor ambiguity \u2014 a rule cannot distinguish multiple compromised actors within one campaign from multiple campaigns sharing infrastructure",
+    "F9": "provenance / independence failure"
+  }
+}

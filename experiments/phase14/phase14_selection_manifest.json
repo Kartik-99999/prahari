@@ -1,0 +1,100 @@
+{
+  "phase": 14,
+  "claim_level": "TIER_0_CONTROLLED",
+  "declared_at_revision": "9a54903c67840630cf0aa1f064a7c26d4bb540c2",
+  "frozen_config": {
+    "C1_contract": "C1_max_span",
+    "C1_semantics": "max(ts)-min(ts) <= CAMPAIGN_WINDOW, inclusive, on the UNION",
+    "CAMPAIGN_WINDOW_days": 30,
+    "E_ACTOR_INFRA": "E-ACTOR-INFRA",
+    "E_ACTOR_INFRA_applied_at": [
+      "OP1",
+      "OP3"
+    ],
+    "E_ACTOR_INFRA_default": "OFF (opt-in, per Phase 10)",
+    "UNKNOWN_ACTOR_TOKENS": [
+      "",
+      "-",
+      "n/a",
+      "na",
+      "none",
+      "null",
+      "unknown"
+    ],
+    "KEY_KINDS": [
+      "extip",
+      "host"
+    ],
+    "MIN_EVENTS": 2,
+    "event_selection": "whole corpus (no detector inside an assembly experiment)",
+    "swept": "the CORPUS only; no rule parameter is swept",
+    "duration_buckets": [
+      "lt_7d",
+      "7_14d",
+      "14_30d",
+      "30_60d",
+      "60_90d",
+      "gt_90d"
+    ],
+    "actor_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "campaign_counts": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "frozen_config_sha256": "95c0afd7a5ed75efd25300ac2909a2af70045cbfdb7a8697d73479d95067c76c",
+  "arms": [
+    "A_current",
+    "B_c1",
+    "C_c1_actor_infra"
+  ],
+  "tracks": {
+    "TRACK1_C1": [
+      "timestamps",
+      "entities",
+      "campaign_labels",
+      "benign_context",
+      "malicious_context"
+    ],
+    "TRACK2_ACTOR_INFRA": [
+      "timestamps",
+      "entities",
+      "campaign_labels",
+      "benign_context",
+      "malicious_context",
+      "actors",
+      "multi_actor_campaigns",
+      "shared_infrastructure"
+    ]
+  },
+  "failure_classes": {
+    "F1": "detector failure",
+    "F2": "event-selection failure",
+    "F3": "assembly failure",
+    "F4": "campaign-boundary failure",
+    "F5": "schema/entity incompatibility",
+    "F6": "calibration failure",
+    "F7": "distribution-shift failure",
+    "F8": "actor ambiguity \u2014 a rule cannot distinguish multiple compromised actors within one campaign from multiple campaigns sharing infrastructure",
+    "F9": "provenance / independence failure"
+  },
+  "no_test_time_tuning": true,
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "networkx": "3.6.1",
+    "pyod": "3.6.1",
+    "torch": "2.13.0"
+  }
+}

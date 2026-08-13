@@ -1,0 +1,1059 @@
+{
+  "claim_level": "TIER_0_CONTROLLED",
+  "populations": {
+    "P14A_duration_lt_7d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 4,
+        "scenario_id": "P14A_duration_lt_7d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 4 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 4.0417,
+            "p95_duration_days": 4.0417,
+            "max_duration_days": 4.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 4.0417,
+            "p95_duration_days": 4.0417,
+            "max_duration_days": 4.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 4.0417,
+            "p95_duration_days": 4.0417,
+            "max_duration_days": 4.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14A_duration_7_14d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 10,
+        "scenario_id": "P14A_duration_7_14d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 10 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 10.0417,
+            "p95_duration_days": 10.0417,
+            "max_duration_days": 10.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 10.0417,
+            "p95_duration_days": 10.0417,
+            "max_duration_days": 10.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 10.0417,
+            "p95_duration_days": 10.0417,
+            "max_duration_days": 10.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14A_duration_14_30d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 21,
+        "scenario_id": "P14A_duration_14_30d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 21 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 21.0417,
+            "p95_duration_days": 21.0417,
+            "max_duration_days": 21.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 21.0417,
+            "p95_duration_days": 21.0417,
+            "max_duration_days": 21.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 21.0417,
+            "p95_duration_days": 21.0417,
+            "max_duration_days": 21.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14A_duration_30_60d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 45,
+        "scenario_id": "P14A_duration_30_60d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 45 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 1,
+            "max_violation_days": 45.0417,
+            "median_duration_days": 45.0417,
+            "p95_duration_days": 45.0417,
+            "max_duration_days": 45.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 15.0417,
+            "p95_duration_days": 15.0417,
+            "max_duration_days": 15.0417
+          },
+          "false_separation": 1,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 15.0417,
+            "p95_duration_days": 15.0417,
+            "max_duration_days": 15.0417
+          },
+          "false_separation": 1,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14A_duration_60_90d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 75,
+        "scenario_id": "P14A_duration_60_90d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 75 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 1,
+            "max_violation_days": 75.0417,
+            "median_duration_days": 75.0417,
+            "p95_duration_days": 75.0417,
+            "max_duration_days": 75.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 25.0417,
+            "p95_duration_days": 25.0417,
+            "max_duration_days": 25.0417
+          },
+          "false_separation": 1,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 25.0417,
+            "p95_duration_days": 25.0417,
+            "max_duration_days": 25.0417
+          },
+          "false_separation": 1,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14A_duration_gt_90d": {
+      "population": {
+        "population": "A_duration",
+        "parameter": "campaign_days",
+        "value": 120,
+        "scenario_id": "P14A_duration_gt_90d",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign spanning 120 days over 4 stages"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 4,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 4,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 4,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 3,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 4,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 4,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 4,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 3,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 4,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 4,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 4,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 3,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_1": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 1,
+        "scenario_id": "P14B_actors_1",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 1 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_2": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 2,
+        "scenario_id": "P14B_actors_2",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 2 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.5417,
+            "p95_duration_days": 0.5417,
+            "max_duration_days": 0.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.5417,
+            "p95_duration_days": 0.5417,
+            "max_duration_days": 0.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 1,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_3": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 3,
+        "scenario_id": "P14B_actors_3",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 3 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.0417,
+            "p95_duration_days": 1.0417,
+            "max_duration_days": 1.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.0417,
+            "p95_duration_days": 1.0417,
+            "max_duration_days": 1.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 3,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 3,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 3,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 2,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_4": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 4,
+        "scenario_id": "P14B_actors_4",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 4 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.5417,
+            "p95_duration_days": 1.5417,
+            "max_duration_days": 1.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.5417,
+            "p95_duration_days": 1.5417,
+            "max_duration_days": 1.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 4,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 4,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 4,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 3,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_5": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 5,
+        "scenario_id": "P14B_actors_5",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 5 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.0417,
+            "p95_duration_days": 2.0417,
+            "max_duration_days": 2.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.0417,
+            "p95_duration_days": 2.0417,
+            "max_duration_days": 2.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 5,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 5,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 5,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 4,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14B_actors_6": {
+      "population": {
+        "population": "B_multi_actor",
+        "parameter": "n_actors",
+        "value": 6,
+        "scenario_id": "P14B_actors_6",
+        "expected_campaigns": 1,
+        "ideal_incidents": 1,
+        "description": "one campaign, one shared host, 6 compromised actor(s)"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.5417,
+            "p95_duration_days": 2.5417,
+            "max_duration_days": 2.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 1,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.5417,
+            "p95_duration_days": 2.5417,
+            "max_duration_days": 2.5417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        },
+        "C_c1_actor_infra": {
+          "incidents": 6,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 6,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 6,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 5,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14C_campaigns_2": {
+      "population": {
+        "population": "C_shared_infra",
+        "parameter": "n_campaigns",
+        "value": 2,
+        "scenario_id": "P14C_campaigns_2",
+        "expected_campaigns": 2,
+        "ideal_incidents": 2,
+        "description": "2 separate campaigns, disjoint actors, one shared host"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.5417,
+            "p95_duration_days": 0.5417,
+            "max_duration_days": 0.5417
+          },
+          "false_separation": 0,
+          "under_separation": 1
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.5417,
+            "p95_duration_days": 0.5417,
+            "max_duration_days": 0.5417
+          },
+          "false_separation": 0,
+          "under_separation": 1
+        },
+        "C_c1_actor_infra": {
+          "incidents": 2,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 2,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 2,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14C_campaigns_3": {
+      "population": {
+        "population": "C_shared_infra",
+        "parameter": "n_campaigns",
+        "value": 3,
+        "scenario_id": "P14C_campaigns_3",
+        "expected_campaigns": 3,
+        "ideal_incidents": 3,
+        "description": "3 separate campaigns, disjoint actors, one shared host"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.0417,
+            "p95_duration_days": 1.0417,
+            "max_duration_days": 1.0417
+          },
+          "false_separation": 0,
+          "under_separation": 2
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.0417,
+            "p95_duration_days": 1.0417,
+            "max_duration_days": 1.0417
+          },
+          "false_separation": 0,
+          "under_separation": 2
+        },
+        "C_c1_actor_infra": {
+          "incidents": 3,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 3,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 3,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14C_campaigns_4": {
+      "population": {
+        "population": "C_shared_infra",
+        "parameter": "n_campaigns",
+        "value": 4,
+        "scenario_id": "P14C_campaigns_4",
+        "expected_campaigns": 4,
+        "ideal_incidents": 4,
+        "description": "4 separate campaigns, disjoint actors, one shared host"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.5417,
+            "p95_duration_days": 1.5417,
+            "max_duration_days": 1.5417
+          },
+          "false_separation": 0,
+          "under_separation": 3
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 1.5417,
+            "p95_duration_days": 1.5417,
+            "max_duration_days": 1.5417
+          },
+          "false_separation": 0,
+          "under_separation": 3
+        },
+        "C_c1_actor_infra": {
+          "incidents": 4,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 4,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 4,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    },
+    "P14C_campaigns_5": {
+      "population": {
+        "population": "C_shared_infra",
+        "parameter": "n_campaigns",
+        "value": 5,
+        "scenario_id": "P14C_campaigns_5",
+        "expected_campaigns": 5,
+        "ideal_incidents": 5,
+        "description": "5 separate campaigns, disjoint actors, one shared host"
+      },
+      "arms": {
+        "A_current": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.0417,
+            "p95_duration_days": 2.0417,
+            "max_duration_days": 2.0417
+          },
+          "false_separation": 0,
+          "under_separation": 4
+        },
+        "B_c1": {
+          "incidents": 1,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 1,
+          "pure_incidents": 0,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 1,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 2.0417,
+            "p95_duration_days": 2.0417,
+            "max_duration_days": 2.0417
+          },
+          "false_separation": 0,
+          "under_separation": 4
+        },
+        "C_c1_actor_infra": {
+          "incidents": 5,
+          "campaign_recall": 1.0,
+          "mixed_incidents": 0,
+          "pure_incidents": 5,
+          "contamination": 0,
+          "temporal": {
+            "n_incidents": 5,
+            "max_span_violations": 0,
+            "max_violation_days": 0.0,
+            "median_duration_days": 0.0417,
+            "p95_duration_days": 0.0417,
+            "max_duration_days": 0.0417
+          },
+          "false_separation": 0,
+          "under_separation": 0
+        }
+      }
+    }
+  },
+  "adjacency": {
+    "2": {
+      "n": 2,
+      "same_actor_host_structure": true,
+      "b_events": 4,
+      "c_events": 4,
+      "note": "identical actor/host structure; the ONLY difference is ground-truth campaign membership, which assembly never sees"
+    },
+    "3": {
+      "n": 3,
+      "same_actor_host_structure": true,
+      "b_events": 6,
+      "c_events": 6,
+      "note": "identical actor/host structure; the ONLY difference is ground-truth campaign membership, which assembly never sees"
+    },
+    "4": {
+      "n": 4,
+      "same_actor_host_structure": true,
+      "b_events": 8,
+      "c_events": 8,
+      "note": "identical actor/host structure; the ONLY difference is ground-truth campaign membership, which assembly never sees"
+    },
+    "5": {
+      "n": 5,
+      "same_actor_host_structure": true,
+      "b_events": 10,
+      "c_events": 10,
+      "note": "identical actor/host structure; the ONLY difference is ground-truth campaign membership, which assembly never sees"
+    }
+  }
+}
