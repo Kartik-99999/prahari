@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report phase14-all
 
 up:
 	docker compose up -d
@@ -645,3 +645,29 @@ phase13-report:
 	$(PYTHON) scripts/phase13_report.py
 
 phase13-all: phase13-verify phase13-run phase13-mutate phase13-report
+
+# --- SENTINEL Phase 14: independent incident-response validation -------------
+# The external track is expected to end UNAVAILABLE. The population track is
+# TIER_0_CONTROLLED characterisation of the two Phase 13 risks — never external
+# validation. The corpus is swept; no rule parameter is.
+
+phase14-declare:
+	$(PYTHON) scripts/phase14_experiment.py declare
+
+# Candidate registry + two-track capability gate. A DOCUMENTED_NOT_ACQUIRED
+# candidate is a research lead and is refused regardless of its documentation.
+phase14-inventory:
+	$(PYTHON) scripts/phase14_experiment.py inventory
+
+# Families A/B/C: duration vs C1, actor count vs false separation, campaign
+# count vs contamination.
+phase14-populations:
+	$(PYTHON) scripts/phase14_experiment.py populations
+
+phase14-regress:
+	$(PYTHON) scripts/phase14_experiment.py regress
+
+phase14-report:
+	$(PYTHON) scripts/phase14_report.py
+
+phase14-all: phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report
