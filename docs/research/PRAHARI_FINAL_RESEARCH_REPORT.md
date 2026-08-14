@@ -1,7 +1,8 @@
 # PRAHARÍ SENTINEL — Final Research Report
 
-**Phases 0–17 · 17 branches · `main` untouched throughout at `796adbf`**
-**Release status: `RELEASE_BLOCKED` (REL-01) · Architecture: `ARCHITECTURE_FROZEN_WITH_BLOCKER`**
+**Phases 0–18 · 18 branches · `main` untouched throughout at `796adbf`**
+**Release status: `RELEASE_CANDIDATE` · Architecture: `ARCHITECTURE_FROZEN`**
+**REL-01 raised in Phase 17, RESOLVED in Phase 18.**
 
 ---
 
@@ -174,11 +175,17 @@ degree-preserving controls, which caught more false claims than any other single
 generalization` — all **UNVERIFIED**. `Independent incident-assembly validation` —
 **BLOCKED**. `baseline-v2` — **NOT_JUSTIFIED**.
 
-**REL-01 (HIGH, open).** `services/graph/incidents.py` selects events on `fused_score`
-(anomaly-lift) while Phases 8–16 validated assembly on the raw UEBA score. **The
-validated configuration is not the shipped configuration.** Not fixed here, because
-rewiring production during a freeze without a regression is exactly the unvalidated
-change this phase exists to prevent.
+**REL-01 (HIGH) — raised Phase 17, RESOLVED Phase 18.** `services/graph/incidents.py`
+selected events on `fused_score` (anomaly-lift) while Phases 8–16 validated assembly on
+the raw UEBA score: **the validated configuration was not the shipped configuration.**
+Phase 17 refused to fix it mid-freeze; Phase 18 fixed it as a declared change with its own
+regression. See §26.
+
+**P15-NONDET-01 (LOW, open).** Phase 18's security regression found that the
+`D_remove_half` attack drops events via `hash(event_id) % 2`; Python salts string hashes
+per process, so that one attack is not reproducible run-to-run. It affects **no**
+invariant (2265 checks, 0 failures, both runs) and is unrelated to the selector change.
+Documented, not patched during a reconciliation phase.
 
 ## 22–23. Threat model and limitations
 
@@ -225,12 +232,54 @@ maximum is **10 000 events / 5.76 GB**; 100k and 1M are `PERFORMANCE_TEST_UNAVAI
 
 ---
 
-## 26. Closing
+## 26. Phase 18 — REL-01 production-path reconciliation
+
+Phase 17's freeze ended on an uncomfortable discovery: the shipped code selected
+candidate events with a mechanism the project's own evidence had refuted. Phase 18
+existed only to close that gap — no new research, no retuning, no new architecture.
+
+**The change.** Production selects with `incidents.select_candidates()`: the raw UEBA
+percentile rank at the **unchanged** TAU of 0.90, byte-for-byte the research operator
+`F_ueba_only`. Assembly's merging and scoring are untouched — only how the candidate set
+arrives. Evaluators that deliberately measure the fusion arm now pass their event set
+explicitly, so each call site declares its own selector and every historical number is
+preserved exactly.
+
+**No fallback.** The selector raises `CandidateSelectionUnavailable` rather than reverting
+to `fused_score`. A fallback would reinstate a refuted component precisely when nobody is
+watching.
+
+**What was proven, rather than asserted:**
+
+| check | result |
+|---|---|
+| frozen regression, 8 corpora | event sets identical; incidents **byte-identical** |
+| fusion reachability (symbol-level) | **unreachable** from both production entry points |
+| negative control | the analyser still finds `run_fusion` from all 3 evaluators |
+| mutation control | reintroducing `fused_score` makes the audit refuse the config |
+| security regression | 2265 invariant checks, **0** failures |
+| baseline | 28 matched / 0 drifted / 0 blocked |
+
+Module-level reachability was deliberately **not** treated as sufficient: `incidents.py`
+legitimately imports `fuse.py` for graph construction, so "incidents imports fuse" was
+true before and after and proves nothing. The proof is at symbol level.
+
+**Documentation was reconciled, not laundered.** README, `TECHNICAL_DESIGN.md`,
+`ARCHITECTURE.md` and `EXECUTIVE_SUMMARY.md` now state that anomaly-lift was evaluated and
+rejected; `SUBMISSION.md` keeps its original text under a status banner. The scenario-1
+"4/4 recovered" measurement is not withdrawn — what was withdrawn is the inference that it
+generalised.
+
+## 27. Closing
 
 The honest result is not that AI improved a security platform. It is that **a
 disciplined evaluation programme removed almost every sophisticated component and left
 something smaller, deterministic, auditable and defensible** — while naming precisely
 what it still cannot claim.
 
-One blocker stands between this and a release candidate, and it is written down rather
-than quietly fixed.
+The last thing the programme found was that the code still shipped the one mechanism the
+evidence had rejected. That was written down before it was fixed, and then fixed with a
+regression rather than a hope.
+
+**PRAHARÍ SENTINEL — RELEASE CANDIDATE.** Not universally validated production software:
+the claim matrix above, and every limitation in it, stands unchanged.

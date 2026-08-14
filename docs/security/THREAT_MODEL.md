@@ -171,21 +171,40 @@ render visibly differently from incidents.
 Two schema defects found and fixed in Phase 15: a whitespace-only `event_id` was
 accepted, and `float('inf')` became an actor literally named `"inf"`.
 
-## 13. REL-01 — the release blocker (Phase 17)
+## 13. REL-01 — raised Phase 17, **RESOLVED Phase 18**
 
 | | |
 |---|---|
 | **Severity** | HIGH |
-| **Disposition** | **RELEASE_BLOCKER — open** |
+| **Disposition** | **RESOLVED** |
 
-`services/graph/incidents.py` selects events on `fused_score` (anomaly-lift, **REJECTED**
-in Phases 5–7) while Phases 8–16 validated assembly on the **raw UEBA score**. **The
-validated configuration is not the shipped configuration**, so no security result above
-was measured on the shipped selector.
+**Was.** `services/graph/incidents.py` selected events on `fused_score` (anomaly-lift,
+**REFUTED** in Phases 5–7) while Phases 8–16 validated assembly on the **raw UEBA score**.
+The validated configuration was not the shipped configuration, so no security result in
+§10–§12 had been measured on the shipped selector.
 
-**Corrective action:** make raw-UEBA percentile selection the production path, as a
-declared change with its own regression against the Phase 8–16 results — not a silent
-edit during a freeze.
+**Now.** Production selects on the raw UEBA percentile at the unchanged TAU. `run_fusion()`
+is unreachable from both production entry points, and the selector **fails closed** rather
+than falling back to `fused_score`.
+
+**The security results above were re-measured after the change: 2265 invariant checks,
+0 failures.** The frozen regression additionally showed identical event sets and
+byte-identical incidents on all eight corpora, so §10–§12 now describe the shipped path.
+
+## 13a. P15-NONDET-01 — non-reproducible attack (Phase 18, LOW, OPEN)
+
+`packages/research/security/threats.py` defines `D_remove_half` as
+`drop_events(lambda e: hash(e.event_id) % 2 == 0)`. Python salts `str.__hash__` per
+process, so the dropped set differs on every run — exactly 15 of 375 rows (5 targets × 3
+arms), all of them `D_remove_half`.
+
+**No invariant is affected** and this is **not** caused by the Phase 18 selector change:
+the Phase 15 battery does not use `services/graph/incidents.py` at all, since
+`packages/research/evaluation/harness.py` selects the entire corpus.
+
+**Corrective action:** replace `hash()` with a stable digest, as a declared research
+change with its own re-run. Until then the `D_remove_half` row values are not
+reproducible figures and should not be cited as such.
 
 ## 14. Residual risk statement (post-assessment)
 
@@ -195,3 +214,7 @@ not corruption risks but visibility and cost risks**: an attacker cannot make PR
 something false, but can make it say nothing (SEC-01, mitigated by M2), can choose the
 identifiers a rule keys on (SEC-02, SEC-03), and can make it expensive (SEC-04). These
 are accepted and documented, not silently patched.
+
+Since Phase 18 these statements describe the **shipped** path rather than a research arm:
+the selector production uses is now the selector every one of these results was measured
+on.

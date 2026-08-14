@@ -1,5 +1,7 @@
 # PRAHARÍ — Hackathon Portal Answers (ready to paste)
 
+> **Status note (SENTINEL Phase 18).** This document records the hackathon submission as it stood. Its description of **graph "anomaly lift" fusion** as a core mechanism is **no longer true of the shipped system**: the SENTINEL programme measured anomaly-lift and refuted it (Phases 5–7), and Phase 18 removed it from the production path in favour of raw-UEBA percentile selection. The text below is left unedited as a record of what was submitted. Current behaviour: [`docs/research/PRAHARI_FINAL_RESEARCH_REPORT.md`](docs/research/PRAHARI_FINAL_RESEARCH_REPORT.md).
+
 > PS#7 — *AI-Driven Cyber Resilience for Critical National Infrastructure*. Each answer is tuned to the judging weight it serves (Innovation 25 · Business Impact 25 · Technical Excellence 20 · Scalability 15 · UX 15). All numbers are real, reproducible, and independently re-verified (`VERIFICATION_REPORT.md`).
 
 ---

@@ -27,9 +27,28 @@ Nodes `Host · User · Process · File · IP`; relationships `AUTH · CONNECTED_
 
 **`:REACHED`** is the lateral-movement projection: auth/network edges that cross hosts, which is what lets one Cypher query surface `WS03 → DC01 → DB-EXAMS`.
 
-## c · Fusion — "anomaly lift" (`services/graph/fuse.py`)
+## c · Fusion — "anomaly lift" (`services/graph/fuse.py`) — **REJECTED FOR PRODUCTION**
 
-The core detection idea. Build an **event-similarity graph** (2,128 nodes / ~97k edges on scenario 1: events linked by shared entities and temporal proximity), then:
+> **Status: evaluated, refuted, and REMOVED from the production path.**
+> This section describes what anomaly-lift *was* and why it looked compelling. It
+> is kept as research history, not as a description of shipped behaviour.
+>
+> The SENTINEL programme measured it and the result was negative:
+> - **Phase 5** — anomaly-lift was the *weakest* of the eight fusion operators
+>   tested, burying 69/87/100% of malicious events below the benign p99.
+> - **Phase 6** — fusion has **no incident-assembly channel**: an identical event
+>   set produces byte-identical incidents.
+> - **Phase 7** — it recovered **zero** weak signals under three declared
+>   definitions; **ΔTP = 0** at every coverage target, and in OT it *lost* three.
+> - **Phase 18** — production now selects on the raw UEBA percentile, and
+>   `run_fusion()` is unreachable from the production entry points.
+>
+> The "4/4 recovered" figure below is a **scenario-1 measurement of the fusion
+> arm**, reproducible and not withdrawn. What was withdrawn is the *inference*
+> that it generalised or that it improved incidents. It did neither.
+> See [`research/PRAHARI_FINAL_RESEARCH_REPORT.md`](research/PRAHARI_FINAL_RESEARCH_REPORT.md).
+
+The core detection idea *as originally designed*. Build an **event-similarity graph** (2,128 nodes / ~97k edges on scenario 1: events linked by shared entities and temporal proximity), then:
 
 ```
 lift(e) = PPR(e) / PR_uniform(e)          PR_ALPHA = 0.85
@@ -42,6 +61,15 @@ lift(e) = PPR(e) / PR_uniform(e)          PR_ALPHA = 0.85
 **Trade-off, made explicit:** the similarity graph **excludes the user pivot** — linking all events by shared account drags a compromised (mostly-benign) account's routine activity into incidents. Right call for IT APTs; it is *why* the all-internal insider (scenario 2) fragments into 2 incidents and the OT rogue-engineer gains 0 fusion recovery — both measured, published, and addressed in the roadmap (domain-conditional user pivot).
 
 ## d · Incident assembly & scoring (`services/graph/incidents.py`)
+
+> **Phase 18 correction.** Production selects candidates on the **raw UEBA
+> percentile rank ≥ TAU (0.90)** — `incidents.select_candidates()` — not on
+> `fused_score`. TAU itself is unchanged. Phases 8–16 validated assembly,
+> security and evidence retention on the raw-UEBA selector, and Phase 18's frozen
+> regression confirmed identical event sets and byte-identical incidents on all
+> eight frozen corpora. There is **no fallback** to `fused_score`: if the raw
+> score is unavailable the module raises. The paragraph below describes the
+> original fusion-based selection and is retained as history.
 
 Events with `fused ≥ TAU (0.90)` are clustered by entity/time adjacency into incidents; each is scored by campaign evidence (anomaly mass, entity spread, lateral reach, duration). Scenario 1: 4 incidents; INC-001 (the APT) scores **34.16 ≈ 4× the next** — separation, not just detection. Incident *precision* is 21.7% because member events include the campaign's **benign context** on compromised hosts (the analyst needs it); malicious *recall* in the top incident is 13/13. `TAU=0.90` is frozen for all held-out evals; its measured cost (drops moderate-novelty bulk reads in scenario 2 → 62% union recall) is documented rather than tuned away.
 
@@ -69,7 +97,7 @@ The tamper demo (`make audit-tamper-demo`) plays the strongest adversary: a priv
 
 | Decision | Why | Cost accepted |
 |---|---|---|
-| Unsupervised-only detection | CNI defenders have no labelled attacks; signatures are the failure mode being replaced | Lower single-event precision → mitigated by fusion |
+| Unsupervised-only detection | CNI defenders have no labelled attacks; signatures are the failure mode being replaced | Lower single-event precision. Originally mitigated by fusion — **fusion was later refuted (Phases 5–7) and removed from production (Phase 18)**; incident-level corroboration, not fusion, is what carries the signal |
 | Frozen-threshold held-out evals | The only honest generalization test | Publishes our own weak spots (TAU, user pivot) |
 | One OCSF schema for IT+OT | One pipeline, one graph, cross-domain correlation | IT-shaped features missed OT write semantics (measured in G4; closed in G7 with OT-native features emitted only for Modbus streams — IT matrices stay bit-identical) |
 | Agents propose, platform disposes | Autonomy must be bounded by non-AI code to be trustworthy | Slightly lower automation ceiling |

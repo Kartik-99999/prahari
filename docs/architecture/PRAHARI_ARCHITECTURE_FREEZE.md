@@ -1,11 +1,18 @@
 # PRAHARÍ — Architecture Freeze
 
-**Phase 17 · branch `sentinel-phase17-architecture-freeze`**
-**Release status: `RELEASE_BLOCKED` — one HIGH blocker (REL-01, §16).**
-**Architecture status: `ARCHITECTURE_FROZEN_WITH_BLOCKER`.**
+> **Status: `ARCHITECTURE_FROZEN` / `RELEASE_CANDIDATE`.** Phase 17 froze the
+> architecture and found one release blocker, REL-01. Phase 18 resolved it — see §16.
 
-This is the authoritative specification of what PRAHARÍ is, derived from sixteen phases
+**Phases 17–18 · branches `sentinel-phase17-architecture-freeze`,
+`sentinel-phase18-rel01-production-reconciliation`**
+**Release status: `RELEASE_CANDIDATE` — 0 blockers (REL-01 resolved, §16).**
+**Architecture status: `ARCHITECTURE_FROZEN`.**
+
+This is the authoritative specification of what PRAHARÍ is, derived from eighteen phases
 of evidence. Every default names the phase that decided it.
+
+This is a **release candidate**, not universally validated production software: the
+claim matrix and its limitations (§12, §14) stand unchanged.
 
 **Phase 17 changed nothing in `services/`.** A freeze that silently rewires production
 to match its own document destroys the property it exists to establish.
@@ -281,31 +288,44 @@ retention layer fixed it **without touching incidents at all**.
 
 ---
 
-## 16. REL-01 — the release blocker
+## 16. REL-01 — raised in Phase 17, **RESOLVED in Phase 18**
 
-**Finding.** `services/graph/incidents.py` requires a `fused_score` column and
-thresholds it at TAU (line 73). `fused_score` is produced by `run_fusion()` in
-`services/graph/fuse.py`, which computes the **anomaly-lift ratio** — the component
-Phases 5–7 refuted. Meanwhile **every assembly result in Phases 8–16 was measured with
-`F_ueba_only`, the raw UEBA percentile.**
+**The finding (Phase 17).** `services/graph/incidents.py` required a `fused_score`
+column and thresholded it at TAU. `fused_score` is produced by `run_fusion()` — the
+**anomaly-lift ratio**, refuted by Phases 5–7 — while **every assembly result in Phases
+8–16 was measured with the raw UEBA percentile**. The validated configuration was not the
+shipped configuration. Severity **HIGH**.
 
-**The validated configuration is therefore not the shipped configuration.**
-`fused_score` is reachable from 7 service modules including `services/api/main.py`.
+Phase 17 deliberately did not fix it: rewiring production during a freeze, with no
+regression against the sixteen phases that justify the recommendation, is exactly the
+silent unvalidated change a freeze exists to prevent.
 
-**Severity HIGH.** Production event selection uses a mechanism the project's own
-evidence found harmful, and no assembly result was ever measured on the shipped
-selector.
+**The fix (Phase 18).** Production selects with `select_candidates()` — the raw UEBA
+percentile rank, at the **unchanged** TAU of 0.90, identical to the research operator
+`F_ueba_only`. Assembly's merging and scoring logic is untouched; only how the candidate
+set arrives changed. Callers that deliberately measure the fusion arm — the evaluators
+behind the historical baseline claims `fusion_scenario1/2` and `ot_detection` — now pass
+their event set explicitly, so every call site states its own selector.
 
-**Why it was not fixed here.** Rewiring production during a freeze — with no regression
-against the sixteen phases that justify the recommendation — would be exactly the
-silent, unvalidated change this phase exists to prevent.
+**No fallback.** `CandidateSelectionUnavailable` is raised when the raw score is missing,
+empty or non-finite. A fallback would reinstate a refuted component precisely when nobody
+is watching.
 
-**Single next corrective action:**
+**Evidence, not assertion:**
 
-> Make raw-UEBA percentile selection the production path in
-> `services/graph/incidents.py`, as a **declared change with its own regression** against
-> the Phase 8–16 results. Retire `run_fusion()` from the production pipeline and keep it
-> as `RESEARCH_ONLY`.
+| check | result |
+|---|---|
+| frozen regression, 8 corpora (s1, s2, ot, MC1–MC4, MC8) | event sets identical; incidents **byte-identical** (sha256 match) |
+| fusion reachability, symbol-level call graph | **unreachable** from both production entry points |
+| negative control | the same analyser still finds `run_fusion` from all 3 evaluators |
+| mutation control | reintroducing `fused_score` makes the audit refuse the configuration |
+| security regression | **2265** invariant checks, **0** failures |
+| baseline | **28 matched / 0 drifted / 0 blocked** |
+| `fused_score` in `incidents.py` | **DOCUMENTATION_ONLY** — zero executable references |
 
-Everything else in this freeze is green. **This is the one thing standing between
-`RELEASE_BLOCKED` and `RELEASE_CANDIDATE`.**
+**Status: `RELEASE_CANDIDATE` / `ARCHITECTURE_FROZEN`.**
+
+The two mentions that remain in production are presentation pass-through
+(`services/api/main.py` response fields, `services/attribution/agent.py` evidence
+ordering); both tolerate the column's absence and neither selects events or assembles
+incidents.

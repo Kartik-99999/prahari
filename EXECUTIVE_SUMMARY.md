@@ -4,7 +4,7 @@
 
 **The problem, in one line:** India's critical infrastructure (1.59M CERT-In incidents/yr; AIIMS, CBSE breaches; 70% end-of-life government IT) is defended by signature tools that APTs evade for ~200 days at a time.
 
-**The solution:** one closed, auditable loop — behavioural anomaly detection (no signatures, no labels) → graph fusion of weak signals into a single attack chain → Claude-agent MITRE ATT&CK attribution with next-move prediction → autonomous response behind platform-enforced human gates → a tamper-evident hash-chained audit ledger — fronted by a cinematic SOC console.
+**The solution:** one closed, auditable loop — behavioural anomaly detection (no signatures, no labels) → graph-based assembly of weak signals into a single attack chain → Claude-agent MITRE ATT&CK attribution with next-move prediction → autonomous response behind platform-enforced human gates → a tamper-evident hash-chained audit ledger — fronted by a cinematic SOC console.
 
 ## Five headline numbers
 

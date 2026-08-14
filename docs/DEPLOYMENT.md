@@ -1,8 +1,8 @@
 # PRAHARÍ — Deployment Guide
 
-> **Release status: `RELEASE_BLOCKED`.** REL-01 (§10) must be resolved first. This
-> guide describes the intended deployment of the frozen architecture; it is not an
-> authorisation to deploy.
+> **Release status: `RELEASE_CANDIDATE`.** REL-01 was resolved in Phase 18 (§10).
+> This describes the frozen architecture as shipped. It is a release candidate, not
+> universally validated production software — the claim matrix and its limitations stand.
 
 ## 1. Architecture
 
@@ -26,8 +26,8 @@ One authoritative source: `packages/research/release/config.py`, hashed into
 `experiments/phase17/production_config.json`.
 
 Frozen: `TAU 0.90` · `CAMPAIGN_WINDOW 30 d` · `MIN_EVENTS 2` · `OP1 48 h` ·
-`MAX_ENTITY_EVENTS 1500`. Fusion **OFF**, GNN **OFF**, temporal DL **OFF**,
-anomaly-lift **RETIRED**, E-ACTOR-INFRA **OFF**, C1 **ON**, M2 **ON**.
+`MAX_ENTITY_EVENTS 1500`. Raw-UEBA selection **ON**, fusion **OFF**, GNN **OFF**,
+temporal DL **OFF**, anomaly-lift **RETIRED**, E-ACTOR-INFRA **OFF**, C1 **ON**, M2 **ON**.
 
 **Do not change a threshold as a deployment tweak.** Every value traces to a phase; a
 change is a research change with its own regression.
@@ -89,12 +89,18 @@ M2: 10 000 records / 90 days, oldest-first deterministic eviction, idempotent in
 real retention requirements. Orphan records are **queryable, never triageable**, and must
 render visibly differently from incidents.
 
-## 10. Known blocker before deployment
+## 10. REL-01 — resolved
 
-**REL-01 (HIGH).** `services/graph/incidents.py` selects events on `fused_score`
-(anomaly-lift), a REJECTED component, while Phases 8–16 validated assembly on the raw
-UEBA score. **Resolve before deploying**: make raw-UEBA selection the production path,
-with its own regression against the Phase 8–16 results.
+`services/graph/incidents.py` used to select events on `fused_score` (anomaly-lift, a
+REJECTED component) while Phases 8–16 validated assembly on the raw UEBA score. **Phase 18
+resolved this**: production selects with `select_candidates()` — raw UEBA percentile at the
+unchanged TAU — `run_fusion()` is unreachable from production, and the selector raises
+rather than falling back. Verified by a frozen regression (identical event sets,
+byte-identical incidents on 8 corpora), a symbol-level reachability proof with a negative
+control, and a mutation control.
+
+**Operationally:** the incident path no longer needs `fuse.py:run_fusion` to have run.
+`fused_score` may still appear in API responses when present; nothing selects on it.
 
 ## 11. SOAR boundary
 
