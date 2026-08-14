@@ -19,17 +19,15 @@
   },
   "provenance": {
     "git": {
-      "revision": "19d5d13a9d9b81b1bb15f6b09506bdf049858861",
-      "revision_short": "19d5d13",
+      "revision": "0e966b68f99dc4d8daada83408ea644810eeafac",
+      "revision_short": "0e966b6",
       "branch": "sentinel-phase18-rel01-production-reconciliation",
-      "describe": "baseline-v1-90-g19d5d13-dirty",
+      "describe": "baseline-v1-92-g0e966b6-dirty",
       "dirty": true,
       "dirty_files": [
-        "xperiments/phase17/final_report.json",
-        "experiments/phase17/release_status.json",
-        "experiments/results/prahari-baseline_v1.json"
+        "xperiments/phase18/regression.json"
       ],
-      "untracked_count": 4
+      "untracked_count": 0
     },
     "environment": {
       "python": "3.14.5",
@@ -139,7 +137,7 @@
       "experiment_id": "ueba_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.01,
+      "duration_s": 0.009,
       "metrics": {
         "n": 2128,
         "n_positive": 13,
@@ -223,7 +221,7 @@
       "experiment_id": "fusion_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.987,
+      "duration_s": 0.947,
       "metrics": {
         "scenario": "s1",
         "n_incidents": 4,
@@ -314,7 +312,7 @@
       "experiment_id": "ueba_scenario2",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.016,
+      "duration_s": 0.015,
       "metrics": {
         "n": 6762,
         "n_positive": 45,
@@ -383,7 +381,7 @@
       "experiment_id": "fusion_scenario2",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 4.107,
+      "duration_s": 4.319,
       "metrics": {
         "scenario": "s2",
         "n_incidents": 8,
@@ -532,7 +530,7 @@
       "experiment_id": "attribution_scenario1",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 0.545,
+      "duration_s": 0.561,
       "metrics": {
         "scenario": "s1",
         "malicious_total": 13,
@@ -577,7 +575,7 @@
       "experiment_id": "adversarial_evasion",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 1.318,
+      "duration_s": 1.256,
       "metrics": {
         "n": 6762,
         "n_positive": 45,
@@ -739,7 +737,7 @@
       "experiment_id": "cicids2017_benchmark",
       "status": "OK",
       "blocked_reason": "",
-      "duration_s": 7.416,
+      "duration_s": 7.521,
       "metrics": {
         "macro_roc_auc": 0.8452,
         "macro_detection_rate_at_1pct_fpr": 0.0006,
