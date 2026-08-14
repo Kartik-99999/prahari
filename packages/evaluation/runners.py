@@ -151,7 +151,13 @@ def _fuse_and_assemble(scenario: str) -> dict:
 
     lat = _lateral_pairs(events, hm)
     inc_mod._has_lateral = lambda hosts: any(p <= set(hosts) for p in lat)
-    incidents = inc_mod.assemble(fused, entities, g)
+    # This runner MEASURES THE FUSION ARM — that is what `fusion_scenario1/2`
+    # in baseline_v1.yaml are claims about. Phase 18 moved production off
+    # fused_score, so the selector is now stated explicitly here rather than
+    # inherited from assemble()'s default. The event set, and therefore every
+    # published number this runner produces, is unchanged.
+    fused_events = set(fused.loc[fused["fused_score"] >= inc_mod.TAU, "event_id"])
+    incidents = inc_mod.assemble(fused, entities, g, events=fused_events)
 
     im = incident_metrics(incidents, mal)
     counts = [len(set(i["member_event_ids"]) & mal) for i in incidents]

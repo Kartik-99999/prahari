@@ -296,7 +296,9 @@ def _assemble_with_column(ctx, column):
     """Frozen assembly driven by a REAL score column (not the synthetic 1/0)."""
     df = ctx["df"].copy()
     df["fused_score"] = column
-    return ctx["inc_mod"].assemble(df, ctx["entities"], ctx["nx"])
+    inc = ctx["inc_mod"]
+    sel = set(df.loc[df["fused_score"] >= inc.TAU, "event_id"])
+    return inc.assemble(df, ctx["entities"], ctx["nx"], events=sel)
 
 
 def _record(ctx, comp_id, label, topology, incidents, E, extra=None) -> dict:

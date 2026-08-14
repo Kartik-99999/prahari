@@ -56,11 +56,11 @@ def select_events(event_ids: list[str], score: np.ndarray, tau: float) -> list[s
 def assemble_from(ctx: dict, event_set: list[str], *, rank_score: np.ndarray | None = None):
     """Run the FROZEN assembly on an EXACT event set.
 
-    A synthetic fused column is used purely to reproduce the given membership:
-    1.0 inside the set, 0.0 outside. Because assembly only ever compares
-    `fused_score` to TAU, this is an exact reproduction of "these events were
-    selected", not an approximation — and it is what makes an assembly-only
-    comparison possible at all.
+    Phase 18 replaced a synthetic 1.0/0.0 `fused_score` column with the explicit
+    `events=` argument assembly now accepts. The two are equivalent — the
+    synthetic column existed only to reproduce "these events were selected" —
+    but the argument says so directly instead of routing the intent through a
+    score column that production no longer reads.
 
     `rank_score` optionally RE-RANKS the resulting incidents (Pipeline C) by the
     mean score of their members. It cannot add or remove an event.
@@ -69,9 +69,8 @@ def assemble_from(ctx: dict, event_set: list[str], *, rank_score: np.ndarray | N
     ids = ctx["event_ids"]
     want = set(event_set)
     df = ctx["df"].copy()
-    df["fused_score"] = np.where(np.isin(ids, list(want)), 1.0, 0.0)
 
-    incidents = inc.assemble(df, ctx["entities"], ctx["nx"])
+    incidents = inc.assemble(df, ctx["entities"], ctx["nx"], events=want)
 
     produced = {e for i in incidents for e in i["member_event_ids"]}
     if not produced <= want:

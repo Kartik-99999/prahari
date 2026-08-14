@@ -194,7 +194,10 @@ def evaluate(ctx: dict, fused: np.ndarray) -> dict:
 
     df = ctx["df"].copy()
     df["fused_score"] = fused
-    incidents = inc.assemble(df, ctx["entities"], ctx["nx"])
+    # Phase 18: the operator being measured selects, stated explicitly now that
+    # production's default selector is raw UEBA. Event set unchanged.
+    sel = set(df.loc[df["fused_score"] >= inc.TAU, "event_id"])
+    incidents = inc.assemble(df, ctx["entities"], ctx["nx"], events=sel)
     im = incident_metrics(incidents, ctx["malicious"])
     counts = [len(set(i["member_event_ids"]) & ctx["malicious"]) for i in incidents]
     top = incidents[int(np.argmax(counts))] if incidents else {"member_event_ids": []}

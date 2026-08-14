@@ -180,7 +180,11 @@ def main() -> None:
 
     lat = _lateral_pairs(events, hm)
     inc_mod._has_lateral = lambda hosts: any(p <= set(hosts) for p in lat)  # type: ignore
-    incidents = inc_mod.assemble(fused, entities, g)
+    # Fusion-arm EVALUATOR (not the production path). Phase 18 moved production
+    # off fused_score; this measurement deliberately keeps the fusion selector,
+    # now stated explicitly. Event set and published numbers unchanged.
+    fused_events = set(fused.loc[fused["fused_score"] >= inc_mod.TAU, "event_id"])
+    incidents = inc_mod.assemble(fused, entities, g, events=fused_events)
     mal_counts = [len(set(i["member_event_ids"]) & mal) for i in incidents]
     top_i = (
         max(range(len(incidents)), key=lambda i: mal_counts[i]) if incidents else None

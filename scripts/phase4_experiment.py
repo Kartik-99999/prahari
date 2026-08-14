@@ -219,7 +219,9 @@ def evaluate(oc: dict, fused: np.ndarray) -> dict:
 
     dfx = oc["df"].copy()
     dfx["fused_score"] = fused
-    incidents = inc_mod.assemble(dfx, oc["entities"], _nx_from(oc))
+    # Phase 18: measured operator selects; stated explicitly. Set unchanged.
+    sel = set(dfx.loc[dfx["fused_score"] >= inc_mod.TAU, "event_id"])
+    incidents = inc_mod.assemble(dfx, oc["entities"], _nx_from(oc), events=sel)
     im = incident_metrics(incidents, oc["malicious"])
     counts = [len(set(i["member_event_ids"]) & oc["malicious"]) for i in incidents]
     top = incidents[int(np.argmax(counts))] if incidents else {"member_event_ids": []}

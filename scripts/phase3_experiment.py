@@ -110,7 +110,10 @@ def frozen_downstream(pc: dict, fused: np.ndarray) -> dict:
     inc_mod = pc["inc_mod"]
     df = pc["df"].copy()
     df["fused_score"] = fused
-    incidents = inc_mod.assemble(df, pc["ctx"]["entities"], pc["ctx"]["nx"])
+    # Phase 18: measured operator selects; stated explicitly. Set unchanged.
+    sel = set(df.loc[df["fused_score"] >= inc_mod.TAU, "event_id"])
+    incidents = inc_mod.assemble(df, pc["ctx"]["entities"], pc["ctx"]["nx"],
+                                 events=sel)
     im = incident_metrics(incidents, pc["malicious"])
     counts = [len(set(i["member_event_ids"]) & pc["malicious"]) for i in incidents]
     top = incidents[int(np.argmax(counts))] if incidents else {"member_event_ids": []}
