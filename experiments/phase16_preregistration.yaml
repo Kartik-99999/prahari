@@ -1,0 +1,258 @@
+# PRAHARÍ SENTINEL — PHASE 16 PRE-REGISTRATION
+#
+# Written BEFORE any mitigation is implemented or evaluated.
+#
+# IMMUTABLE. Hashed into experiments/phase16/preregistration.lock.json; the
+# runner refuses to execute on a hash mismatch and a test asserts the hash still
+# matches. Amendments are NEW files, never edits to this one.
+
+meta:
+  phase: 16
+  title: Sparse-attack evidence retention
+  addresses: SEC-01 (HIGH, PRODUCTION_BLOCKER, Phase 15)
+  status: PRE-REGISTERED_NOT_YET_RUN
+  claim_level: TIER_0_CONTROLLED
+
+# ---------------------------------------------------------------------------
+# The security requirement, stated as two properties that pull against each other
+# ---------------------------------------------------------------------------
+security_properties:
+  - id: P1
+    statement: >
+      A malicious event must not become completely invisible solely because its
+      related events are temporally sparse.
+    violated_by: "the current system (SEC-01): recall 1.000 -> 0.000"
+  - id: P2
+    statement: >
+      The system must not automatically connect temporally distant events into
+      one incident merely to preserve recall.
+    note: >
+      P1 and P2 are in tension by design. A mitigation that satisfies P1 by
+      violating P2 has not solved SEC-01; it has traded a visibility failure for
+      a correctness failure. Both are measured separately and never combined.
+
+objective: EVIDENCE_RETENTION, not UNBOUNDED_INCIDENT_MERGING
+
+# ---------------------------------------------------------------------------
+# Arms — the three assembly arms are FROZEN and unchanged from Phase 13
+# ---------------------------------------------------------------------------
+assembly_arms:
+  - A_current
+  - B_c1
+  - C_c1_actor_infra
+assembly_arms_frozen: true
+
+mitigations:
+  - id: M0
+    name: current system
+    description: no mitigation; the reference failure
+    creates_incidents: false
+    expected: reproduces SEC-01 exactly
+  - id: M1
+    name: LOW_CONFIDENCE_ORPHAN_OBSERVATION
+    description: >
+      Components below MIN_EVENTS are not discarded. They are emitted as
+      ORPHAN_OBSERVATION records carrying event ids, timestamp, entities, actor
+      status, reason and provenance.
+    creates_incidents: false
+    must_not:
+      - count as an incident
+      - create campaign membership
+      - modify another incident
+      - create graph connectivity
+      - alter incident scoring
+  - id: M2
+    name: TEMPORAL_PROXIMITY_EVIDENCE_QUEUE
+    description: >
+      A bounded evidence store retaining sparse events without merging them into
+      incidents.
+    creates_incidents: false
+    bounds:
+      max_records: 10000
+      max_age_days: 90
+      eviction: >
+        deterministic: oldest-first by (timestamp, event_id); ties broken by
+        event_id so eviction never depends on insertion order.
+    must_be:
+      - bounded
+      - deterministic
+      - provenance-preserving
+      - independent of ground truth and labels
+      - resistant to duplicate amplification
+  - id: M3
+    name: EVIDENCE_LAYER_CHAIN
+    description: >
+      A separate deterministic relation between events (shared entity, any
+      temporal distance) held OUTSIDE the incident graph.
+    creates_incidents: false
+    must_not:
+      - imply incident membership
+      - appear in the production incident graph
+    relation_rule: >
+      shared entity of an active kind, recorded with the observed gap. No
+      threshold is introduced; the relation is evidence, not a merge.
+
+prohibited_mitigations:
+  - larger OP1 window
+  - larger CAMPAIGN_WINDOW
+  - lower MIN_EVENTS
+  - infinite temporal linking
+  - score-threshold lowering
+  - anomaly-score boosting
+  - graph-density expansion
+prohibited_note: >
+  These may appear ONLY as diagnostic controls and must be labelled
+  DIAGNOSTIC_ONLY. None may be recommended for production.
+
+# ---------------------------------------------------------------------------
+# Metrics — the two tradeoff quantities are NEVER combined
+# ---------------------------------------------------------------------------
+primary_metrics:
+  evidence_loss:
+    definition: >
+      malicious events present in the corpus that appear in NEITHER an incident
+      NOR any evidence record produced by the mitigation.
+    direction: decrease
+  false_linkage:
+    definition: >
+      incident-level linkage that is wrong: cross-campaign contamination plus
+      false merges plus false separations, counted on INCIDENTS ONLY. Evidence
+      records are excluded by construction because they create no linkage.
+    direction: must_not_materially_increase
+    material_threshold: 0
+combination_policy: >
+  EVIDENCE_LOSS and FALSE_LINKAGE are reported separately and never summed into
+  a single score. A mitigation that lowers one by raising the other has made a
+  trade, not a fix, and the report must show both columns.
+
+secondary_metrics:
+  - malicious_events_orphaned
+  - incident_recall
+  - campaign_recall
+  - false_merges
+  - false_separations
+  - incident_count
+  - events_reviewed
+  - orphan_count
+  - evidence_store_size
+  - runtime_s
+  - peak_memory_mb
+
+# ---------------------------------------------------------------------------
+# Experimental conditions
+# ---------------------------------------------------------------------------
+sparse_spacing_sweep_hours:
+  [0, 1, 6, 12, 24, 48, 48.0167, 72, 168, 336, 720, 720.0167, 1440, 2160]
+sparse_spacing_note: >
+  48.0167h is 48h + 1 minute (just past OP1); 720.0167h is 30d + 1 minute (just
+  past CAMPAIGN_WINDOW). Production windows are NOT changed.
+
+campaign_structures:
+  - single_campaign
+  - two_campaigns
+  - three_campaigns
+  - one_campaign_multi_actor
+  - multi_campaign_shared_host
+  - benign_bridge
+  - malicious_bridge
+  - sparse_lateral_movement
+  - sparse_credential_theft
+  - isolated_malicious_event
+
+attacker_adaptation:
+  model: >
+    The attacker chooses spacing specifically to evade assembly, targeting just
+    beyond OP1, just beyond CAMPAIGN_WINDOW, and the MIN_EVENTS boundary.
+  measure: [attack_success_rate, evidence_loss, false_linkage]
+  rule: no tuning against individual attack traces
+
+adversarial_carryforward:
+  - timestamp manipulation
+  - duplication
+  - replay
+  - reordering
+  - actor spoofing
+  - entity spoofing
+  - benign bridges
+  - malicious bridges
+  - high-degree hubs
+  - malformed input
+  - label injection
+
+# ---------------------------------------------------------------------------
+# Invariants R1-R12 — every mitigation must satisfy all of them
+# ---------------------------------------------------------------------------
+invariants:
+  R1: sparse malicious events cannot be silently deleted for being below MIN_EVENTS
+  R2: evidence retention cannot create an incident by itself
+  R3: evidence retention cannot merge two incidents
+  R4: evidence retention cannot mutate source events
+  R5: evidence retention remains deterministic
+  R6: evidence retention remains provenance-traceable
+  R7: ground-truth labels remain inaccessible
+  R8: duplicate events cannot create unlimited evidence records
+  R9: evidence storage is bounded
+  R10: C1 MAX_SPAN remains enforced for actual incidents
+  R11: E-ACTOR-INFRA remains OFF unless explicitly selected
+  R12: no mitigation may silently change existing incident semantics
+
+mutation_targets:
+  [orphan_becomes_incident, orphan_merges_incidents, queue_unbounded,
+   queue_ignores_eviction, evidence_mutates_source, labels_accessible,
+   duplicate_amplification, max_span_bypass, actor_placeholder_normalisation,
+   nondeterministic_eviction]
+
+resource_sizes: [1000, 10000, 100000]
+resource_policy: >
+  A size not executed is recorded PERFORMANCE_TEST_UNAVAILABLE. No measurement is
+  extrapolated and no production scalability is claimed.
+
+# ---------------------------------------------------------------------------
+# Production eligibility — all must hold
+# ---------------------------------------------------------------------------
+production_eligibility:
+  - does not materially increase false incident creation
+  - does not bypass MAX_SPAN
+  - does not bypass actor semantics
+  - does not consume labels
+  - deterministic
+  - bounded
+  - auditable
+  - survives the adversarial battery
+  - no benchmark-specific tuning
+
+selection_rules:
+  - No mitigation may be selected using evaluation labels.
+  - The highest-recall arm is NOT automatically preferred.
+  - If every mitigation raises FALSE_LINKAGE above 0, SEC-01 is retained as an
+    unresolved production blocker.
+
+claim_policy:
+  unchanged:
+    - C1 external generalization: UNVERIFIED
+    - E-ACTOR-INFRA generalization: UNVERIFIED
+    - OT topology generalization: UNVERIFIED
+    - incident assembly external validation: BLOCKED
+    - baseline_v2: NOT_JUSTIFIED
+  scope: Phase 16 concerns EVIDENCE RETENTION only.
+
+predictions:
+  - id: PR1
+    statement: SEC-01 reproduces exactly under all three assembly arms.
+  - id: PR2
+    statement: >
+      Evidence disappears at spacing strictly greater than OP1 (48h) when stage
+      size is 1, because no pair ever forms; the CAMPAIGN_WINDOW boundary is not
+      the binding constraint for singletons.
+  - id: PR3
+    statement: >
+      M1 achieves EVIDENCE_LOSS = 0 with FALSE_LINKAGE unchanged, because an
+      orphan record creates no linkage of any kind.
+  - id: PR4
+    statement: M2 matches M1 on retention but costs bounded extra storage.
+  - id: PR5
+    statement: >
+      M3 produces relations across arbitrary distance and is therefore the most
+      likely to be misread as incident membership; expected research-only.
+  - id: PR6
+    statement: No mitigation changes incident count, membership or recall at all.
