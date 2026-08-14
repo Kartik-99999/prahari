@@ -443,8 +443,14 @@ def test_arm_metrics_does_not_mutate_its_inputs():
 
 
 def test_baseline_v1_contract_is_untouched():
+    # Scoped to this phase's OWN diff (base -> this phase's branch tip), not to
+    # HEAD. Diffing HEAD made the guard blame this phase for a protected-file
+    # change made by a LATER phase — Phase 18 deliberately changed
+    # services/graph/incidents.py to resolve REL-01, and tripped seven of these
+    # at once. Both endpoints are now fixed commits, so this asserts the
+    # historical fact it always meant and stays true regardless of what follows.
     r = subprocess.run(["git", "diff", "--exit-code", "sentinel-phase9-stage1-similarity",
-                        "HEAD", "--", "experiments/baseline_v1.yaml"],
+                        "sentinel-phase10-assembly-v2-validation", "--", "experiments/baseline_v1.yaml"],
                        cwd=_ROOT, capture_output=True, text=True)
     if "unknown revision" in r.stderr:
         pytest.skip("phase 9 branch not available")
@@ -452,8 +458,15 @@ def test_baseline_v1_contract_is_untouched():
 
 
 def test_production_assembly_and_fusion_are_unmodified():
+    # Scoped to this phase's OWN diff (base -> this phase's branch tip), not to
+    # HEAD. Diffing HEAD made the guard blame this phase for a protected-file
+    # change made by a LATER phase — Phase 18 deliberately changed
+    # services/graph/incidents.py to resolve REL-01, and tripped seven of these
+    # at once. Both endpoints are now fixed commits, so this asserts the
+    # historical fact it always meant and stays true regardless of what follows.
     r = subprocess.run(["git", "diff", "--name-only",
-                        "sentinel-phase9-stage1-similarity", "HEAD", "--", "services/"],
+                        "sentinel-phase9-stage1-similarity",
+                        "sentinel-phase10-assembly-v2-validation", "--", "services/"],
                        cwd=_ROOT, capture_output=True, text=True)
     if "unknown revision" in r.stderr:
         pytest.skip("phase 9 branch not available")

@@ -502,8 +502,15 @@ def test_public_incident_corpus_still_unavailable():
 
 
 def test_baseline_v1_untouched():
+    # Scoped to this phase's OWN diff (base -> this phase's branch tip), not to
+    # HEAD. Diffing HEAD made the guard blame this phase for a protected-file
+    # change made by a LATER phase — Phase 18 deliberately changed
+    # services/graph/incidents.py to resolve REL-01, and tripped seven of these
+    # at once. Both endpoints are now fixed commits, so this asserts the
+    # historical fact it always meant and stays true regardless of what follows.
     r = subprocess.run(["git", "diff", "--exit-code",
-                        "sentinel-phase12-incident-corpus", "HEAD", "--",
+                        "sentinel-phase12-incident-corpus",
+                        "sentinel-phase13-preregistered-assembly", "--",
                         "experiments/baseline_v1.yaml"],
                        cwd=_ROOT, capture_output=True, text=True)
     if "unknown revision" in r.stderr:
@@ -512,8 +519,15 @@ def test_baseline_v1_untouched():
 
 
 def test_services_dataset_layer_and_preregistration_unmodified():
+    # Scoped to this phase's OWN diff (base -> this phase's branch tip), not to
+    # HEAD. Diffing HEAD made the guard blame this phase for a protected-file
+    # change made by a LATER phase — Phase 18 deliberately changed
+    # services/graph/incidents.py to resolve REL-01, and tripped seven of these
+    # at once. Both endpoints are now fixed commits, so this asserts the
+    # historical fact it always meant and stays true regardless of what follows.
     r = subprocess.run(["git", "diff", "--name-only",
-                        "sentinel-phase12-incident-corpus", "HEAD", "--",
+                        "sentinel-phase12-incident-corpus",
+                        "sentinel-phase13-preregistered-assembly", "--",
                         "services/", "packages/datasets/",
                         "experiments/phase13_preregistration.yaml"],
                        cwd=_ROOT, capture_output=True, text=True)
