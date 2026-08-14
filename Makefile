@@ -2,7 +2,7 @@ PYTHON := .venv/bin/python
 PIP    := .venv/bin/pip
 SHELL  := /bin/bash
 
-.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report phase14-all phase15-declare phase15-attacks phase15-minevents phase15-malformed phase15-mutate phase15-resources phase15-provenance phase15-report phase15-all
+.PHONY: up down health fmt console generate replay consume spine-test graph-load graph-stats graph-killchain graph-verify ueba-score ueba-eval ueba-benchmark scenario2 ot-demo scale-bench fuse incidents incidents-eval attack-kb attack-rag attribute-baseline attribute-eval attribute-agent attribute-agent-live scenario2-agent-live score-agent attribute-corpus scenario2-agent attribute-compare respond soar-eval notify adversarial audit-build audit-verify audit-tamper-demo loop-summary brief attack stream api api-smoke phase7-declare phase7-weak phase7-compose phase7-multi phase7-mask phase7-forensics phase7-report phase7-all phase8-map phase8-compose8 phase8-compare phase8-order phase8-report phase8-all phase9-declare phase9-taxonomy phase9-rootcause phase9-ablate phase9-compare phase9-order phase9-report phase9-all phase10-declare phase10-run phase10-ablate phase10-order phase10-report phase10-all phase11-declare phase11-compat phase11-detect phase11-regress phase11-report phase11-all phase12-inventory phase12-validate phase12-report phase12-all phase13-verify phase13-run phase13-mutate phase13-report phase13-all phase14-declare phase14-inventory phase14-populations phase14-regress phase14-report phase14-all phase15-declare phase15-attacks phase15-minevents phase15-malformed phase15-mutate phase15-resources phase15-provenance phase15-report phase15-all phase16-verify phase16-reproduce phase16-sweep phase16-structures phase16-adversarial phase16-mutate phase16-resources phase16-report phase16-all
 
 up:
 	docker compose up -d
@@ -704,3 +704,34 @@ phase15-report:
 	$(PYTHON) scripts/phase15_report.py
 
 phase15-all: phase15-declare phase15-attacks phase15-minevents phase15-malformed phase15-mutate phase15-resources phase15-provenance phase15-report
+
+# --- SENTINEL Phase 16: sparse-attack evidence retention ---------------------
+# Addresses SEC-01. The evidence layer is STRICTLY ADDITIVE: it never changes an
+# incident. No threshold is widened and MIN_EVENTS is not lowered.
+
+phase16-verify:
+	$(PYTHON) scripts/phase16_experiment.py verify
+
+# Mandatory: SEC-01 must reproduce before any mitigation is evaluated.
+phase16-reproduce:
+	$(PYTHON) scripts/phase16_experiment.py reproduce
+
+phase16-sweep:
+	$(PYTHON) scripts/phase16_experiment.py sweep
+
+phase16-structures:
+	$(PYTHON) scripts/phase16_experiment.py structures
+
+phase16-adversarial:
+	$(PYTHON) scripts/phase16_experiment.py adversarial
+
+phase16-mutate:
+	$(PYTHON) scripts/phase16_experiment.py mutate
+
+phase16-resources:
+	$(PYTHON) scripts/phase16_experiment.py resources $(if $(MAX_EVENTS),--max-events $(MAX_EVENTS),)
+
+phase16-report:
+	$(PYTHON) scripts/phase16_report.py
+
+phase16-all: phase16-verify phase16-reproduce phase16-sweep phase16-structures phase16-adversarial phase16-mutate phase16-resources phase16-report
