@@ -1,0 +1,17 @@
+{
+  "gates": {
+    "production selects raw UEBA": true,
+    "fused_score cannot influence production selection": true,
+    "run_fusion unreachable from production": true,
+    "no silent fusion fallback": true,
+    "selector fails closed": true,
+    "frozen regression passes": true,
+    "research components isolated": true,
+    "M2 bounded": true,
+    "no release-blocking finding": true
+  },
+  "failed_gates": [],
+  "rel01": "RESOLVED",
+  "release_status": "RELEASE_CANDIDATE",
+  "architecture_status": "ARCHITECTURE_FROZEN"
+}

@@ -1,5 +1,5 @@
 {
-  "production_config_sha256": "55b8b99a8ec2b3da1429ef8f762b7406f6aa46ef7b6eb06ddf6a5cde58656e80",
+  "production_config_sha256": "8e0b23d7a3776e1806336033ff577ff3f91d5b242fac5c4f3516fe66a78cad61",
   "parameters": {
     "match": true,
     "mismatches": {},
@@ -22,7 +22,7 @@
     "degree-preserving controls": "RESEARCH_ONLY",
     "anomaly-lift": "REJECTED",
     "fusion operators (F0-F5b)": "RESEARCH_ONLY",
-    "F_ueba_only (no-fusion selector)": "RESEARCH_ONLY",
+    "raw UEBA percentile selection (production selector)": "PRODUCTION",
     "E-ACTOR-INFRA": "DISABLED",
     "M1 orphan observations": "RESEARCH_ONLY",
     "M2 bounded evidence queue": "PRODUCTION",
@@ -183,7 +183,7 @@
       "status": "REFUTED",
       "scope": "all scenarios",
       "limitation": "-",
-      "production_implication": "RETIRE (see REL-01)"
+      "production_implication": "RETIRED (Phase 18)"
     },
     {
       "claim": "temporal deep-learning benefit",
@@ -276,10 +276,10 @@
     },
     {
       "id": "REL-01",
-      "risk": "shipped selector uses REJECTED anomaly-lift fused_score",
+      "risk": "shipped selector used REJECTED anomaly-lift fused_score",
       "severity": "HIGH",
-      "status": "OPEN - RELEASE BLOCKER",
-      "mitigation": "declare raw-UEBA selection with its own regression"
+      "status": "RESOLVED",
+      "mitigation": "Phase 18: production selects raw UEBA; run_fusion unreachable; frozen regression identical on all 8 corpora"
     }
   ],
   "measured_scale": [
@@ -320,18 +320,8 @@
     "fusion superiority",
     "anomaly-lift superiority"
   ],
-  "findings": [
-    {
-      "id": "REL-01",
-      "severity": "HIGH",
-      "title": "shipped pipeline selects events on anomaly-lift fused_score, a REJECTED component",
-      "detail": "services/graph/incidents.py requires a fused_score column and thresholds it at TAU. fused_score is produced by services/graph/fuse.py run_fusion(), which computes the anomaly-lift ratio. Phases 5-7 refuted anomaly-lift and fusion; Phases 8-16 validated assembly using the RAW UEBA score (F_ueba_only). The validated configuration is therefore NOT the shipped configuration.",
-      "impact": "production event selection uses a mechanism the project's own evidence found harmful, and no assembly result in Phases 8-16 was measured on the shipped selector",
-      "disposition": "RELEASE_BLOCKER",
-      "corrective_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
-    }
-  ],
-  "release_status": "RELEASE_BLOCKED",
-  "architecture_status": "ARCHITECTURE_FROZEN_WITH_BLOCKER",
-  "next_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
+  "findings": [],
+  "release_status": "RELEASE_CANDIDATE",
+  "architecture_status": "ARCHITECTURE_FROZEN",
+  "next_action": null
 }

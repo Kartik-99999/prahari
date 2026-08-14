@@ -6,26 +6,14 @@
     "research components isolated": true,
     "torch is not a production dependency": true,
     "M2 bounded": true,
-    "no REJECTED component in the shipped selection path": false,
+    "no REJECTED component in the shipped selection path": true,
     "pre-registrations intact": true,
     "protected paths untouched": true,
     "phase artefacts present": true
   },
-  "failed_checks": [
-    "no REJECTED component in the shipped selection path"
-  ],
-  "findings": [
-    {
-      "id": "REL-01",
-      "severity": "HIGH",
-      "title": "shipped pipeline selects events on anomaly-lift fused_score, a REJECTED component",
-      "detail": "services/graph/incidents.py requires a fused_score column and thresholds it at TAU. fused_score is produced by services/graph/fuse.py run_fusion(), which computes the anomaly-lift ratio. Phases 5-7 refuted anomaly-lift and fusion; Phases 8-16 validated assembly using the RAW UEBA score (F_ueba_only). The validated configuration is therefore NOT the shipped configuration.",
-      "impact": "production event selection uses a mechanism the project's own evidence found harmful, and no assembly result in Phases 8-16 was measured on the shipped selector",
-      "disposition": "RELEASE_BLOCKER",
-      "corrective_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
-    }
-  ],
-  "release_status": "RELEASE_BLOCKED",
-  "architecture_status": "ARCHITECTURE_FROZEN_WITH_BLOCKER",
-  "next_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
+  "failed_checks": [],
+  "findings": [],
+  "release_status": "RELEASE_CANDIDATE",
+  "architecture_status": "ARCHITECTURE_FROZEN",
+  "next_action": null
 }

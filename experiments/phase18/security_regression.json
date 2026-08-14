@@ -1,0 +1,22 @@
+{
+  "security_regression": "Phase 15 attack battery (25 attacks x 5 targets x 3 arms) re-run after the Phase 18 production selector change",
+  "invariant_checks": 2265,
+  "invariant_failures": 0,
+  "all_invariants_hold": true,
+  "order_invariance_identical_to_phase15": true,
+  "rows_total": 375,
+  "rows_identical_to_phase15": 360,
+  "rows_differing": 15,
+  "differing_rows_all_from": "D_remove_half",
+  "finding": {
+    "id": "P15-NONDET-01",
+    "severity": "LOW",
+    "status": "OPEN \u2014 DOCUMENTED, NOT FIXED IN PHASE 18",
+    "title": "the D_remove_half attack is not reproducible across processes",
+    "detail": "packages/research/security/threats.py:367 defines D_remove_half as drop_events(lambda e: hash(e.event_id) % 2 == 0). Python salts str.__hash__ per process (PYTHONHASHSEED), so the set of dropped events differs on every run. Exactly 15 rows differ between the two runs \u2014 5 targets x 3 arms \u2014 and every one of them is D_remove_half. The remaining 360 rows are identical.",
+    "not_caused_by_phase18": "The Phase 15 battery does not use services/graph/incidents.py at all: packages/research/evaluation/harness.py sets inp.selected to the ENTIRE corpus, so the production selector cannot influence it. Verified directly: three separate interpreters returned different values for hash('E0001') % 2.",
+    "impact": "No security invariant is affected \u2014 2265 checks, 0 failures, in both runs, and order invariance is identical. The affected numbers are the telemetry-loss row values for one attack, which are not reproducible run-to-run and should not be cited as fixed figures.",
+    "corrective_action": "replace hash() with a stable digest (e.g. sha256 of the event_id) in the D_remove_half selector, as a DECLARED research change with its own re-run \u2014 not a silent edit during a reconciliation phase"
+  },
+  "phase15_artefact": "IMMUTABLE and restored after this comparison; the re-run wrote to experiments/phase15/attacks.json only transiently and was reverted with git checkout, leaving the file byte-identical to its Phase 15 state."
+}

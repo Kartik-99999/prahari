@@ -1,0 +1,126 @@
+{
+  "entrypoints": {
+    "services.graph.incidents:main": {
+      "description": "incident assembly CLI",
+      "n_reachable": 16,
+      "fusion_reachable": false,
+      "paths": {},
+      "reaches_selector": true
+    },
+    "services.graph.incidents:assemble": {
+      "description": "assembly entry used by services",
+      "n_reachable": 7,
+      "fusion_reachable": false,
+      "paths": {},
+      "reaches_selector": true
+    }
+  },
+  "fusion_unreachable_from_production": true,
+  "evaluation_modules_excluded": {
+    "services.graph.ot_eval": "OT detection evaluator (baseline ot_detection)",
+    "services.graph.scenario2_eval": "scenario-2 evaluator (baseline fusion_scenario2)",
+    "services.graph.evaluate_incidents": "incident evaluation report",
+    "services.soar.evaluate": "SOAR coverage evaluator"
+  },
+  "analysis_limits": [
+    "static: does not resolve dynamic dispatch or getattr-style calls",
+    "callables passed as values are not followed",
+    "runtime behaviour is checked separately by the Phase 18 tests"
+  ],
+  "fused_score_mentions": {
+    "services/api/main.py": {
+      "lines": [
+        55,
+        109,
+        182,
+        220,
+        416,
+        476
+      ],
+      "executable_lines": [
+        182,
+        220
+      ],
+      "role": "PRESENTATION",
+      "note": "BFF response fields; reads with `or 0` when absent"
+    },
+    "services/attribution/agent.py": {
+      "lines": [
+        49,
+        80,
+        110,
+        132,
+        151,
+        373
+      ],
+      "executable_lines": [],
+      "role": "PRESENTATION",
+      "note": "evidence ORDERING for the agent prompt; falls through to anomaly_score when absent"
+    },
+    "services/graph/evaluate_incidents.py": {
+      "lines": [
+        11,
+        106
+      ],
+      "executable_lines": [],
+      "role": "EVALUATION",
+      "note": "incident evaluation report"
+    },
+    "services/graph/fuse.py": {
+      "lines": [
+        18,
+        262,
+        270,
+        275,
+        318,
+        320,
+        322,
+        326,
+        327,
+        335
+      ],
+      "executable_lines": [],
+      "role": "FUSION_SOURCE",
+      "note": "run_fusion() and the fused_score column"
+    },
+    "services/graph/incidents.py": {
+      "lines": [
+        23,
+        30,
+        84,
+        110,
+        323
+      ],
+      "executable_lines": [],
+      "role": "DOCUMENTATION_ONLY",
+      "note": "mentioned only in docstrings/comments"
+    },
+    "services/graph/ot_eval.py": {
+      "lines": [
+        184,
+        186
+      ],
+      "executable_lines": [],
+      "role": "EVALUATION",
+      "note": "OT detection evaluator (baseline ot_detection)"
+    },
+    "services/graph/scenario2_eval.py": {
+      "lines": [
+        98,
+        100,
+        147
+      ],
+      "executable_lines": [],
+      "role": "EVALUATION",
+      "note": "scenario-2 evaluator (baseline fusion_scenario2)"
+    },
+    "services/soar/evaluate.py": {
+      "lines": [
+        107
+      ],
+      "executable_lines": [],
+      "role": "EVALUATION",
+      "note": "SOAR coverage evaluator"
+    }
+  }
+}
