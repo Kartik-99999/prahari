@@ -76,19 +76,43 @@ def selection_path() -> dict:
     8-16 selected with the raw UEBA score, so if production selects on something
     else, the validated configuration is not the shipped one.
     """
+    import ast
+
     inc = SERVICES / "graph" / "incidents.py"
     text = inc.read_text()
-    selects_fused = 'df["fused_score"] >= TAU' in text or "fused_score\"] >= TAU" in text
-    requires_fused = '"fused_score"' in text
-    has_raw_path = "anomaly_score\"] >= TAU" in text
+    tree = ast.parse(text)
+
+    # Absence of fused_score is necessary but NOT sufficient — a selector could
+    # be absent, broken, or silently falling back. Verify the raw path POSITIVELY.
+    fn = {n.name: n for n in ast.walk(tree)
+          if isinstance(n, ast.FunctionDef)}
+
+    sel = fn.get("select_candidates")
+    sel_src = ast.get_source_segment(text, sel) if sel else ""
+    asm = fn.get("assemble")
+    asm_src = ast.get_source_segment(text, asm) if asm else ""
+
+    selects_raw = bool(sel) and "anomaly_score" in sel_src \
+        and "ueba_percentile" in sel_src
+    # A fallback is the specific danger: it would reinstate anomaly-lift exactly
+    # when nobody is looking.
+    has_fallback = "fused_score" in sel_src and "raise" not in sel_src
+    fails_closed = bool(sel) and "CandidateSelectionUnavailable" in sel_src
+    assembly_reads_fused = "fused_score" in asm_src
+
     return {
         "file": str(inc.relative_to(_REPO_ROOT)),
-        "selects_on_fused_score": selects_fused,
-        "requires_fused_score_column": requires_fused,
-        "raw_anomaly_selection_path_exists": has_raw_path,
+        "selects_on_fused_score": assembly_reads_fused,
+        "requires_fused_score_column": '"fused_score"' in text
+                                       and "REFUTED" not in text,
+        "raw_ueba_selector_present": selects_raw,
+        "selector_fails_closed": fails_closed,
+        "silent_fusion_fallback": has_fallback,
         "research_validated_selector": "F_ueba_only (raw UEBA percentile rank)",
         "validated_in": "Phases 8, 9, 10, 13, 14, 15, 16",
-        "matches_validated_configuration": (not selects_fused) or has_raw_path,
+        "matches_validated_configuration": (
+            selects_raw and fails_closed
+            and not assembly_reads_fused and not has_fallback),
     }
 
 

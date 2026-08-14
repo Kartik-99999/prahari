@@ -32,15 +32,28 @@ PRODUCTION_DEFAULTS = {
         "value": "UEBA (classical, unsupervised)", "status": Status.PRODUCTION,
         "evidence": "Phase 0 baseline; Phase 11 external ROC-AUC 0.871 on HAI",
     },
+    "raw_ueba_selection": {
+        "value": "ON", "status": Status.PRODUCTION,
+        "evidence": ("Phase 18 (REL-01): production selects on the raw UEBA "
+                     "percentile rank — the selector Phases 8-16 validated. "
+                     "Frozen regression: identical event sets AND byte-identical "
+                     "incidents on all 8 frozen corpora"),
+    },
     "fusion": {
         "value": "OFF", "status": Status.REJECTED,
         "evidence": ("Phases 5-7: recovers ZERO weak signals, no incident-assembly "
                      "channel, delta-TP = 0 at every coverage target"),
+        "condition": ("Phase 18: run_fusion() is UNREACHABLE from the production "
+                      "entry points. It remains callable by the evaluation "
+                      "harnesses that produce the historical baseline claims "
+                      "fusion_scenario1/2 and ot_detection"),
     },
     "anomaly_lift": {
         "value": "RETIRED", "status": Status.REJECTED,
         "evidence": ("Phase 5: weakest fusion operator tested; buries 69/87/100% "
                      "of malicious events below benign p99"),
+        "condition": ("Phase 18 removed it from the production selection path; "
+                      "there is deliberately NO fallback to fused_score"),
     },
     "gnn": {
         "value": "OFF", "status": Status.REJECTED,
@@ -81,7 +94,7 @@ PRODUCTION_DEFAULTS = {
 
 #: Numeric parameters. FROZEN — these are read from services/, never chosen here.
 FROZEN_PARAMETERS = {
-    "TAU": {"value": 0.90, "meaning": "event-selection percentile budget",
+    "TAU": {"value": 0.90, "meaning": "raw-UEBA percentile selection threshold",
             "source": "services/graph/incidents.py",
             "caveat": ("Phase 11 REFUTED calibration transfer: a fixed percentile "
                        "does not give a stable FPR across prevalence")},
@@ -132,7 +145,7 @@ COMPONENT_MATRIX = {
     "degree-preserving controls": Status.RESEARCH_ONLY,
     "anomaly-lift": Status.REJECTED,
     "fusion operators (F0-F5b)": Status.RESEARCH_ONLY,
-    "F_ueba_only (no-fusion selector)": Status.RESEARCH_ONLY,
+    "raw UEBA percentile selection (production selector)": Status.PRODUCTION,
     "E-ACTOR-INFRA": Status.DISABLED,
     "M1 orphan observations": Status.RESEARCH_ONLY,
     "M2 bounded evidence queue": Status.PRODUCTION,

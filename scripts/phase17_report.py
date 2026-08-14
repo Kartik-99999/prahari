@@ -59,7 +59,7 @@ CLAIM_MATRIX = [
     ("fusion benefit", "Phases 5-7: zero weak signals, delta-TP = 0", "TIER 0",
      "REFUTED", "all scenarios", "-", "OFF"),
     ("anomaly-lift benefit", "Phase 5: buries 69/87/100% of malicious events",
-     "TIER 0", "REFUTED", "all scenarios", "-", "RETIRE (see REL-01)"),
+     "TIER 0", "REFUTED", "all scenarios", "-", "RETIRED (Phase 18)"),
     ("temporal deep-learning benefit", "Phase 2: ordering unused", "TIER 0",
      "REFUTED", "3 datasets", "-", "OFF"),
     ("GNN production benefit", "Phases 3-4: zero-param statistic beat the GCN",
@@ -87,8 +87,9 @@ RESIDUAL_RISKS = [
      "OPEN", "bound batches by density; monitor runtime and peak memory"),
     ("SEC-05", "benign bridging within MAX_SPAN", "LOW",
      "ACCEPTED", "C1 bounds the span; the merge audit records the rule"),
-    ("REL-01", "shipped selector uses REJECTED anomaly-lift fused_score", "HIGH",
-     "OPEN - RELEASE BLOCKER", "declare raw-UEBA selection with its own regression"),
+    ("REL-01", "shipped selector used REJECTED anomaly-lift fused_score", "HIGH",
+     "RESOLVED", "Phase 18: production selects raw UEBA; run_fusion unreachable; "
+     "frozen regression identical on all 8 corpora"),
 ]
 
 RISK_COLUMNS = ("id", "risk", "severity", "status", "mitigation")
