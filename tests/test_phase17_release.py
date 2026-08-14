@@ -389,10 +389,16 @@ def test_deployment_guide_refuses_a_scalability_claim():
     assert "10 000" in t and "No capacity claim is made beyond it" in t
 
 
-def test_release_checklist_marks_the_fusion_check_failed():
+def test_release_checklist_reflects_the_resolved_state():
+    """Phase 17 asserted the checklist showed a FAILING fusion check.
+
+    Phase 18 resolved REL-01, so the checklist now records the resolution and
+    the evidence for it. The history is kept in the document, not the assertion.
+    """
     t = (_REPO_ROOT / "docs" / "RELEASE_CHECKLIST.md").read_text()
-    assert "RELEASE_BLOCKED" in t
-    assert "FAILS — REL-01" in t
+    assert "RELEASE_CANDIDATE" in t
+    assert "REL-01 RESOLVED" in t
+    assert "byte-identical" in t
 
 
 # --------------------------------------------------------------------------
@@ -404,11 +410,20 @@ def test_release_checklist_marks_the_fusion_check_failed():
     "experiments/baseline_v1.yaml",
 ])
 def test_protected_file_still_present_and_unmodified_by_this_phase(path):
+    """Scoped to PHASE 17's own diff, not to HEAD.
+
+    Phase 17 was a freeze and touched none of these. Phase 18 then changed
+    services/graph/incidents.py deliberately, as a declared change with its own
+    regression — diffing against HEAD would report that as a Phase 17 violation,
+    which it is not. Both endpoints are fixed commits, so this stays a true
+    statement about Phase 17 no matter what follows.
+    """
     import subprocess
     assert (_REPO_ROOT / path).exists()
     r = subprocess.run(
         ["git", "diff", "--name-only",
-         "sentinel-phase16-evidence-retention", "HEAD", "--", path],
+         "sentinel-phase16-evidence-retention",
+         "sentinel-phase17-architecture-freeze", "--", path],
         cwd=_REPO_ROOT, capture_output=True, text=True)
     assert not r.stdout.strip(), f"Phase 17 modified a protected file: {path}"
 

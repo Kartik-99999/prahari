@@ -158,13 +158,17 @@ def cmd_regression(args) -> int:
     print(f"\n  protected file integrity:")
     b1 = _REPO_ROOT / "experiments" / "baseline_v1.yaml"
     print(f"    baseline_v1.yaml sha256 : {sha256_file(b1)[:32]}")
+    # Scoped to PHASE 17's own diff. Phase 18 changed services/graph/incidents.py
+    # deliberately (REL-01), so diffing HEAD would misreport that as a Phase 17
+    # edit. Both endpoints are fixed commits.
     r = subprocess.run(["git", "diff", "--name-only",
-                        "sentinel-phase16-evidence-retention", "HEAD", "--",
+                        "sentinel-phase16-evidence-retention",
+                        "sentinel-phase17-architecture-freeze", "--",
                         "services/", "packages/datasets/",
                         "experiments/baseline_v1.yaml"],
                        cwd=_REPO_ROOT, capture_output=True, text=True)
     touched = [x for x in r.stdout.strip().splitlines() if x]
-    print(f"    services/ + datasets/ modified this phase: {touched or 'NONE'}")
+    print(f"    services/ + datasets/ modified in phase 17: {touched or 'NONE'}")
 
     doc = {"artefacts": rows, "missing": missing,
            "preregistrations_intact": prereg_ok,

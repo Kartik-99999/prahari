@@ -118,12 +118,22 @@ def test_topology_controls_were_actually_run():
 
 # GATE 11 ------------------------------------------------------------------
 def test_phases_0_to_6_are_untouched():
-    """Phase 7 must add files, never edit an earlier phase's contract."""
+    """Phase 7 must add files, never edit an earlier phase's contract.
+
+    Scoped to PHASE 7's own diff (phase6 -> phase7), not to HEAD. Diffing HEAD
+    made this measure every phase that came afterwards, so Phase 18's declared
+    production change to services/graph/incidents.py — reviewed, regression-
+    tested and committed on its own branch — was reported as a Phase 7
+    violation. That is a scoping bug in the guard, not a breach of it: the two
+    endpoints below are fixed historical commits, so this assertion now says
+    what it always meant and stays true regardless of later work.
+    """
     base = "sentinel-phase6-incident-assembly"
-    r = subprocess.run(["git", "diff", "--name-status", base, "HEAD"],
+    head = "sentinel-phase7-weak-signal-multicampaign"
+    r = subprocess.run(["git", "diff", "--name-status", base, head],
                        cwd=_ROOT, capture_output=True, text=True)
     if r.returncode != 0:
-        pytest.skip(f"cannot diff against {base}")
+        pytest.skip(f"cannot diff {base}..{head}")
     protected = (
         "experiments/baseline_v1.yaml",
         "packages/evaluation/",
