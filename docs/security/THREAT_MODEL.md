@@ -112,3 +112,86 @@ keyed on them is manipulable by an adversary who can choose those values.** That
 a defect to be patched inside assembly; it is a property of the trust boundary. Phase 15
 measures how far that leverage extends and whether the failure modes are safe
 (fail-closed, explicit, auditable) or unsafe (silent, non-deterministic, unbounded).
+
+---
+
+# Part II — Assessment results (Phases 15–17)
+
+## 10. What the adversarial assessment found
+
+2 265 invariant checks across 25 attacks × 5 targets × 3 arms. **Zero structural
+failures.** Determinism, label isolation, event integrity, MAX_SPAN and provenance held
+under every attack, including spoofed hostnames, duplicated events, actor collisions,
+non-finite fields and adversarial ordering.
+
+> **The system does not get confused under attack — it gets emptied.**
+
+The dangerous class is not corruption. It is **silent evidence disappearance**.
+
+## 11. SEC-01 — sparse-attack evidence loss — **RESOLVED (Phase 16)**
+
+| | |
+|---|---|
+| **Severity** | HIGH |
+| **Attack** | space malicious events beyond the merge windows so no component reaches `MIN_EVENTS` |
+| **Effect** | **100% of malicious evidence discarded, under every arm including current production** |
+| **Status** | **RESOLVED** by the M2 bounded evidence layer |
+
+Assembly discarded sub-threshold components entirely, so a patient attacker paid only in
+time. **M2** retains the discarded evidence as **orphan observations**:
+`EVIDENCE_LOSS` **4 → 0**, `FALSE_LINKAGE` increase **exactly 0**, incident count,
+membership, recall and MAX_SPAN **bit-identical**.
+
+The fix is **strictly additive** — it changes no threshold and cannot create, merge or
+alter an incident (**S13–S15**), and its storage is bounded (**S16**).
+
+A Phase-15 prediction was corrected: the binding boundary is **`CAMPAIGN_WINDOW` (30 d),
+not OP1 (48 h)** — OP3 reconnects singletons sharing a host — which makes the attack
+**costlier** than first stated.
+
+### M2 design
+
+10 000 records / 90 days · oldest-first deterministic eviction on `(first_seen,
+event_ids)` · idempotent by content key · read-only · every record carries corpus, arm,
+reason and confidence. Orphan records are **queryable, never triageable**, and must
+render visibly differently from incidents.
+
+> **These bounds are `ENGINEERING_DEFAULT`, not empirically optimised.** Set them from
+> real retention requirements.
+
+## 12. Residual risks
+
+| id | risk | severity | status | mitigation |
+|---|---|---|---|---|
+| **SEC-02** | E-ACTOR-INFRA is **information-theoretically ambiguous**: one campaign with N accounts and N campaigns sharing a host are identical at the input | MEDIUM | **ACCEPTED** | keep **OFF**; enable only with an authoritative account-linkage source — never inferred from usernames, hosts, IPs or proximity |
+| **SEC-03** | **Entity spoofing**: a chosen hostname is indistinguishable from a real one | MEDIUM | **ACCEPTED — trust boundary** | authenticate telemetry upstream; assembly cannot fix this |
+| **SEC-04** | **Density amplification**: cost is quadratic in events sharing an entity (exponent 1.887); `MAX_ENTITY_EVENTS = 1500` never binds at densities already costing gigabytes | MEDIUM | **OPEN** | bound the batch by density, not volume; monitor runtime and peak memory |
+| **SEC-05** | **Benign bridging**: a legitimate shared asset can still join two campaigns within MAX_SPAN | LOW | **ACCEPTED** | C1 bounds the span; the merge audit records the rule that fired |
+
+Two schema defects found and fixed in Phase 15: a whitespace-only `event_id` was
+accepted, and `float('inf')` became an actor literally named `"inf"`.
+
+## 13. REL-01 — the release blocker (Phase 17)
+
+| | |
+|---|---|
+| **Severity** | HIGH |
+| **Disposition** | **RELEASE_BLOCKER — open** |
+
+`services/graph/incidents.py` selects events on `fused_score` (anomaly-lift, **REJECTED**
+in Phases 5–7) while Phases 8–16 validated assembly on the **raw UEBA score**. **The
+validated configuration is not the shipped configuration**, so no security result above
+was measured on the shipped selector.
+
+**Corrective action:** make raw-UEBA percentile selection the production path, as a
+declared change with its own regression against the Phase 8–16 results — not a silent
+edit during a freeze.
+
+## 14. Residual risk statement (post-assessment)
+
+Assembly is deterministic, order-invariant, fail-closed, provenance-traceable and
+bounded, and it holds these properties under adversarial input. **Its residual risks are
+not corruption risks but visibility and cost risks**: an attacker cannot make PRAHARÍ say
+something false, but can make it say nothing (SEC-01, mitigated by M2), can choose the
+identifiers a rule keys on (SEC-02, SEC-03), and can make it expensive (SEC-04). These
+are accepted and documented, not silently patched.
