@@ -1,0 +1,5 @@
+{
+  "file": "experiments/phase16_preregistration.yaml",
+  "sha256": "c70cf46b184ba8b873a8a32bcfb062c496cf5a3f682b62ce21c5c4a3aea5d318",
+  "policy": "IMMUTABLE \u2014 amendments are new files, never edits"
+}

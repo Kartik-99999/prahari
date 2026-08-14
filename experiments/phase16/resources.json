@@ -1,0 +1,60 @@
+{
+  "samples": [
+    {
+      "events": 1000,
+      "mitigation": "M1",
+      "runtime_s": 0.0154,
+      "peak_memory_mb": 0.631,
+      "evidence_records": 1000,
+      "bounded": true,
+      "queue": null
+    },
+    {
+      "events": 1000,
+      "mitigation": "M2",
+      "runtime_s": 0.0159,
+      "peak_memory_mb": 0.722,
+      "evidence_records": 992,
+      "bounded": true,
+      "queue": {
+        "max_records": 10000,
+        "max_age_days": 90,
+        "size": 992,
+        "evicted": 8,
+        "rejected_duplicates": 0,
+        "bounded": true
+      }
+    },
+    {
+      "events": 10000,
+      "mitigation": "M1",
+      "runtime_s": 0.1616,
+      "peak_memory_mb": 6.299,
+      "evidence_records": 10000,
+      "bounded": true,
+      "queue": null
+    },
+    {
+      "events": 10000,
+      "mitigation": "M2",
+      "runtime_s": 0.1678,
+      "peak_memory_mb": 7.409,
+      "evidence_records": 9992,
+      "bounded": true,
+      "queue": {
+        "max_records": 10000,
+        "max_age_days": 90,
+        "size": 9992,
+        "evicted": 8,
+        "rejected_duplicates": 0,
+        "bounded": true
+      }
+    },
+    {
+      "events": 100000,
+      "status": "PERFORMANCE_TEST_UNAVAILABLE",
+      "reason": "above --max-events=10000"
+    }
+  ],
+  "note": "sizes not executed are recorded, never extrapolated; no production scalability is claimed"
+}

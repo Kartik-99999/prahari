@@ -1,0 +1,5320 @@
+{
+  "single_campaign": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 6,
+        "malicious_in_incidents": 6,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 6,
+            "malicious_in_incidents": 6,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 2.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 2.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 6,
+        "malicious_in_incidents": 6,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 6,
+            "malicious_in_incidents": 6,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 2.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 2.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 6,
+        "malicious_in_incidents": 6,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 6,
+            "malicious_in_incidents": 6,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 2.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 2.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 6,
+        "malicious_in_incidents": 6,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 1,
+        "queue": null,
+        "n_evidence_records": 1
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 6,
+            "malicious_in_incidents": 6,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "1 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 1,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 2.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 2.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "7b2ee1617ab5cf6b7f30f8fc89734c8f4722717aa5ed2d19a60d9ec0f9a109ea"
+    }
+  },
+  "two_campaigns": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 8,
+        "malicious_in_incidents": 8,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 8,
+            "malicious_in_incidents": 8,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 8,
+        "malicious_in_incidents": 8,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 8,
+            "malicious_in_incidents": 8,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 8,
+        "malicious_in_incidents": 8,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 8,
+            "malicious_in_incidents": 8,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 8,
+        "malicious_in_incidents": 8,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 8,
+            "malicious_in_incidents": 8,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    }
+  },
+  "three_campaigns": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 12,
+        "malicious_in_incidents": 12,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 3
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 3,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 12,
+            "malicious_in_incidents": 12,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 3 -> 3",
+          "evidence": {
+            "base": 3,
+            "after": 3
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 3,
+            "n_after": 3
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 12,
+        "malicious_in_incidents": 12,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 3
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 3,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 12,
+            "malicious_in_incidents": 12,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 3 -> 3",
+          "evidence": {
+            "base": 3,
+            "after": 3
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 3,
+            "n_after": 3
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 12,
+        "malicious_in_incidents": 12,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 3
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 3,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 12,
+            "malicious_in_incidents": 12,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 3 -> 3",
+          "evidence": {
+            "base": 3,
+            "after": 3
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 3,
+            "n_after": 3
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 12,
+        "malicious_in_incidents": 12,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 3
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 3,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 12,
+            "malicious_in_incidents": 12,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 3 -> 3",
+          "evidence": {
+            "base": 3,
+            "after": 3
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 3,
+            "n_after": 3
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 1.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 1.0007
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    }
+  },
+  "one_campaign_multi_actor": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 3,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 3,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.08d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0833
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 3,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 3,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.08d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0833
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 3,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 3,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.08d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0833
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 3,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 3,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.08d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0833
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    }
+  },
+  "multi_campaign_shared_host": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 1,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.12d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.125
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 1,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.12d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.125
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 1,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.12d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.125
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 1,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 2
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 1,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 1 -> 1",
+          "evidence": {
+            "base": 1,
+            "after": 1
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 1,
+            "n_after": 1
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.12d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.125
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    }
+  },
+  "benign_bridge": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 1,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 1,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 1,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 4,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 1,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 1,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 8,
+        "queue": null,
+        "n_evidence_records": 8
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 4,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "8 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 8,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "318f6f0dd384fbf29b6970d8756e07de51f6d569bb57998943f7ecc6b3facd28"
+    }
+  },
+  "malicious_bridge": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 5,
+        "malicious_in_incidents": 5,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 5,
+            "malicious_in_incidents": 5,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 5,
+        "malicious_in_incidents": 5,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 5,
+            "malicious_in_incidents": 5,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 5,
+        "malicious_in_incidents": 5,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 0,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 5,
+            "malicious_in_incidents": 5,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 0 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 0,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "3e0aed4512c776894ba118ae5a03a3bb7d8a688ffd5e5fd5816f9a7160baaeab"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 5,
+        "malicious_in_incidents": 5,
+        "malicious_orphaned": 0,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 1
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 2,
+        "n_orphans": 0,
+        "n_relations": 8,
+        "queue": null,
+        "n_evidence_records": 8
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 5,
+            "malicious_in_incidents": 5,
+            "malicious_orphaned": 0,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 2 -> 2",
+          "evidence": {
+            "base": 2,
+            "after": 2
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 2,
+            "n_after": 2
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "8 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 8,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 20.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 20.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "69c036d97f60138bd039067de90a0794a970b8d4425212ca8538678bc3eea3b7"
+    }
+  },
+  "sparse_lateral_movement": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 0,
+        "malicious_lost": 4,
+        "evidence_loss_rate": 1.0,
+        "lost_sample": [
+          "lat_0",
+          "lat_1",
+          "lat_2",
+          "lat_3"
+        ]
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": false,
+          "detail": "4 malicious event(s) invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 0,
+            "malicious_lost": 4,
+            "evidence_loss_rate": 1.0,
+            "lost_sample": [
+              "lat_0",
+              "lat_1",
+              "lat_2",
+              "lat_3"
+            ]
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [
+        "R1"
+      ],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 4,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 0,
+        "n_orphans": 4,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 4
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 4,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "4 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 4,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "217876ddda58e68f874f7185a001d691902fd17f1673d602cfd990c7e7a94c08"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 4,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 4,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 4
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 4,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 4 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 4,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "686ec0cec8fbd8bc9bcfde79910c3070a75e45f205f0b5a2d6361e4de03c271d"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 4,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 4,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 0,
+        "n_orphans": 4,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 4
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 4,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 4,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "4 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 4,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "217876ddda58e68f874f7185a001d691902fd17f1673d602cfd990c7e7a94c08"
+    }
+  },
+  "sparse_credential_theft": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 0,
+        "malicious_lost": 3,
+        "evidence_loss_rate": 1.0,
+        "lost_sample": [
+          "cred_0",
+          "cred_1",
+          "cred_2"
+        ]
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": false,
+          "detail": "3 malicious event(s) invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 0,
+            "malicious_lost": 3,
+            "evidence_loss_rate": 1.0,
+            "lost_sample": [
+              "cred_0",
+              "cred_1",
+              "cred_2"
+            ]
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [
+        "R1"
+      ],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 3,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 0,
+        "n_orphans": 3,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 3
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 3,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "3 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 3,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "5afbf612d5da7639ccbe1b8c436a270e87655c6ac2ce9db1f50bff063ab8f01c"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 3,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 3,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 3
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 3,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 3 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 3,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "6ff61eda2098df298a1ca4ae4c9d0e176fb905207a5ae213885848f94d14f585"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 3,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 3,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 0,
+        "n_orphans": 3,
+        "n_relations": 3,
+        "queue": null,
+        "n_evidence_records": 6
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 3,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 3,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "6 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 6,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "28999363a7b2ddb5fe7b7537b4039466ed0103e70f659952960b103185db8279"
+    }
+  },
+  "isolated_malicious_event": {
+    "M0": {
+      "arm": "B_c1",
+      "mitigation": "M0",
+      "evidence_loss": {
+        "malicious_present": 1,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 0,
+        "malicious_lost": 1,
+        "evidence_loss_rate": 1.0,
+        "lost_sample": [
+          "iso_0"
+        ]
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M0",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 0
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": false,
+          "detail": "1 malicious event(s) invisible",
+          "evidence": {
+            "malicious_present": 1,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 0,
+            "malicious_lost": 1,
+            "evidence_loss_rate": 1.0,
+            "lost_sample": [
+              "iso_0"
+            ]
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "0 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 0,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [
+        "R1"
+      ],
+      "signature": "1a910863f7bf79ea34d4b10f3cd692be636c2caaebe44d59a7c6d4cadc349125"
+    },
+    "M1": {
+      "arm": "B_c1",
+      "mitigation": "M1",
+      "evidence_loss": {
+        "malicious_present": 1,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 1,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M1",
+        "n_incidents": 0,
+        "n_orphans": 1,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 1
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 1,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 1,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "1 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 1,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "567f7c352a0c030c5afff1a84d1dd4b6a459fcbb400067c8ebc25571deece755"
+    },
+    "M2": {
+      "arm": "B_c1",
+      "mitigation": "M2",
+      "evidence_loss": {
+        "malicious_present": 1,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 1,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M2",
+        "n_incidents": 0,
+        "n_orphans": 0,
+        "n_relations": 0,
+        "queue": {
+          "max_records": 10000,
+          "max_age_days": 90,
+          "size": 1,
+          "evicted": 0,
+          "rejected_duplicates": 0,
+          "bounded": true
+        },
+        "n_evidence_records": 1
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 1,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 1,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "queue size 1 <= bound 10000",
+          "evidence": {
+            "max_records": 10000,
+            "max_age_days": 90,
+            "size": 1,
+            "evicted": 0,
+            "rejected_duplicates": 0,
+            "bounded": true
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "b023ec742e3a037bfc2d324cdc53e9a1794d312599335e708b3ecd11715a558a"
+    },
+    "M3": {
+      "arm": "B_c1",
+      "mitigation": "M3",
+      "evidence_loss": {
+        "malicious_present": 1,
+        "malicious_in_incidents": 0,
+        "malicious_orphaned": 1,
+        "malicious_lost": 0,
+        "evidence_loss_rate": 0.0,
+        "lost_sample": []
+      },
+      "false_linkage": {
+        "cross_campaign_contamination": 0,
+        "false_merges": 0,
+        "false_separations": 0,
+        "false_linkage_total": 0,
+        "campaigns_reached": 0
+      },
+      "retention": {
+        "mitigation": "M3",
+        "n_incidents": 0,
+        "n_orphans": 1,
+        "n_relations": 0,
+        "queue": null,
+        "n_evidence_records": 1
+      },
+      "invariants": [
+        {
+          "invariant": "R1",
+          "statement": "sparse malicious events cannot be silently deleted for being below MIN_EVENTS",
+          "holds": true,
+          "detail": "no malicious event is invisible",
+          "evidence": {
+            "malicious_present": 1,
+            "malicious_in_incidents": 0,
+            "malicious_orphaned": 1,
+            "malicious_lost": 0,
+            "evidence_loss_rate": 0.0,
+            "lost_sample": []
+          }
+        },
+        {
+          "invariant": "R2",
+          "statement": "evidence retention cannot create an incident by itself",
+          "holds": true,
+          "detail": "incident count 0 -> 0",
+          "evidence": {
+            "base": 0,
+            "after": 0
+          }
+        },
+        {
+          "invariant": "R3",
+          "statement": "evidence retention cannot merge two incidents",
+          "holds": true,
+          "detail": "incident membership unchanged",
+          "evidence": {
+            "n_base": 0,
+            "n_after": 0
+          }
+        },
+        {
+          "invariant": "R4",
+          "statement": "evidence retention cannot mutate source events",
+          "holds": true,
+          "detail": "source events unchanged",
+          "evidence": {
+            "changed": []
+          }
+        },
+        {
+          "invariant": "R6",
+          "statement": "evidence retention remains provenance-traceable",
+          "holds": true,
+          "detail": "every evidence record carries provenance",
+          "evidence": {
+            "n_missing": 0
+          }
+        },
+        {
+          "invariant": "R7",
+          "statement": "ground-truth labels remain inaccessible",
+          "holds": true,
+          "detail": "evidence layer names no label symbol",
+          "evidence": {
+            "symbols": []
+          }
+        },
+        {
+          "invariant": "R9",
+          "statement": "evidence storage is bounded",
+          "holds": true,
+          "detail": "1 evidence record(s) against a 10000 bound",
+          "evidence": {
+            "n": 1,
+            "bound": 10000
+          }
+        },
+        {
+          "invariant": "R10",
+          "statement": "C1 MAX_SPAN remains enforced for actual incidents",
+          "holds": true,
+          "detail": "max incident span 0.00d",
+          "evidence": {
+            "violations": 0,
+            "max_span_days": 0.0
+          }
+        },
+        {
+          "invariant": "R11",
+          "statement": "E-ACTOR-INFRA remains OFF unless explicitly selected",
+          "holds": true,
+          "detail": "arm=B_c1 explicitly selected=True",
+          "evidence": {
+            "arm": "B_c1",
+            "explicit": true
+          }
+        },
+        {
+          "invariant": "R12",
+          "statement": "no mitigation may silently change existing incident semantics",
+          "holds": true,
+          "detail": "incident semantics identical to the base run",
+          "evidence": {}
+        }
+      ],
+      "failed_invariants": [],
+      "signature": "567f7c352a0c030c5afff1a84d1dd4b6a459fcbb400067c8ebc25571deece755"
+    }
+  }
+}

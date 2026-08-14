@@ -1,0 +1,77 @@
+{
+  "mutations": [
+    {
+      "mutation": "orphan promoted to an incident",
+      "invariant": "R2",
+      "detected": true,
+      "detail": "incident count 0 -> 1"
+    },
+    {
+      "mutation": "orphan merges two incidents",
+      "invariant": "R3",
+      "detected": true,
+      "detail": "incident membership altered"
+    },
+    {
+      "mutation": "evidence layer mutates a source event",
+      "invariant": "R4",
+      "detected": true,
+      "detail": "mutated: ['ts']"
+    },
+    {
+      "mutation": "non-deterministic evidence output",
+      "invariant": "R5",
+      "detected": true,
+      "detail": "2 distinct evidence signature(s) over 2 runs"
+    },
+    {
+      "mutation": "deterministic output (control)",
+      "invariant": "R5",
+      "detected": false,
+      "detail": "1 distinct evidence signature(s) over 2 runs"
+    },
+    {
+      "mutation": "evidence record without provenance",
+      "invariant": "R6",
+      "detected": true,
+      "detail": "3 record(s) without provenance"
+    },
+    {
+      "mutation": "labels reachable from the evidence layer",
+      "invariant": "R7",
+      "detected": true,
+      "detail": "label symbols present in _poisoned_layer.py: ['campaign_of']"
+    },
+    {
+      "mutation": "clean evidence layer (control)",
+      "invariant": "R7",
+      "detected": false,
+      "detail": "layer.py names no label symbol"
+    },
+    {
+      "mutation": "duplicate amplification",
+      "invariant": "R8",
+      "detected": true,
+      "detail": "evidence records 1 -> 60 under 2x duplication (ratio 60.00)"
+    },
+    {
+      "mutation": "unbounded queue",
+      "invariant": "R9",
+      "detected": true,
+      "detail": "queue size 30 EXCEEDS bound 2"
+    },
+    {
+      "mutation": "MAX_SPAN bypassed for an incident",
+      "invariant": "R10",
+      "detected": true,
+      "detail": "1 incident(s) exceed MAX_SPAN"
+    },
+    {
+      "mutation": "incident semantics silently changed",
+      "invariant": "R12",
+      "detected": true,
+      "detail": "M1 altered incident membership: 0 -> 1 incidents"
+    }
+  ],
+  "missed": 0
+}
