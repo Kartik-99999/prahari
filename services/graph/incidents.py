@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Prahari incident assembly — ranked incidents from fused weak signals.
+"""Prahari incident assembly — ranked incidents from high-scoring events.
 
-Takes events whose fused_score ≥ τ, restricts the event-similarity graph to
-them, finds connected components, then MERGES components that share a key entity
+Takes events whose RAW UEBA percentile rank ≥ τ, restricts the event-similarity
+graph to them, finds connected components, then MERGES components that share a
+key entity
 (user / host / external IP) within the campaign window (so a low-and-slow chain
 whose stages are >48h apart is reassembled into a single incident). Each
 incident is scored and ranked; the top incident should be the full kill chain.
@@ -16,6 +17,24 @@ incident_score (documented):
 
 Persists (:Incident) nodes + (:Incident)-[:INVOLVES]->(entity) edges into Neo4j
 and writes data/incidents.json with full detail.
+
+Candidate selection (SENTINEL Phase 18, REL-01)
+-----------------------------------------------
+This module used to select candidates on `fused_score` — the anomaly-lift score
+produced by `fuse.py:run_fusion()`. SENTINEL Phases 5-7 refuted anomaly-lift,
+and every assembly, security and evidence result in Phases 8-16 was validated
+on the RAW UEBA percentile rank instead. The shipped path therefore did not
+match the validated path.
+
+Production now selects with `select_candidates()`: the raw UEBA percentile rank
+thresholded at TAU. There is deliberately NO fallback to `fused_score` — if the
+raw score is unavailable the module raises rather than silently reinstating a
+refuted component.
+
+Assembly itself is UNCHANGED. Only the way the candidate set arrives changed.
+Callers that deliberately measure a different arm (the fusion evaluators, the
+research harnesses) pass their event set explicitly via `assemble(events=...)`,
+so every call site now states which selector it used.
 """
 
 from __future__ import annotations
@@ -27,7 +46,9 @@ from datetime import timedelta
 from pathlib import Path
 
 import networkx as nx
+import numpy as np
 import pandas as pd
+from scipy.stats import rankdata
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
@@ -43,7 +64,7 @@ from services.graph.schema import get_driver  # noqa: E402
 
 DEFAULT_INCIDENTS = _REPO_ROOT / "data" / "incidents.json"
 
-TAU = 0.90  # fused_score threshold for candidate events
+TAU = 0.90  # raw-UEBA percentile threshold for candidate events (UNCHANGED value)
 CAMPAIGN_WINDOW = timedelta(days=30)  # merge components within this temporal span
 KEY_KINDS = {"host", "extip"}  # entities used to merge components
 MIN_EVENTS = 2  # drop singleton candidates
@@ -57,6 +78,50 @@ W_HOSTS, W_EXTDST, W_LATERAL, W_SPAN = 3.0, 4.0, 12.0, 0.2
 ANOM_BASELINE = 0.6
 
 
+class CandidateSelectionUnavailable(RuntimeError):
+    """The validated raw-UEBA selection cannot be performed.
+
+    Raised INSTEAD of falling back to `fused_score`. A fallback would silently
+    reintroduce anomaly-lift — the component Phases 5-7 refuted and that no
+    assembly result was ever validated against — precisely when the operator is
+    least likely to notice. Failing loudly is the safer behaviour.
+    """
+
+
+def ueba_percentile(anomaly) -> np.ndarray:
+    """Percentile rank of the raw UEBA score — the validated selector.
+
+    Identical to the research operator `F_ueba_only`
+    (`rankdata(x, method="average") / len(x)`), so the shipped selection is the
+    selection Phases 8-16 measured.
+    """
+    a = np.asarray(anomaly, dtype=float)
+    return rankdata(a, method="average") / len(a)
+
+
+def select_candidates(df: pd.DataFrame, tau: float = TAU) -> set[str]:
+    """The events production hands to assembly. Raw UEBA percentile ≥ tau.
+
+    No fusion, no fallback: this reads `anomaly_score` and nothing else.
+    """
+    if "anomaly_score" not in df.columns:
+        raise CandidateSelectionUnavailable(
+            "raw UEBA selection requires an 'anomaly_score' column; refusing to "
+            "fall back to fused_score (anomaly-lift was REFUTED in Phases 5-7)"
+        )
+    a = df["anomaly_score"].to_numpy(dtype=float)
+    if a.size == 0:
+        raise CandidateSelectionUnavailable(
+            "raw UEBA selection requires at least one event; got an empty frame"
+        )
+    if not np.isfinite(a).all():
+        raise CandidateSelectionUnavailable(
+            "anomaly_score contains non-finite values; a percentile rank over "
+            "NaN/inf is not a meaningful operating point"
+        )
+    return set(df.loc[ueba_percentile(a) >= tau, "event_id"])
+
+
 def _interval_gap(a1, a2, b1, b2) -> timedelta:
     """Gap between two [start,end] intervals (zero if they overlap)."""
     if a2 < b1:
@@ -66,11 +131,24 @@ def _interval_gap(a1, a2, b1, b2) -> timedelta:
     return timedelta(0)
 
 
-def assemble(df: pd.DataFrame, entities: dict, g: nx.Graph) -> list[dict]:
+def assemble(
+    df: pd.DataFrame,
+    entities: dict,
+    g: nx.Graph,
+    *,
+    events: set[str] | None = None,
+) -> list[dict]:
+    """Assemble incidents. The merging and scoring logic is UNCHANGED.
+
+    `events` names an EXACT candidate set and exists for callers that measure a
+    specific arm — the fusion evaluators that produce the historical baseline
+    claims, and the Phase 8-16 research harnesses. Production passes nothing and
+    gets the validated raw-UEBA selection.
+    """
     ts = dict(zip(df["event_id"], df["ts_dt"]))
     anomaly = dict(zip(df["event_id"], df["anomaly_score"]))
 
-    high = set(df.loc[df["fused_score"] >= TAU, "event_id"])
+    high = set(events) if events is not None else select_candidates(df)
     sub = g.subgraph(high)
     raw_components = [set(c) for c in nx.connected_components(sub)]
 
@@ -242,19 +320,16 @@ def main() -> None:
     args = ap.parse_args()
 
     df, entities = load_event_data()
-    # bring in fused_score (written by fuse.py into the scores CSV)
-    fused = pd.read_csv(_REPO_ROOT / "data" / "ueba_scores.csv")[
-        ["event_id", "fused_score"]
-    ]
-    df = df.merge(fused, on="event_id", how="left")
+    # Phase 18 / REL-01: no fused_score merge. Selection is raw UEBA only, so
+    # the incident path no longer reads anything fusion produced.
     gent = graph_entities(entities, df)
     idf = compute_idf(gent, len(df))
     g = build_similarity_graph(df, gent, idf)
     incidents = assemble(df, entities, g)
 
     print(
-        f"τ={TAU}  candidate high-fused events: "
-        f"{int((df['fused_score'] >= TAU).sum())}"
+        f"τ={TAU}  candidate events (raw UEBA percentile): "
+        f"{len(select_candidates(df))}"
     )
     print(f"incidents raised: {len(incidents)}\n")
     print(f"{'id':<8}{'score':>8}{'n_ev':>6}{'hosts':>6}{'lat':>5}{'extdst':>7}  span")
