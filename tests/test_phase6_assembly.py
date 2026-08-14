@@ -210,13 +210,31 @@ def test_frozen_assembly_parameters_unchanged():
     assert fuse.PR_ALPHA == 0.85
 
 
-def test_assembly_reads_fused_score_only_for_selection():
-    """The structural claim this phase rests on, asserted against the source."""
+def test_assembly_has_exactly_one_selection_channel():
+    """Phase 6's structural claim, re-asserted after Phase 18 changed the score.
+
+    Phase 6 found that fusion reached assembly through exactly ONE line — a
+    single comparison of `fused_score` to TAU — which is why fusion had no
+    incident-assembly channel and an identical event set produced byte-identical
+    incidents. That finding is historical and stands.
+
+    Phase 18 (REL-01) replaced the refuted anomaly-lift score with the validated
+    raw-UEBA selection. The *structure* Phase 6 measured is unchanged: assembly
+    still has exactly one selection channel, and it is still the only place a
+    score can influence membership. Only the score flowing through it changed,
+    so this test now asserts the same structural property against the new
+    selector, and asserts that fused_score no longer reaches assembly at all.
+    """
     src = (REPO / "services" / "graph" / "incidents.py").read_text()
     body = src[src.index("def assemble("):src.index("def _build_incident(")]
-    uses = [ln for ln in body.splitlines() if "fused_score" in ln]
-    assert len(uses) == 1, f"assemble() reads fused_score in {len(uses)} places: {uses}"
-    assert "TAU" in uses[0]
+
+    assert "fused_score" not in body, (
+        "assemble() still reads fused_score — REL-01 would be reintroduced")
+
+    sel = [ln for ln in body.splitlines()
+           if "select_candidates" in ln or "events is not None" in ln]
+    assert len(sel) == 1, f"expected ONE selection channel, found {len(sel)}: {sel}"
+    assert "select_candidates(df)" in sel[0]
 
 
 # ------------------------------------------------------------------ 11 + 12

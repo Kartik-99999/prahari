@@ -164,27 +164,43 @@ def test_selection_path_is_measured_from_the_shipped_file():
     assert (_REPO_ROOT / s["file"]).exists()
 
 
-def test_shipped_selector_does_not_match_validated_selector():
-    """The uncomfortable result. Phases 8-16 validated F_ueba_only; production
-    thresholds anomaly-lift fused_score. Do not relax this to look finished."""
+def test_shipped_selector_matches_validated_selector():
+    """Phase 17 asserted this was FALSE — that was REL-01, the release blocker.
+
+    Phase 18 reconciled the production path, so the assertion inverts. The Phase
+    17 finding is not erased: it was real, it blocked the release, and the audit
+    below still fires REL-01 the moment fused_score returns to the selector.
+    """
     s = AUD.selection_path()
-    assert s["selects_on_fused_score"] is True
-    assert s["matches_validated_configuration"] is False
+    assert s["selects_on_fused_score"] is False
+    assert s["raw_ueba_selector_present"] is True
+    assert s["selector_fails_closed"] is True
+    assert s["silent_fusion_fallback"] is False
+    assert s["matches_validated_configuration"] is True
 
 
-def test_audit_raises_rel01_for_the_selector_mismatch():
-    ids = {f["id"] for f in AUD.audit()["findings"]}
-    assert "REL-01" in ids
+def test_audit_raises_no_rel01_after_reconciliation():
+    assert "REL-01" not in {f["id"] for f in AUD.audit()["findings"]}
 
 
-def test_rel01_is_a_release_blocker_with_one_corrective_action():
-    f = next(x for x in AUD.audit()["findings"] if x["id"] == "REL-01")
+def test_audit_still_raises_rel01_if_fusion_returns(monkeypatch):
+    """MUTATION CONTROL: REL-01 must be a live measurement, not a past verdict.
+
+    Reintroduce the defect and the finding must come back with it — otherwise
+    Phase 18 would merely have deleted the alarm rather than fixed the wiring.
+    """
+    broken = {**AUD.selection_path(),
+              "selects_on_fused_score": True,
+              "matches_validated_configuration": False}
+    monkeypatch.setattr(AUD, "selection_path", lambda: broken)
+    a = AUD.audit()
+    f = next(x for x in a["findings"] if x["id"] == "REL-01")
     assert f["severity"] == "HIGH" and f["disposition"] == "RELEASE_BLOCKER"
-    assert "incidents.py" in f["corrective_action"]
+    assert a["release_status"] == "RELEASE_BLOCKED"
 
 
 def test_audit_clears_rel01_when_the_path_matches(monkeypatch):
-    """PASSING CONTROL: the finding must disappear when the defect does."""
+    """PASSING CONTROL: retained from Phase 17, now the shipped state."""
     ok = {**AUD.selection_path(), "matches_validated_configuration": True}
     monkeypatch.setattr(AUD, "selection_path", lambda: ok)
     a = AUD.audit()
@@ -192,8 +208,8 @@ def test_audit_clears_rel01_when_the_path_matches(monkeypatch):
     assert a["release_status"] == "RELEASE_CANDIDATE"
 
 
-def test_release_status_is_blocked():
-    assert AUD.audit()["release_status"] == "RELEASE_BLOCKED"
+def test_release_status_is_candidate():
+    assert AUD.audit()["release_status"] == "RELEASE_CANDIDATE"
 
 
 # --------------------------------------------------------------------------
@@ -329,15 +345,15 @@ def test_explicitly_not_claimed(phrase):
     assert phrase in CFG.NOT_CLAIMED
 
 
-def test_final_report_builds_and_reports_the_blocker():
+def test_final_report_builds_and_reports_no_blocker():
     d = REPORT.build()
-    assert d["release_status"] == "RELEASE_BLOCKED"
-    assert d["architecture_status"] == "ARCHITECTURE_FROZEN_WITH_BLOCKER"
-    assert "incidents.py" in d["next_action"]
+    assert d["release_status"] == "RELEASE_CANDIDATE"
+    assert d["architecture_status"] == "ARCHITECTURE_FROZEN"
+    assert d["next_action"] is None
 
 
-def test_final_report_has_exactly_one_blocker():
-    assert len(AUD.audit()["findings"]) == 1
+def test_final_report_has_no_blockers():
+    assert AUD.audit()["findings"] == []
 
 
 # --------------------------------------------------------------------------
