@@ -1,0 +1,337 @@
+{
+  "production_config_sha256": "55b8b99a8ec2b3da1429ef8f762b7406f6aa46ef7b6eb06ddf6a5cde58656e80",
+  "parameters": {
+    "match": true,
+    "mismatches": {},
+    "live": {
+      "TAU": 0.9,
+      "CAMPAIGN_WINDOW_days": 30,
+      "MIN_EVENTS": 2,
+      "OP1_WINDOW_hours": 48.0,
+      "MAX_ENTITY_EVENTS": 1500,
+      "PR_ALPHA": 0.85
+    }
+  },
+  "component_matrix": {
+    "MLP-AE": "REJECTED",
+    "GRU": "REJECTED",
+    "LSTM": "REJECTED",
+    "Transformer": "REJECTED",
+    "GCN": "REJECTED",
+    "random graph controls": "RESEARCH_ONLY",
+    "degree-preserving controls": "RESEARCH_ONLY",
+    "anomaly-lift": "REJECTED",
+    "fusion operators (F0-F5b)": "RESEARCH_ONLY",
+    "F_ueba_only (no-fusion selector)": "RESEARCH_ONLY",
+    "E-ACTOR-INFRA": "DISABLED",
+    "M1 orphan observations": "RESEARCH_ONLY",
+    "M2 bounded evidence queue": "PRODUCTION",
+    "M3 evidence relations": "RESEARCH_ONLY",
+    "C1 MAX_SPAN": "PRODUCTION",
+    "experimental graph variants": "RESEARCH_ONLY",
+    "torch": "RESEARCH_ONLY"
+  },
+  "claim_matrix": [
+    {
+      "claim": "detector reproducibility",
+      "evidence": "Phase 0: 28 claims re-derivable",
+      "tier": "-",
+      "status": "SUPPORTED",
+      "scope": "repository",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "detector generalization",
+      "evidence": "Phase 11: HAI ROC-AUC 0.871, PR 17x baseline",
+      "tier": "TIER 1",
+      "status": "SUPPORTED",
+      "scope": "one OT HIL capture",
+      "limitation": "no TIER 3 data",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "calibration transfer",
+      "evidence": "Phase 11: realised FPR 0.45x-1.33x of requested",
+      "tier": "TIER 2",
+      "status": "REFUTED",
+      "scope": "CIC, HAI",
+      "limitation": "-",
+      "production_implication": "set the operating point locally"
+    },
+    {
+      "claim": "deterministic assembly",
+      "evidence": "Phases 8-16",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "synthetic",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "label isolation",
+      "evidence": "Phases 12-16",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "all",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "provenance and audit",
+      "evidence": "Phase 15: 15/15 manifests traceable",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "all",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "MAX_SPAN enforcement",
+      "evidence": "Phases 8, 15, 16",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "all",
+      "limitation": "-",
+      "production_implication": "ship (C1 ON)"
+    },
+    {
+      "claim": "C1 temporal integrity",
+      "evidence": "Phase 8: 69.7/73.6/88.6d violations removed",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "synthetic",
+      "limitation": "MIN_EVENTS stranding",
+      "production_implication": "ship with M2"
+    },
+    {
+      "claim": "C1 external generalization",
+      "evidence": "no corpus exists",
+      "tier": "-",
+      "status": "UNVERIFIED",
+      "scope": "-",
+      "limitation": "PUBLIC_INCIDENT_CORPUS_UNAVAILABLE",
+      "production_implication": "do not claim"
+    },
+    {
+      "claim": "shared-infrastructure separation",
+      "evidence": "Phases 9-10: 44 edges, 100% one host",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "synthetic",
+      "limitation": "no arm Pareto-dominates",
+      "production_implication": "opt-in only"
+    },
+    {
+      "claim": "E-ACTOR-INFRA multi-actor safety",
+      "evidence": "Phase 14: B and C identical at input",
+      "tier": "TIER 0",
+      "status": "REFUTED",
+      "scope": "synthetic",
+      "limitation": "information limit",
+      "production_implication": "keep OFF"
+    },
+    {
+      "claim": "E-ACTOR-INFRA generalization",
+      "evidence": "no actor-labelled corpus",
+      "tier": "-",
+      "status": "UNVERIFIED",
+      "scope": "-",
+      "limitation": "no corpus",
+      "production_implication": "keep OFF"
+    },
+    {
+      "claim": "sparse evidence retention",
+      "evidence": "Phase 16: EVIDENCE_LOSS 4->0, FALSE_LINKAGE +0",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "synthetic",
+      "limitation": "bounds not optimised",
+      "production_implication": "ship M2"
+    },
+    {
+      "claim": "adversarial determinism",
+      "evidence": "Phase 15: 2265 checks, 0 structural failures",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "25 attacks x 5 targets x 3 arms",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "security invariants S1-S16",
+      "evidence": "Phases 15-16",
+      "tier": "TIER 0",
+      "status": "SUPPORTED",
+      "scope": "all",
+      "limitation": "-",
+      "production_implication": "ship"
+    },
+    {
+      "claim": "fusion benefit",
+      "evidence": "Phases 5-7: zero weak signals, delta-TP = 0",
+      "tier": "TIER 0",
+      "status": "REFUTED",
+      "scope": "all scenarios",
+      "limitation": "-",
+      "production_implication": "OFF"
+    },
+    {
+      "claim": "anomaly-lift benefit",
+      "evidence": "Phase 5: buries 69/87/100% of malicious events",
+      "tier": "TIER 0",
+      "status": "REFUTED",
+      "scope": "all scenarios",
+      "limitation": "-",
+      "production_implication": "RETIRE (see REL-01)"
+    },
+    {
+      "claim": "temporal deep-learning benefit",
+      "evidence": "Phase 2: ordering unused",
+      "tier": "TIER 0",
+      "status": "REFUTED",
+      "scope": "3 datasets",
+      "limitation": "-",
+      "production_implication": "OFF"
+    },
+    {
+      "claim": "GNN production benefit",
+      "evidence": "Phases 3-4: zero-param statistic beat the GCN",
+      "tier": "TIER 0",
+      "status": "REFUTED",
+      "scope": "4 domains",
+      "limitation": "-",
+      "production_implication": "OFF"
+    },
+    {
+      "claim": "OT topology generalization",
+      "evidence": "HAI has no entity structure",
+      "tier": "-",
+      "status": "UNVERIFIED",
+      "scope": "-",
+      "limitation": "no external topology corpus",
+      "production_implication": "do not claim"
+    },
+    {
+      "claim": "independent assembly validation",
+      "evidence": "Phases 11-14",
+      "tier": "-",
+      "status": "BLOCKED",
+      "scope": "-",
+      "limitation": "every real corpus fails the capabilities",
+      "production_implication": "do not claim"
+    },
+    {
+      "claim": "baseline-v2 promotion",
+      "evidence": "requires external assembly validation",
+      "tier": "-",
+      "status": "NOT_JUSTIFIED",
+      "scope": "-",
+      "limitation": "-",
+      "production_implication": "do not promote"
+    }
+  ],
+  "claim_summary": {
+    "SUPPORTED": 11,
+    "REFUTED": 6,
+    "UNVERIFIED": 3,
+    "BLOCKED": 1,
+    "NOT_JUSTIFIED": 1
+  },
+  "residual_risks": [
+    {
+      "id": "SEC-01",
+      "risk": "sparse-attack evidence loss (100% under every arm)",
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "mitigation": "M2 evidence layer; EVIDENCE_LOSS 4->0, FALSE_LINKAGE +0"
+    },
+    {
+      "id": "SEC-02",
+      "risk": "E-ACTOR-INFRA is information-theoretically ambiguous",
+      "severity": "MEDIUM",
+      "status": "ACCEPTED",
+      "mitigation": "keep OFF; enable only with an authoritative linkage source"
+    },
+    {
+      "id": "SEC-03",
+      "risk": "entity spoofing (unauthenticated identifiers)",
+      "severity": "MEDIUM",
+      "status": "ACCEPTED",
+      "mitigation": "trust boundary; authenticate telemetry upstream"
+    },
+    {
+      "id": "SEC-04",
+      "risk": "density amplification (quadratic, exponent 1.887)",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "mitigation": "bound batches by density; monitor runtime and peak memory"
+    },
+    {
+      "id": "SEC-05",
+      "risk": "benign bridging within MAX_SPAN",
+      "severity": "LOW",
+      "status": "ACCEPTED",
+      "mitigation": "C1 bounds the span; the merge audit records the rule"
+    },
+    {
+      "id": "REL-01",
+      "risk": "shipped selector uses REJECTED anomaly-lift fused_score",
+      "severity": "HIGH",
+      "status": "OPEN - RELEASE BLOCKER",
+      "mitigation": "declare raw-UEBA selection with its own regression"
+    }
+  ],
+  "measured_scale": [
+    {
+      "events": 1000,
+      "hosts": 50,
+      "seconds": 0.29,
+      "peak_gb": 0.0115
+    },
+    {
+      "events": 5000,
+      "hosts": 5,
+      "seconds": 80.8,
+      "peak_gb": 2.88
+    },
+    {
+      "events": 10000,
+      "hosts": 10,
+      "seconds": 172.0,
+      "peak_gb": 5.76
+    }
+  ],
+  "scale_untested": [
+    "100000",
+    "1000000"
+  ],
+  "not_claimed": [
+    "universal OT detection",
+    "universal OT topology benefit",
+    "external incident-assembly generalization",
+    "external C1 generalization",
+    "external E-ACTOR-INFRA validity",
+    "a universal 10% operating point",
+    "production scalability beyond tested limits (10k events / 5.76 GB)",
+    "autonomous SOC operation",
+    "GNN superiority",
+    "temporal deep-learning superiority",
+    "fusion superiority",
+    "anomaly-lift superiority"
+  ],
+  "findings": [
+    {
+      "id": "REL-01",
+      "severity": "HIGH",
+      "title": "shipped pipeline selects events on anomaly-lift fused_score, a REJECTED component",
+      "detail": "services/graph/incidents.py requires a fused_score column and thresholds it at TAU. fused_score is produced by services/graph/fuse.py run_fusion(), which computes the anomaly-lift ratio. Phases 5-7 refuted anomaly-lift and fusion; Phases 8-16 validated assembly using the RAW UEBA score (F_ueba_only). The validated configuration is therefore NOT the shipped configuration.",
+      "impact": "production event selection uses a mechanism the project's own evidence found harmful, and no assembly result in Phases 8-16 was measured on the shipped selector",
+      "disposition": "RELEASE_BLOCKER",
+      "corrective_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
+    }
+  ],
+  "release_status": "RELEASE_BLOCKED",
+  "architecture_status": "ARCHITECTURE_FROZEN_WITH_BLOCKER",
+  "next_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
+}

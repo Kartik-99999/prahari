@@ -1,0 +1,190 @@
+{
+  "git_revision": "8ae402b745c22aaae665b747011bfa5e8e008df6",
+  "config_sha256": "55b8b99a8ec2b3da1429ef8f762b7406f6aa46ef7b6eb06ddf6a5cde58656e80",
+  "production_config": {
+    "defaults": {
+      "detector": {
+        "value": "UEBA (classical, unsupervised)",
+        "status": "PRODUCTION",
+        "evidence": "Phase 0 baseline; Phase 11 external ROC-AUC 0.871 on HAI"
+      },
+      "fusion": {
+        "value": "OFF",
+        "status": "REJECTED",
+        "evidence": "Phases 5-7: recovers ZERO weak signals, no incident-assembly channel, delta-TP = 0 at every coverage target"
+      },
+      "anomaly_lift": {
+        "value": "RETIRED",
+        "status": "REJECTED",
+        "evidence": "Phase 5: weakest fusion operator tested; buries 69/87/100% of malicious events below benign p99"
+      },
+      "gnn": {
+        "value": "OFF",
+        "status": "REJECTED",
+        "evidence": "Phases 3-4: a zero-parameter graph statistic beat the GCN; a random graph reproduced the apparent insider gain"
+      },
+      "temporal_neural_models": {
+        "value": "OFF",
+        "status": "REJECTED",
+        "evidence": "Phase 2: temporal ordering did not justify the complexity"
+      },
+      "c1_max_span": {
+        "value": "ON",
+        "status": "PRODUCTION",
+        "evidence": "Phase 8: removes every transitive temporal violation; Phase 10: byte-identical on s1/s2/OT"
+      },
+      "e_actor_infra": {
+        "value": "OFF",
+        "status": "DISABLED",
+        "evidence": "Phase 14: splits one campaign into one incident per compromised account for every N>=2; Phase 15 SEC-02",
+        "condition": "may be considered ONLY where an authoritative account-linkage source exists \u2014 never inferred from usernames, hosts, IPs, graph proximity or co-occurrence"
+      },
+      "m2_evidence_queue": {
+        "value": "ON",
+        "status": "PRODUCTION",
+        "evidence": "Phase 16: EVIDENCE_LOSS 4->0 with FALSE_LINKAGE increase 0"
+      },
+      "m1_orphan_only": {
+        "value": "OFF",
+        "status": "RESEARCH_ONLY",
+        "evidence": "Phase 16: equally effective but has NO intrinsic storage bound"
+      },
+      "m3_evidence_relations": {
+        "value": "OFF",
+        "status": "RESEARCH_ONLY",
+        "evidence": "Phase 16: relations across arbitrary temporal distance are the easiest artefact to misread as incident membership"
+      }
+    },
+    "parameters": {
+      "TAU": {
+        "value": 0.9,
+        "meaning": "event-selection percentile budget",
+        "source": "services/graph/incidents.py",
+        "caveat": "Phase 11 REFUTED calibration transfer: a fixed percentile does not give a stable FPR across prevalence"
+      },
+      "CAMPAIGN_WINDOW_days": {
+        "value": 30,
+        "meaning": "OP3 merge window and C1 MAX_SPAN",
+        "source": "services/graph/incidents.py",
+        "caveat": "Phase 16: this is the binding sparse-attack boundary on the tested corpus; NOT claimed universally optimal"
+      },
+      "MIN_EVENTS": {
+        "value": 2,
+        "meaning": "minimum component size for an incident",
+        "source": "services/graph/incidents.py",
+        "caveat": "can strand sparse malicious activity \u2014 this is why the M2 evidence layer exists (Phase 15 SEC-01)"
+      },
+      "OP1_WINDOW_hours": {
+        "value": 48,
+        "meaning": "pairwise similarity edge bound",
+        "source": "services/graph/fuse.py",
+        "caveat": ""
+      },
+      "MAX_ENTITY_EVENTS": {
+        "value": 1500,
+        "meaning": "per-entity pairing cap",
+        "source": "services/graph/fuse.py",
+        "caveat": "Phase 15 SEC-04: never binds at densities already costing gigabytes"
+      },
+      "PR_ALPHA": {
+        "value": 0.85,
+        "meaning": "PageRank damping (fusion only)",
+        "source": "services/graph/fuse.py",
+        "caveat": "inert once fusion is OFF"
+      }
+    },
+    "m2_contract": {
+      "max_records": {
+        "value": 10000,
+        "basis": "ENGINEERING_DEFAULT",
+        "empirically_optimised": false
+      },
+      "max_age_days": {
+        "value": 90,
+        "basis": "ENGINEERING_DEFAULT",
+        "empirically_optimised": false
+      },
+      "eviction": "oldest-first by (timestamp, event_ids); insertion-order independent",
+      "duplicate_policy": "idempotent by content key; re-ingesting a record is a no-op",
+      "ordering": "deterministic total order on (timestamp, event_ids)",
+      "persistence": "in-memory per run; persistence is a deployment concern",
+      "provenance": "every record carries corpus id, arm, reason and confidence",
+      "failure_behaviour": "bounded by construction; eviction never blocks assembly, and the queue cannot create or alter an incident",
+      "query_semantics": "read-only; orphan records are queryable, never triageable",
+      "note": "These bounds are ENGINEERING DEFAULTS carried forward from Phase 16. They are NOT claimed to be scientifically optimal and should be set from real retention requirements before deployment."
+    },
+    "component_matrix": {
+      "MLP-AE": "REJECTED",
+      "GRU": "REJECTED",
+      "LSTM": "REJECTED",
+      "Transformer": "REJECTED",
+      "GCN": "REJECTED",
+      "random graph controls": "RESEARCH_ONLY",
+      "degree-preserving controls": "RESEARCH_ONLY",
+      "anomaly-lift": "REJECTED",
+      "fusion operators (F0-F5b)": "RESEARCH_ONLY",
+      "F_ueba_only (no-fusion selector)": "RESEARCH_ONLY",
+      "E-ACTOR-INFRA": "DISABLED",
+      "M1 orphan observations": "RESEARCH_ONLY",
+      "M2 bounded evidence queue": "PRODUCTION",
+      "M3 evidence relations": "RESEARCH_ONLY",
+      "C1 MAX_SPAN": "PRODUCTION",
+      "experimental graph variants": "RESEARCH_ONLY",
+      "torch": "RESEARCH_ONLY"
+    },
+    "security_invariants": {
+      "S1": "assembly cannot consume ground-truth labels",
+      "S2": "input order does not affect output",
+      "S3": "malformed required fields fail closed",
+      "S4": "unknown actors never become known actors",
+      "S5": "C1 final incidents obey MAX_SPAN",
+      "S6": "assembly never creates new events",
+      "S7": "assembly never silently deletes source events",
+      "S8": "assembly cannot silently mutate event data",
+      "S9": "every incident is provenance-traceable",
+      "S10": "duplicate events cannot create arbitrary new identities",
+      "S11": "resource growth is measurable",
+      "S12": "E-ACTOR-INFRA limitations remain explicit",
+      "S13": "M2 cannot create incidents",
+      "S14": "M2 cannot merge incidents",
+      "S15": "M2 cannot bypass MAX_SPAN",
+      "S16": "M2 has bounded storage"
+    },
+    "not_claimed": [
+      "universal OT detection",
+      "universal OT topology benefit",
+      "external incident-assembly generalization",
+      "external C1 generalization",
+      "external E-ACTOR-INFRA validity",
+      "a universal 10% operating point",
+      "production scalability beyond tested limits (10k events / 5.76 GB)",
+      "autonomous SOC operation",
+      "GNN superiority",
+      "temporal deep-learning superiority",
+      "fusion superiority",
+      "anomaly-lift superiority"
+    ]
+  },
+  "parameter_verification": {
+    "match": true,
+    "mismatches": {},
+    "live": {
+      "TAU": 0.9,
+      "CAMPAIGN_WINDOW_days": 30,
+      "MIN_EVENTS": 2,
+      "OP1_WINDOW_hours": 48.0,
+      "MAX_ENTITY_EVENTS": 1500,
+      "PR_ALPHA": 0.85
+    }
+  },
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "networkx": "3.6.1",
+    "pyod": "3.6.1",
+    "torch": "2.13.0"
+  },
+  "python": "3.14.5"
+}

@@ -1,0 +1,78 @@
+{
+  "artefacts": {
+    "phase0_baseline": {
+      "path": "experiments/baseline_v1.yaml",
+      "present": true,
+      "sha256": "60a2145afcbd0c22d20c2f5193cdf44304b60f032cc6de6bcecf1fc3e2e603b0"
+    },
+    "phase1_datasets": {
+      "path": "experiments/datasets/fingerprints.lock.json",
+      "present": true,
+      "sha256": "abd15f29f6610cc81c3bc457716409afe5c1ebde080b794485fc22a5c19505ba"
+    },
+    "phase7_weak_signal": {
+      "path": "experiments/phase7/weak_signal.json",
+      "present": true,
+      "sha256": "72693fd22dfab87e85f398074bed86249c8db159e0d96244a39a4188db1ecaa4"
+    },
+    "phase8_integrity": {
+      "path": "experiments/phase8/compare.json",
+      "present": true,
+      "sha256": "1c3c1333723cc71aed16a9b29f975d534da215482b27059f32dba13e8812f452"
+    },
+    "phase9_stage1": {
+      "path": "experiments/phase9/rootcause.json",
+      "present": true,
+      "sha256": "a7e7f683cda6c8b207c4de15913ef276a7cd697c0ac4efe4d28257c653c4cdde"
+    },
+    "phase10_validation": {
+      "path": "experiments/phase10/arms.json",
+      "present": true,
+      "sha256": "a2778bbaabb1f4ca668c5e54b1f28712b02a9d47d9cbb9a0cf40ba597ba69011"
+    },
+    "phase11_external": {
+      "path": "experiments/phase11/compatibility.json",
+      "present": true,
+      "sha256": "9bc59c8b6e35387b74e008c6453ecd6993e4154395c845b2f281f84f10b92a89"
+    },
+    "phase12_corpus": {
+      "path": "experiments/phase12/inventory.json",
+      "present": true,
+      "sha256": "46e4aab3f176c6c7d980ddcd52e79615eea18a389257d673cfda5d4602f1464b"
+    },
+    "phase13_prereg": {
+      "path": "experiments/phase13_preregistration.yaml",
+      "present": true,
+      "sha256": "983d85f179cc3c76a2cd046023b4673282bd872242de670c00af587eec2cdfcc"
+    },
+    "phase13_results": {
+      "path": "experiments/phase13/results.json",
+      "present": true,
+      "sha256": "c72d1169eccf024e636e5bc624832ef4f2d0a6ef1856defd66f58541933edf7b"
+    },
+    "phase14_external_incident": {
+      "path": "experiments/phase14/inventory.json",
+      "present": true,
+      "sha256": "b686cff680dfeecf3085083046ac2507a94e4b7b15a8639150f99b32e4ae7712"
+    },
+    "phase15_security": {
+      "path": "experiments/phase15/attacks.json",
+      "present": true,
+      "sha256": "c91694a07e9a0cab9cee9d6acd96e8a81d37504755c06ac96bcc6f9704ca1907"
+    },
+    "phase16_evidence": {
+      "path": "experiments/phase16/sweep.json",
+      "present": true,
+      "sha256": "44fd65c741e3b4c0a80f8d3c64aac3d0b848d273ca6f4a5cebe8dc968cc99eca"
+    },
+    "phase16_prereg": {
+      "path": "experiments/phase16_preregistration.yaml",
+      "present": true,
+      "sha256": "c70cf46b184ba8b873a8a32bcfb062c496cf5a3f682b62ce21c5c4a3aea5d318"
+    }
+  },
+  "missing": [],
+  "preregistrations_intact": true,
+  "protected_paths_untouched": true,
+  "baseline_v1_sha256": "60a2145afcbd0c22d20c2f5193cdf44304b60f032cc6de6bcecf1fc3e2e603b0"
+}

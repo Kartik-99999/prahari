@@ -1,0 +1,365 @@
+{
+  "research_imports": {
+    "clean": true,
+    "hits": {},
+    "checked": [
+      "services/api/__init__.py",
+      "services/api/main.py",
+      "services/attribution/__init__.py",
+      "services/attribution/agent.py",
+      "services/attribution/attack_kb.py",
+      "services/attribution/corpus_report.py",
+      "services/attribution/evaluate.py",
+      "services/attribution/mapper.py",
+      "services/attribution/rag.py",
+      "services/graph/__init__.py",
+      "services/graph/evaluate_incidents.py",
+      "services/graph/fuse.py",
+      "services/graph/incidents.py",
+      "services/graph/ingest.py",
+      "services/graph/ot_eval.py",
+      "services/graph/queries.py",
+      "services/graph/scenario2_eval.py",
+      "services/graph/schema.py",
+      "services/ingest/__init__.py",
+      "services/ingest/consumer.py",
+      "services/ingest/replay.py",
+      "services/ingest/stream_scorer.py",
+      "services/report/__init__.py",
+      "services/report/incident_brief.py",
+      "services/soar/__init__.py",
+      "services/soar/audit.py",
+      "services/soar/connectors.py",
+      "services/soar/evaluate.py",
+      "services/soar/lifecycle.py",
+      "services/soar/notify.py",
+      "services/soar/orchestrator.py",
+      "services/soar/planner.py",
+      "services/ueba/__init__.py",
+      "services/ueba/adversarial.py",
+      "services/ueba/benchmark.py",
+      "services/ueba/evaluate.py",
+      "services/ueba/features.py",
+      "services/ueba/peer.py",
+      "services/ueba/score.py"
+    ]
+  },
+  "rejected_components": {
+    "clean": false,
+    "found": {
+      "fused_score": {
+        "why": "anomaly-lift fused score (REJECTED, Phase 5)",
+        "locations": {
+          "services/api/main.py": [
+            55,
+            109,
+            182,
+            220,
+            416,
+            476
+          ],
+          "services/attribution/agent.py": [
+            49,
+            80,
+            110,
+            132,
+            151,
+            373
+          ],
+          "services/graph/evaluate_incidents.py": [
+            11,
+            106
+          ],
+          "services/graph/fuse.py": [
+            18,
+            262,
+            270,
+            275,
+            320,
+            322
+          ],
+          "services/graph/incidents.py": [
+            4,
+            46,
+            73,
+            247,
+            257
+          ],
+          "services/graph/scenario2_eval.py": [
+            143
+          ],
+          "services/soar/evaluate.py": [
+            107
+          ]
+        }
+      },
+      "run_fusion": {
+        "why": "anomaly-lift fusion (REJECTED, Phases 5-7)",
+        "locations": {
+          "services/graph/fuse.py": [
+            239,
+            316
+          ],
+          "services/graph/ot_eval.py": [
+            51,
+            179
+          ],
+          "services/graph/scenario2_eval.py": [
+            42,
+            92
+          ]
+        }
+      },
+      "lift": {
+        "why": "anomaly-lift ratio (REJECTED, Phase 5)",
+        "locations": {
+          "services/graph/fuse.py": [
+            260,
+            263
+          ]
+        }
+      }
+    }
+  },
+  "selection_path": {
+    "file": "services/graph/incidents.py",
+    "selects_on_fused_score": true,
+    "requires_fused_score_column": true,
+    "raw_anomaly_selection_path_exists": false,
+    "research_validated_selector": "F_ueba_only (raw UEBA percentile rank)",
+    "validated_in": "Phases 8, 9, 10, 13, 14, 15, 16",
+    "matches_validated_configuration": false
+  },
+  "env_flags": {
+    "flags": {
+      "services/api/main.py": [
+        [
+          668,
+          "env = dict(os.environ, PRAHARI_ANCHOR_NOW=\"1\")"
+        ]
+      ],
+      "services/attribution/agent.py": [
+        [
+          43,
+          "DEFAULT_MODEL = os.getenv(\"PRAHARI_AGENT_MODEL\", \"claude-sonnet-4-6\")"
+        ],
+        [
+          48,
+          "MAX_TOOL_TURNS = int(os.getenv(\"PRAHARI_AGENT_MAX_TURNS\", \"16\"))"
+        ],
+        [
+          97,
+          "INCIDENT_EVENTS_TOP_K = int(os.getenv(\"PRAHARI_AGENT_EVENTS_TOPK\", \"60\"))"
+        ],
+        [
+          101,
+          "TOOL_RESULT_CHARS = int(os.getenv(\"PRAHARI_AGENT_TOOL_RESULT_CHARS\", \"26000\"))"
+        ],
+        [
+          104,
+          "CC_RETRIES = int(os.getenv(\"PRAHARI_AGENT_CC_RETRIES\", \"3\"))"
+        ],
+        [
+          474,
+          "# environments with no ANTHROPIC_API_KEY. Same tools, same cite-or-abstain"
+        ],
+        [
+          538,
+          "env = {k: v for k, v in os.environ.items() if k != \"ANTHROPIC_API_KEY\"}"
+        ],
+        [
+          556,
+          "_dbg = os.getenv(\"PRAHARI_CC_DEBUG\") == \"1\""
+        ],
+        [
+          973,
+          "key = os.getenv(\"ANTHROPIC_API_KEY\", \"\").strip()"
+        ],
+        [
+          976,
+          "offline = os.getenv(\"PRAHARI_OFFLINE\") == \"1\""
+        ]
+      ],
+      "services/attribution/attack_kb.py": [
+        [
+          26,
+          "return os.getenv(\"PRAHARI_OFFLINE\") == \"1\""
+        ]
+      ],
+      "services/attribution/corpus_report.py": [
+        [
+          48,
+          "key_present = bool(os.getenv(\"ANTHROPIC_API_KEY\", \"\").strip())"
+        ],
+        [
+          50,
+          "offline = os.getenv(\"PRAHARI_OFFLINE\") == \"1\""
+        ]
+      ],
+      "services/graph/fuse.py": [
+        [
+          106,
+          "force = os.getenv(\"PRAHARI_INSIDER_FUSION\")"
+        ],
+        [
+          306,
+          "\"auto\": os.getenv(\"PRAHARI_INSIDER_FUSION\") not in (\"0\", \"1\"),"
+        ]
+      ],
+      "services/graph/ingest.py": [
+        [
+          357,
+          "\"--redis-url\", default=os.getenv(\"REDIS_URL\", \"redis://localhost:6379/0\")"
+        ]
+      ],
+      "services/graph/ot_eval.py": [
+        [
+          28,
+          "os.environ.setdefault("
+        ],
+        [
+          66,
+          "SECTION = os.environ.get(\"PRAHARI_OT_SLATE_SECTION\", \"ot\")"
+        ],
+        [
+          67,
+          "SKIP_PNG = os.environ.get(\"PRAHARI_OT_PNG\") == \"skip\""
+        ]
+      ],
+      "services/graph/scenario2_eval.py": [
+        [
+          28,
+          "os.environ.setdefault("
+        ]
+      ],
+      "services/graph/schema.py": [
+        [
+          47,
+          "auth_raw = os.getenv(\"NEO4J_AUTH\", \"neo4j/prahari_dev\")"
+        ],
+        [
+          49,
+          "uri = os.getenv(\"NEO4J_URI\", \"bolt://localhost:7687\")"
+        ],
+        [
+          82,
+          "env = os.getenv(\"PRAHARI_SCENARIO_YAML\")"
+        ]
+      ],
+      "services/ingest/consumer.py": [
+        [
+          70,
+          "\"--redis-url\", default=os.getenv(\"REDIS_URL\", \"redis://localhost:6379/0\")"
+        ]
+      ],
+      "services/ingest/replay.py": [
+        [
+          56,
+          "\"--redis-url\", default=os.getenv(\"REDIS_URL\", \"redis://localhost:6379/0\")"
+        ]
+      ],
+      "services/ingest/stream_scorer.py": [
+        [
+          60,
+          "ap.add_argument(\"--redis-url\", default=os.getenv(\"REDIS_URL\", \"redis://localhost:6379/0\"))"
+        ]
+      ],
+      "services/soar/audit.py": [
+        [
+          93,
+          "host=os.getenv(\"POSTGRES_HOST\", \"localhost\"),"
+        ],
+        [
+          94,
+          "port=int(os.getenv(\"POSTGRES_PORT\", \"5433\")),"
+        ],
+        [
+          95,
+          "user=os.getenv(\"POSTGRES_USER\", \"prahari\"),"
+        ],
+        [
+          96,
+          "password=os.getenv(\"POSTGRES_PASSWORD\", \"prahari_dev\"),"
+        ],
+        [
+          97,
+          "dbname=os.getenv(\"POSTGRES_DB\", \"prahari\"),"
+        ]
+      ],
+      "services/soar/notify.py": [
+        [
+          117,
+          "url = os.getenv(ENV_URL, \"\").strip()"
+        ],
+        [
+          128,
+          "if os.getenv(\"PRAHARI_OFFLINE\") == \"1\":"
+        ]
+      ],
+      "services/soar/planner.py": [
+        [
+          41,
+          "DEFAULT_MODEL = os.getenv(\"PRAHARI_AGENT_MODEL\", \"claude-sonnet-4-6\")"
+        ],
+        [
+          353,
+          "key = os.getenv(\"ANTHROPIC_API_KEY\", \"\").strip()"
+        ],
+        [
+          355,
+          "if key and os.getenv(\"PRAHARI_OFFLINE\") == \"1\":"
+        ]
+      ],
+      "services/ueba/features.py": [
+        [
+          270,
+          "include_ot = builder.saw_modbus and os.environ.get(\"PRAHARI_OT_FEATURES\") != \"0\""
+        ],
+        [
+          271,
+          "include_seq = os.environ.get(\"PRAHARI_SEQ_FEATURES\") == \"1\""
+        ]
+      ],
+      "services/ueba/score.py": [
+        [
+          55,
+          "# environment; off-hours is weaker (some legitimate admin work occurs at night)."
+        ],
+        [
+          87,
+          "ENSEMBLE3 = os.getenv(\"PRAHARI_ENSEMBLE3\") == \"1\""
+        ],
+        [
+          189,
+          "if os.getenv(\"PRAHARI_PEER_FEATURES\") == \"1\":"
+        ]
+      ]
+    },
+    "count": 42
+  },
+  "storage": {
+    "m2_max_records": 10000,
+    "m2_max_age_days": 90,
+    "m2_bounded": true,
+    "m1_bounded": false,
+    "m1_note": "M1 emits one record per dropped component and has no intrinsic bound; this is why M2 is the production choice"
+  },
+  "torch": {
+    "declared_optional": true,
+    "imported_by_services": false,
+    "status": "RESEARCH_ONLY"
+  },
+  "findings": [
+    {
+      "id": "REL-01",
+      "severity": "HIGH",
+      "title": "shipped pipeline selects events on anomaly-lift fused_score, a REJECTED component",
+      "detail": "services/graph/incidents.py requires a fused_score column and thresholds it at TAU. fused_score is produced by services/graph/fuse.py run_fusion(), which computes the anomaly-lift ratio. Phases 5-7 refuted anomaly-lift and fusion; Phases 8-16 validated assembly using the RAW UEBA score (F_ueba_only). The validated configuration is therefore NOT the shipped configuration.",
+      "impact": "production event selection uses a mechanism the project's own evidence found harmful, and no assembly result in Phases 8-16 was measured on the shipped selector",
+      "disposition": "RELEASE_BLOCKER",
+      "corrective_action": "make raw-UEBA percentile selection the production path in services/graph/incidents.py, as a DECLARED change with its own regression against the Phase 8-16 results \u2014 not a silent edit during a freeze"
+    }
+  ],
+  "n_blockers": 1,
+  "release_status": "RELEASE_BLOCKED"
+}
